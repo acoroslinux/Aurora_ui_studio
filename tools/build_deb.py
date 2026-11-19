@@ -84,6 +84,7 @@ Architecture: all
 Maintainer: Manuel Rosa <manuelsilvarosa@gmail.com>
 Installed-Size: {(size + 1023) // 1024}
 Depends: {", ".join(DEPENDENCIES)}
+Recommends: qt6-wayland
 Description: Python Qt Quick interface kit and component laboratory
  Independent Python API for modern desktop interfaces, with data tables,
  charts, dockable panels and undo/redo. Includes runnable demonstrations.

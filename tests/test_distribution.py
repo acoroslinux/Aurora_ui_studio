@@ -17,6 +17,7 @@ def test_debian_package_metadata_contents_and_launchers(tmp_path):
     package = build(tmp_path / "studio.deb")
     metadata = subprocess.check_output(["dpkg-deb", "--field", str(package)], text=True)
     assert "Architecture: all" in metadata and "python3-pyside6.qtquick (>= 6.8)" in metadata
+    assert "Recommends: qt6-wayland" in metadata
     stage = tmp_path / "extracted"
     subprocess.run(["dpkg-deb", "--extract", str(package), str(stage)], check=True)
     packaged_paths = [path.relative_to(stage).as_posix().lower() for path in stage.rglob("*")]

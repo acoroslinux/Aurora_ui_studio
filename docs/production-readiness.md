@@ -12,7 +12,7 @@ Author and maintainer: **Manuel Rosa**, **manuelsilvarosa@gmail.com**. Project c
 | --- | --- | --- |
 | Debian, Python 3.13, Qt 6.8.2, offscreen/software | Automated suite and scale/keyboard probes | Maintain a green repeatable gate |
 | X11/xcb and display scales 1–2 | Probe implemented; local Xvfb cannot bind sockets in this session | Run the probe in a permitted X11/Xvfb environment |
-| Wayland | Headless Weston runner implemented; Weston unavailable locally | Run on Weston and an actual target desktop compositor |
+| Wayland | Headless Weston runner implemented; Weston unavailable locally | Install the qt6-wayland platform plugin and run on Weston and an actual target desktop compositor |
 | Python 3.10/3.13, Qt 6.8.3 and current compatible Qt | Forgejo matrix prepared | Execute on a configured CI runner and resolve failures |
 | Windows/macOS | No supported-release evidence | Outside the first stable support declaration |
 

@@ -46,7 +46,7 @@ jobs:
       - name: Install declared package/build/test dependencies
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends python3 python3-pytest python3-build python3-setuptools python3-typing-extensions python3-markdown python3-pygments python3-packaging python3-venv python3-pyside6.qtcore python3-pyside6.qtgui python3-pyside6.qtqml python3-pyside6.qtquick python3-pyside6.qtquickcontrols2 qml6-module-qtquick qml6-module-qtquick-controls qml6-module-qtquick-layouts qml6-module-qtquick-window qml6-module-qtquick-dialogs qml6-module-qtquick-templates qml6-module-qtqml-workerscript libqt6svg6 fonts-dejavu-core xvfb xauth weston
+          apt-get install -y --no-install-recommends python3 python3-pytest python3-build python3-setuptools python3-typing-extensions python3-markdown python3-pygments python3-packaging python3-venv python3-pyside6.qtcore python3-pyside6.qtgui python3-pyside6.qtqml python3-pyside6.qtquick python3-pyside6.qtquickcontrols2 qml6-module-qtquick qml6-module-qtquick-controls qml6-module-qtquick-layouts qml6-module-qtquick-window qml6-module-qtquick-dialogs qml6-module-qtquick-templates qml6-module-qtqml-workerscript libqt6svg6 fonts-dejavu-core xvfb xauth weston qt6-wayland
       - name: Full suite and distributable artifacts
         run: |
           python3 -m pytest -q

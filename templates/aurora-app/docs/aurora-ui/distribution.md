@@ -41,7 +41,7 @@ The default launcher opens the professional workbench. For the complete showcase
 aurora-ui-studio --demo showcase
 ```
 
-The package requires Python 3.10+, PySide6/Qt 6.8+, QML Controls, Layouts, Window, Dialogs, Templates, WorkerScript and SVG support. Dependencies are recorded in `Depends`; apt may download missing packages. Target Debian releases/repositories must provide these versions.
+The package requires Python 3.10+, PySide6/Qt 6.8+, QML Controls, Layouts, Window, Dialogs, Templates, WorkerScript and SVG support. The optional `qt6-wayland` platform plugin is recommended for Wayland desktops. Required dependencies are recorded in `Depends`; apt may download missing packages. Target Debian releases/repositories must provide these versions.
 
 The library installs to `/usr/lib/python3/dist-packages/aurora_ui`, examples to `/usr/share/aurora-ui/examples`, and documentation to `/usr/share/doc/aurora-ui-studio`. Preferences use `$XDG_CONFIG_HOME/aurora-ui/` or `~/.config/aurora-ui/`, with separate workbench/showcase files. Demo records are not persisted.
 
