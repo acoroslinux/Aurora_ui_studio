@@ -1,0 +1,43 @@
+#!/usr/bin/python3
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Manuel Rosa <manuelsilvarosa@gmail.com>
+"""Desktop launcher; paths also work when a Debian package is extracted for QA."""
+import argparse
+import os
+from pathlib import Path
+import sys
+
+resources = Path(__file__).resolve().parents[1] / "share/aurora-ui"
+sys.path.insert(0, str(resources))
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Aurora UI • Component studio")
+    parser.add_argument("--demo", choices=["showcase", "workbench"], default="workbench")
+    parser.add_argument("--smoke-test", action="store_true", help="Build the interface and exit without writing preferences")
+    parser.add_argument("--docs", action="store_true", help="Open the offline HTML documentation in your browser")
+    args = parser.parse_args()
+    if args.docs:
+        import webbrowser
+        documentation = resources.parent / "doc/aurora-ui-studio/html/index.html"
+        if not documentation.is_file():
+            parser.error("Offline documentation is missing; reinstall the Aurora UI package")
+        url = documentation.as_uri()
+        if not webbrowser.open(url):
+            print(f"Open the documentation in a browser: {url}")
+        return 0
+    if args.demo == "workbench":
+        from examples.workbench import create_app
+    else:
+        from examples.showcase import create_app
+    config = Path(os.environ.get("XDG_CONFIG_HOME", Path.home()/".config")) / "aurora-ui" / (args.demo+".json")
+    app = create_app(None if args.smoke_test else config)
+    if args.smoke_test:
+        from PySide6.QtCore import QTimer
+        app.build()
+        QTimer.singleShot(200, app.close)
+    return app.run()
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

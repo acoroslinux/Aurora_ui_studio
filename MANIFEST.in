@@ -1,0 +1,17 @@
+include LICENSE COPYRIGHT README.md CHANGELOG.md requirements-docs.txt requirements-quality.txt
+recursive-include src/aurora_ui *.py *.pyi py.typed
+recursive-include docs *.md *.css *.js *.svg *.png
+recursive-include examples *.py *.svg
+recursive-include tools *.py
+recursive-include packaging *
+recursive-include tests *.py
+prune website
+prune artifacts
+prune dist
+prune src/aurora_inventory
+exclude examples/inventory.py
+global-exclude __pycache__ *.py[cod]
+include SECURITY.md CONTRIBUTING.md pyrightconfig.json
+recursive-include templates *.md *.py *.svg
+recursive-include api *.json
+recursive-include tests/visual *.png *.json *.md

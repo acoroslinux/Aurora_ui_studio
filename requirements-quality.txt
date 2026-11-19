@@ -1,0 +1,7 @@
+# Development and release checks, never application runtime dependencies.
+pytest>=8,<10
+ruff>=0.16,<0.17
+bandit>=1.9,<2
+pyright>=1.1.405,<2
+pip-audit>=2.9,<3
+build>=1.2,<2

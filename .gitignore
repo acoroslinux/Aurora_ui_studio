@@ -1,0 +1,29 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+artifacts/
+.mypy_cache/
+.ruff_cache/
+.pyright/
+.coverage
+htmlcov/
+.env
+.env.*
+!.env.example
+*.log
+*.sqlite
+*.sqlite3
+*.db
+website/.git/
+website/dist/
+website/.openai/.local/
+# Legacy manually exported CSV; not part of the API source.
+/test
+.agents/
+.aws/
+.codex/
+# Independent Sites checkout; its identity is mirrored in packaging/documentation-site.json.
+/website/

@@ -1,0 +1,2767 @@
+{
+  "Action": {
+    "defaults": {
+      "category": "",
+      "checkable": false,
+      "checked": false,
+      "description": "",
+      "keywords": [],
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "rotation": 0.0,
+      "scale": 1.0,
+      "shortcut": "",
+      "text": ""
+    },
+    "events": [
+      "toggle",
+      "trigger"
+    ],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "trigger": "(self)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "available",
+      "motionActive",
+      "native",
+      "state"
+    ],
+    "signature": "(text='', **kwargs)"
+  },
+  "Alert": {
+    "defaults": {
+      "color": "",
+      "muted": false,
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "rotation": 0.0,
+      "scale": 1.0,
+      "size": 14,
+      "text": "",
+      "tone": "info",
+      "weight": "normal",
+      "wrap": true
+    },
+    "events": [],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "motionActive",
+      "native",
+      "state"
+    ],
+    "signature": "(text='', **kwargs)"
+  },
+  "Animation": {
+    "defaults": {},
+    "events": [],
+    "kind": "class",
+    "methods": {
+      "cancel": "(self)",
+      "finish": "(self)",
+      "pause": "(self)",
+      "resume": "(self)",
+      "seek": "(self, milliseconds)"
+    },
+    "properties": [
+      "current_time",
+      "running",
+      "status"
+    ],
+    "signature": "(plan, *, on_finished=None)"
+  },
+  "App": {
+    "defaults": {
+      "accent": "#8b7cf8",
+      "close_pending": false,
+      "colors": {},
+      "density": "comfortable",
+      "design_tokens": {},
+      "font_family": "Sans Serif",
+      "height": 820,
+      "high_contrast": false,
+      "min_height": 580,
+      "min_width": 760,
+      "notice": "",
+      "notice_duration": 3500,
+      "notice_id": 0,
+      "notice_kind": "info",
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "reduced_motion": false,
+      "rotation": 0.0,
+      "scale": 1.0,
+      "text_scale": 1.0,
+      "theme": "dark",
+      "title": "Aurora UI",
+      "width": 1200
+    },
+    "events": [
+      "close_request"
+    ],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "audit_accessibility": "(self)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "build": "(self)",
+      "call_soon": "(self, callback)",
+      "cancel_close": "(self)",
+      "clear": "(self)",
+      "close": "(self)",
+      "closeChildren": "(self)",
+      "configure_design": "(self, **tokens)",
+      "configure_theme": "(self, **colors)",
+      "dismissNotification": "(self)",
+      "dispatch": "(self, event, value)",
+      "dispose": "(self)",
+      "emit_event": "(self, event, value=None)",
+      "flush": "(self)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "notify": "(self, message, *, kind='info', duration=3500)",
+      "on": "(self, event, callback)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "requestClose": "(self)",
+      "restore_state": "(self, settings=None, *, key=None)",
+      "run": "(self)",
+      "run_task": "(self, task, *, on_success=None, on_error=None)",
+      "save_state": "(self, settings=None, *, key=None)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "use_settings": "(self, settings, *, key='ui', autosave=True, restore=True)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "design",
+      "motionActive",
+      "native",
+      "state",
+      "themeColors",
+      "windows"
+    ],
+    "signature": "(*, settings=None, settings_key='ui', **properties)"
+  },
+  "Badge": {
+    "defaults": {
+      "color": "",
+      "fill_width": false,
+      "muted": false,
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "rotation": 0.0,
+      "scale": 1.0,
+      "size": 14,
+      "text": "",
+      "tone": "info",
+      "weight": "normal",
+      "wrap": true
+    },
+    "events": [],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "motionActive",
+      "native",
+      "state"
+    ],
+    "signature": "(text='', **kwargs)"
+  },
+  "Busy": {
+    "defaults": {
+      "fill_width": false,
+      "height": 32,
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "rotation": 0.0,
+      "running": true,
+      "scale": 1.0,
+      "width": 32
+    },
+    "events": [],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "motionActive",
+      "native",
+      "state"
+    ],
+    "signature": "(parent=<implicit parent>, **properties)"
+  },
+  "Button": {
+    "defaults": {
+      "checkable": false,
+      "checked": false,
+      "icon": "",
+      "icon_size": 20,
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "padding": 18,
+      "rotation": 0.0,
+      "scale": 1.0,
+      "text": "",
+      "variant": "primary"
+    },
+    "events": [
+      "click",
+      "toggle"
+    ],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "motionActive",
+      "native",
+      "state"
+    ],
+    "signature": "(text='', **kwargs)"
+  },
+  "Card": {
+    "defaults": {
+      "gap": 14,
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "padding": 24,
+      "radius": 18,
+      "rotation": 0.0,
+      "scale": 1.0
+    },
+    "events": [],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "motionActive",
+      "native",
+      "state"
+    ],
+    "signature": "(parent=<implicit parent>, **properties)"
+  },
+  "Cell": {
+    "defaults": {},
+    "events": [],
+    "kind": "class",
+    "methods": {
+      "button": "(text='Open')",
+      "checkbox": "()",
+      "image": "()",
+      "progress": "(minimum=0, maximum=100)",
+      "select": "(items)",
+      "text": "()"
+    },
+    "properties": [],
+    "signature": "()"
+  },
+  "Chart": {
+    "defaults": {
+      "categories": [],
+      "chart_type": "line",
+      "height": 280,
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "point_index": -1,
+      "point_series": 0,
+      "rotation": 0.0,
+      "scale": 1.0,
+      "series": [],
+      "show_legend": true,
+      "title": ""
+    },
+    "events": [
+      "hover",
+      "point"
+    ],
+    "kind": "class",
+    "methods": {
+      "activatePoint": "(self, series, index)",
+      "activateSelectedPoint": "(self)",
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "describe": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "export_png": "(self, path, *, width=1000, height=560, theme=None)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "movePoint": "(self, step)",
+      "on": "(self, event, callback)",
+      "point": "(self, series, index)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "motionActive",
+      "native",
+      "state"
+    ],
+    "signature": "(parent=<implicit parent>, **properties)"
+  },
+  "CheckBox": {
+    "defaults": {
+      "checked": false,
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "rotation": 0.0,
+      "scale": 1.0,
+      "text": ""
+    },
+    "events": [
+      "toggle"
+    ],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "motionActive",
+      "native",
+      "state"
+    ],
+    "signature": "(parent=<implicit parent>, **properties)"
+  },
+  "CloseRequest": {
+    "defaults": {},
+    "events": [],
+    "kind": "class",
+    "methods": {
+      "accept": "(self)",
+      "on_resolved": "(self, callback)",
+      "reject": "(self)"
+    },
+    "properties": [
+      "status"
+    ],
+    "signature": "(coordinator, attempt, window)"
+  },
+  "Collapsible": {
+    "defaults": {
+      "duration": 180,
+      "expanded": false,
+      "gap": 12,
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "padding": 0,
+      "rotation": 0.0,
+      "scale": 1.0,
+      "title": "Details"
+    },
+    "events": [
+      "toggle"
+    ],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "collapse": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "expand": "(self)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "motionActive",
+      "native",
+      "state"
+    ],
+    "signature": "(parent=<implicit parent>, **properties)"
+  },
+  "ColorDialog": {
+    "defaults": {
+      "color": "#8b7cf8",
+      "filters": [
+        "All files (*)"
+      ],
+      "folder": "",
+      "mode": "open",
+      "native": false,
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "opened": false,
+      "rotation": 0.0,
+      "scale": 1.0,
+      "selected_files": [],
+      "title": "Choose color"
+    },
+    "events": [
+      "accept",
+      "reject"
+    ],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "close": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "folderUrl": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "open": "(self)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "motionActive",
+      "native",
+      "state"
+    ],
+    "signature": "(parent=<implicit parent>, **properties)"
+  },
+  "Column": {
+    "defaults": {
+      "gap": 12,
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "padding": 0,
+      "rotation": 0.0,
+      "scale": 1.0
+    },
+    "events": [],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "motionActive",
+      "native",
+      "state"
+    ],
+    "signature": "(parent=<implicit parent>, **properties)"
+  },
+  "CommandPalette": {
+    "defaults": {
+      "index": -1,
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "opened": false,
+      "placeholder": "Search commands\u2026",
+      "query": "",
+      "rotation": 0.0,
+      "scale": 1.0,
+      "shortcut": "Ctrl+K",
+      "title": "Commands",
+      "width": 620
+    },
+    "events": [],
+    "kind": "class",
+    "methods": {
+      "activate": "(self, index)",
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "close": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "move": "(self, step)",
+      "on": "(self, event, callback)",
+      "open": "(self)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "search": "(self, text)",
+      "set": "(self, **properties)",
+      "set_actions": "(self, actions)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "motionActive",
+      "native",
+      "results",
+      "state"
+    ],
+    "signature": "(*, actions=None, parent=<implicit parent>, **properties)"
+  },
+  "Component": {
+    "defaults": {
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "rotation": 0.0,
+      "scale": 1.0
+    },
+    "events": [],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "motionActive",
+      "native",
+      "state"
+    ],
+    "signature": "(parent=<implicit parent>, **properties)"
+  },
+  "ContextArea": {
+    "defaults": {
+      "context_data": null,
+      "gap": 12,
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "padding": 0,
+      "rotation": 0.0,
+      "scale": 1.0
+    },
+    "events": [],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "set": "(self, **properties)",
+      "showContext": "(self, x, y, keyboard)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "motionActive",
+      "native",
+      "state"
+    ],
+    "signature": "(*, menu, **properties)"
+  },
+  "ContextMenu": {
+    "defaults": {
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "opened": false,
+      "rotation": 0.0,
+      "scale": 1.0,
+      "width": 280
+    },
+    "events": [
+      "close",
+      "open"
+    ],
+    "kind": "class",
+    "methods": {
+      "activate": "(self, index)",
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "close": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "open_for": "(self, source, x=0, y=0, *, keyboard=False)",
+      "popup": "(self, x=0, y=0, *, data=None, keyboard=False)",
+      "popupClosed": "(self)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "set": "(self, **properties)",
+      "set_actions": "(self, actions)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "context",
+      "entries",
+      "motionActive",
+      "native",
+      "state"
+    ],
+    "signature": "(*, actions=(), parent=<implicit parent>, **properties)"
+  },
+  "DataTable": {
+    "defaults": {
+      "column_cells": [],
+      "column_filters": [],
+      "column_order": [],
+      "column_widths": [],
+      "descending": false,
+      "editable": false,
+      "error": "",
+      "filter_mode": "all",
+      "filter_text": "",
+      "height": 340,
+      "hidden_columns": [],
+      "index": -1,
+      "movable_columns": true,
+      "multiple": false,
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "rotation": 0.0,
+      "scale": 1.0,
+      "selected_rows": [],
+      "sort_column": -1
+    },
+    "events": [
+      "cell_action",
+      "column_move",
+      "edit",
+      "select",
+      "selection"
+    ],
+    "kind": "class",
+    "methods": {
+      "activateCell": "(self, row, column)",
+      "activate_cell": "(self, row, column)",
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "applyColumnLayout": "(self)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "canEdit": "(self, row, column)",
+      "cellImageSource": "(self, value)",
+      "clear": "(self)",
+      "clear_filters": "(self)",
+      "columnLabel": "(self, column)",
+      "column_width": "(self, column)",
+      "dispatch": "(self, event, value)",
+      "edit": "(self, row, column, value)",
+      "editProxy": "(self, row, column, value)",
+      "emit_event": "(self, event, value=None)",
+      "export_csv": "(self, path, *, filtered=False, visible_only=False)",
+      "fetch_more": "(self)",
+      "filter": "(self, text)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "hide_column": "(self, column)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "load_more": "(self)",
+      "move_column": "(self, column, position)",
+      "nativeColumnMoved": "(self, logical, visual)",
+      "on": "(self, event, callback)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "resize_column": "(self, column, width)",
+      "select_rows": "(self, rows)",
+      "set": "(self, **properties)",
+      "set_column_cell": "(self, column, config)",
+      "set_filters": "(self, rules, *, mode='all')",
+      "show_column": "(self, column)",
+      "sort": "(self, column, *, descending=False)",
+      "sortColumn": "(self, column)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "visualToLogical": "(self, visual)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "column_order",
+      "load_status",
+      "motionActive",
+      "native",
+      "qt_model",
+      "qt_selection",
+      "state",
+      "visible_columns"
+    ],
+    "signature": "(*, model, **properties)"
+  },
+  "Dialog": {
+    "defaults": {
+      "accept_text": "Confirm",
+      "cancel_text": "Cancel",
+      "gap": 12,
+      "message": "",
+      "modal": true,
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "opened": false,
+      "padding": 0,
+      "rotation": 0.0,
+      "scale": 1.0,
+      "title": "",
+      "width": 460
+    },
+    "events": [
+      "accept",
+      "close",
+      "reject"
+    ],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "close": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "open": "(self)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "motionActive",
+      "native",
+      "state"
+    ],
+    "signature": "(parent=<implicit parent>, **properties)"
+  },
+  "DockArea": {
+    "defaults": {
+      "fill_height": true,
+      "gap": 8,
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "rotation": 0.0,
+      "scale": 1.0
+    },
+    "events": [],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "restore_layout": "(self, layout)",
+      "save_layout": "(self)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "motionActive",
+      "native",
+      "state"
+    ],
+    "signature": "(parent=<implicit parent>, **properties)"
+  },
+  "DockPanel": {
+    "defaults": {
+      "area": "left",
+      "dock_height": 180,
+      "dock_width": 230,
+      "fill_height": true,
+      "float_x": 80,
+      "float_y": 80,
+      "floating": false,
+      "floating_height": 420,
+      "floating_width": 520,
+      "gap": 10,
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "opened": true,
+      "padding": 12,
+      "rotation": 0.0,
+      "scale": 1.0,
+      "title": "Panel"
+    },
+    "events": [
+      "close",
+      "dock",
+      "float"
+    ],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "close": "(self)",
+      "detach": "(self)",
+      "dispatch": "(self, event, value)",
+      "dock": "(self, area='center')",
+      "dropAt": "(self, x, y)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "open": "(self)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "motionActive",
+      "native",
+      "state"
+    ],
+    "signature": "(parent=<implicit parent>, **properties)"
+  },
+  "FileDialog": {
+    "defaults": {
+      "filters": [
+        "All files (*)"
+      ],
+      "folder": "",
+      "mode": "open",
+      "native": false,
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "opened": false,
+      "rotation": 0.0,
+      "scale": 1.0,
+      "selected_files": [],
+      "title": "Select file"
+    },
+    "events": [
+      "accept",
+      "reject"
+    ],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "close": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "folderUrl": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "open": "(self)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "motionActive",
+      "native",
+      "state"
+    ],
+    "signature": "(parent=<implicit parent>, **properties)"
+  },
+  "FolderDialog": {
+    "defaults": {
+      "filters": [
+        "All files (*)"
+      ],
+      "folder": "",
+      "mode": "open",
+      "native": false,
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "opened": false,
+      "rotation": 0.0,
+      "scale": 1.0,
+      "selected_files": [],
+      "title": "Select folder"
+    },
+    "events": [
+      "accept",
+      "reject"
+    ],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "close": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "folderUrl": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "open": "(self)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "motionActive",
+      "native",
+      "state"
+    ],
+    "signature": "(parent=<implicit parent>, **properties)"
+  },
+  "Form": {
+    "defaults": {
+      "gap": 12,
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "padding": 0,
+      "rotation": 0.0,
+      "scale": 1.0
+    },
+    "events": [],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "validate": "(self)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "errors",
+      "fields",
+      "motionActive",
+      "native",
+      "state",
+      "values"
+    ],
+    "signature": "(parent=<implicit parent>, **properties)"
+  },
+  "Grid": {
+    "defaults": {
+      "columns": 2,
+      "gap": 12,
+      "min_cell_width": 0,
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "padding": 0,
+      "rotation": 0.0,
+      "scale": 1.0
+    },
+    "events": [],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "motionActive",
+      "native",
+      "state"
+    ],
+    "signature": "(parent=<implicit parent>, **properties)"
+  },
+  "Icon": {
+    "defaults": {
+      "color": "",
+      "fill_width": false,
+      "icon": "plus",
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "rotation": 0.0,
+      "scale": 1.0,
+      "size": 20
+    },
+    "events": [],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "motionActive",
+      "native",
+      "state"
+    ],
+    "signature": "(icon='plus', **kwargs)"
+  },
+  "IconButton": {
+    "defaults": {
+      "checkable": false,
+      "checked": false,
+      "fill_width": false,
+      "icon": "",
+      "icon_size": 20,
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "padding": 10,
+      "rotation": 0.0,
+      "scale": 1.0,
+      "text": "",
+      "variant": "ghost",
+      "width": 44
+    },
+    "events": [
+      "click",
+      "toggle"
+    ],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "motionActive",
+      "native",
+      "state"
+    ],
+    "signature": "(icon, *, label, **kwargs)"
+  },
+  "Image": {
+    "defaults": {
+      "height": 100,
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "rotation": 0.0,
+      "scale": 1.0,
+      "source": "",
+      "width": 160
+    },
+    "events": [],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "motionActive",
+      "native",
+      "state"
+    ],
+    "signature": "(parent=<implicit parent>, **properties)"
+  },
+  "Input": {
+    "defaults": {
+      "error": "",
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "password": false,
+      "pattern": "",
+      "placeholder": "",
+      "read_only": false,
+      "required": false,
+      "rotation": 0.0,
+      "scale": 1.0,
+      "text": ""
+    },
+    "events": [
+      "input",
+      "submit"
+    ],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "validate": "(self)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "motionActive",
+      "native",
+      "state"
+    ],
+    "signature": "(*, validator=None, **kwargs)"
+  },
+  "ListBox": {
+    "defaults": {
+      "height": 220,
+      "index": -1,
+      "items": [],
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "rotation": 0.0,
+      "scale": 1.0
+    },
+    "events": [
+      "select"
+    ],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "motionActive",
+      "native",
+      "state"
+    ],
+    "signature": "(parent=<implicit parent>, **properties)"
+  },
+  "Menu": {
+    "defaults": {
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "rotation": 0.0,
+      "scale": 1.0,
+      "title": ""
+    },
+    "events": [],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "motionActive",
+      "native",
+      "state"
+    ],
+    "signature": "(title='', **kwargs)"
+  },
+  "MenuBar": {
+    "defaults": {
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "rotation": 0.0,
+      "scale": 1.0
+    },
+    "events": [],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "motionActive",
+      "native",
+      "state"
+    ],
+    "signature": "(parent=<implicit parent>, **properties)"
+  },
+  "MenuButton": {
+    "defaults": {
+      "checkable": false,
+      "checked": false,
+      "context_data": null,
+      "icon": "",
+      "icon_size": 20,
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "padding": 18,
+      "rotation": 0.0,
+      "scale": 1.0,
+      "text": "",
+      "variant": "secondary"
+    },
+    "events": [
+      "click",
+      "toggle"
+    ],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "motionActive",
+      "native",
+      "state"
+    ],
+    "signature": "(text='Actions \u25be', *, menu, **properties)"
+  },
+  "MenuContext": {
+    "defaults": {},
+    "events": [],
+    "kind": "class",
+    "methods": {},
+    "properties": [],
+    "signature": "(source: aurora_ui.core.Component | None, data: object, x: float, y: float, keyboard: bool) -> None"
+  },
+  "MenuSeparator": {
+    "defaults": {
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "rotation": 0.0,
+      "scale": 1.0
+    },
+    "events": [],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "motionActive",
+      "native",
+      "state"
+    ],
+    "signature": "(parent=<implicit parent>, **properties)"
+  },
+  "Page": {
+    "defaults": {
+      "closable": false,
+      "gap": 12,
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "padding": 0,
+      "rotation": 0.0,
+      "scale": 1.0,
+      "title": "Page"
+    },
+    "events": [],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "motionActive",
+      "native",
+      "state"
+    ],
+    "signature": "(parent=<implicit parent>, **properties)"
+  },
+  "PageRequest": {
+    "defaults": {},
+    "events": [],
+    "kind": "class",
+    "methods": {},
+    "properties": [],
+    "signature": "(offset: int, limit: int, query: dict) -> None"
+  },
+  "PageResult": {
+    "defaults": {},
+    "events": [],
+    "kind": "class",
+    "methods": {},
+    "properties": [],
+    "signature": "(rows: list | tuple, total: int | None = None, has_more: bool | None = None) -> None"
+  },
+  "PagedTableModel": {
+    "defaults": {},
+    "events": [],
+    "kind": "class",
+    "methods": {
+      "append_rows": "(self, rows)",
+      "canFetchMore": "(self, parent=QModelIndex())",
+      "cancel": "(self)",
+      "columnCount": "(self, parent=QModelIndex())",
+      "data": "(self, index, role=<ItemDataRole.DisplayRole: 0>)",
+      "export_csv": "(self, path)",
+      "fetchMore": "(self, parent=QModelIndex())",
+      "flags": "(self, index)",
+      "headerData": "(self, section, orientation, role=<ItemDataRole.DisplayRole: 0>)",
+      "load_csv": "(self, path)",
+      "load_more": "(self)",
+      "reload": "(self, *, query=None, total=None)",
+      "remove_rows": "(self, row, count=1)",
+      "roleNames": "(self)",
+      "row": "(self, index)",
+      "rowCount": "(self, parent=QModelIndex())",
+      "setData": "(self, index, value, role=<ItemDataRole.EditRole: 2>)",
+      "set_rows": "(self, rows)"
+    },
+    "properties": [
+      "query",
+      "rows",
+      "status"
+    ],
+    "signature": "(columns, loader, *, app, page_size=100, query=None, total=None, auto_fetch=True, types=None, validators=None)"
+  },
+  "Parallel": {
+    "defaults": {},
+    "events": [],
+    "kind": "class",
+    "methods": {
+      "play": "(self, *, on_finished=None)"
+    },
+    "properties": [],
+    "signature": "(*steps)"
+  },
+  "Progress": {
+    "defaults": {
+      "indeterminate": false,
+      "maximum": 100,
+      "minimum": 0,
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "rotation": 0.0,
+      "scale": 1.0,
+      "value": 0
+    },
+    "events": [],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "motionActive",
+      "native",
+      "state"
+    ],
+    "signature": "(parent=<implicit parent>, **properties)"
+  },
+  "RadioGroup": {
+    "defaults": {
+      "index": 0,
+      "items": [],
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "rotation": 0.0,
+      "scale": 1.0
+    },
+    "events": [
+      "select"
+    ],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "motionActive",
+      "native",
+      "state"
+    ],
+    "signature": "(parent=<implicit parent>, **properties)"
+  },
+  "Router": {
+    "defaults": {
+      "can_back": false,
+      "can_forward": false,
+      "gap": 12,
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "padding": 0,
+      "params": {},
+      "path": "",
+      "rotation": 0.0,
+      "scale": 1.0,
+      "transition": "none",
+      "transition_duration": 180
+    },
+    "events": [
+      "navigate"
+    ],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "back": "(self)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "clear_cache": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "forward": "(self)",
+      "get": "(self, name, default=None)",
+      "go": "(self, path, *, replace=False, **params)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "route": "(self, path, *, cache=True)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "current",
+      "history",
+      "motionActive",
+      "native",
+      "state"
+    ],
+    "signature": "(*, initial='/', **properties)"
+  },
+  "Row": {
+    "defaults": {
+      "gap": 12,
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "padding": 0,
+      "rotation": 0.0,
+      "scale": 1.0
+    },
+    "events": [],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "motionActive",
+      "native",
+      "state"
+    ],
+    "signature": "(parent=<implicit parent>, **properties)"
+  },
+  "Scroll": {
+    "defaults": {
+      "gap": 12,
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "padding": 0,
+      "rotation": 0.0,
+      "scale": 1.0
+    },
+    "events": [],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "motionActive",
+      "native",
+      "state"
+    ],
+    "signature": "(parent=<implicit parent>, **properties)"
+  },
+  "Select": {
+    "defaults": {
+      "index": 0,
+      "items": [],
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "rotation": 0.0,
+      "scale": 1.0
+    },
+    "events": [
+      "select"
+    ],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "motionActive",
+      "native",
+      "state"
+    ],
+    "signature": "(parent=<implicit parent>, **properties)"
+  },
+  "Separator": {
+    "defaults": {
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "rotation": 0.0,
+      "scale": 1.0
+    },
+    "events": [],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "motionActive",
+      "native",
+      "state"
+    ],
+    "signature": "(parent=<implicit parent>, **properties)"
+  },
+  "Sequence": {
+    "defaults": {},
+    "events": [],
+    "kind": "class",
+    "methods": {
+      "play": "(self, *, on_finished=None)"
+    },
+    "properties": [],
+    "signature": "(*steps)"
+  },
+  "Settings": {
+    "defaults": {},
+    "events": [],
+    "kind": "class",
+    "methods": {
+      "get": "(self, key, default=None)",
+      "reload": "(self)",
+      "remove": "(self, key)",
+      "save": "(self)",
+      "set": "(self, key, value)",
+      "update": "(self, values)"
+    },
+    "properties": [],
+    "signature": "(path, *, defaults=None)"
+  },
+  "SettingsError": {
+    "defaults": {},
+    "events": [],
+    "kind": "class",
+    "methods": {},
+    "properties": []
+  },
+  "Slider": {
+    "defaults": {
+      "maximum": 100,
+      "minimum": 0,
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "rotation": 0.0,
+      "scale": 1.0,
+      "step": 1,
+      "value": 0
+    },
+    "events": [
+      "change"
+    ],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "motionActive",
+      "native",
+      "state"
+    ],
+    "signature": "(parent=<implicit parent>, **properties)"
+  },
+  "Spacer": {
+    "defaults": {
+      "fill_height": true,
+      "fill_width": true,
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "rotation": 0.0,
+      "scale": 1.0
+    },
+    "events": [],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "motionActive",
+      "native",
+      "state"
+    ],
+    "signature": "(parent=<implicit parent>, **properties)"
+  },
+  "SpinBox": {
+    "defaults": {
+      "maximum": 100,
+      "minimum": 0,
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "rotation": 0.0,
+      "scale": 1.0,
+      "step": 1,
+      "value": 0
+    },
+    "events": [
+      "change"
+    ],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "motionActive",
+      "native",
+      "state"
+    ],
+    "signature": "(parent=<implicit parent>, **properties)"
+  },
+  "Split": {
+    "defaults": {
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "orientation": "horizontal",
+      "rotation": 0.0,
+      "scale": 1.0
+    },
+    "events": [],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "motionActive",
+      "native",
+      "state"
+    ],
+    "signature": "(parent=<implicit parent>, **properties)"
+  },
+  "Switch": {
+    "defaults": {
+      "checked": false,
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "rotation": 0.0,
+      "scale": 1.0,
+      "text": ""
+    },
+    "events": [
+      "toggle"
+    ],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "motionActive",
+      "native",
+      "state"
+    ],
+    "signature": "(parent=<implicit parent>, **properties)"
+  },
+  "Table": {
+    "defaults": {
+      "columns": [],
+      "descending": false,
+      "editable": false,
+      "filter_text": "",
+      "height": 260,
+      "index": -1,
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "rotation": 0.0,
+      "rows": [],
+      "scale": 1.0,
+      "sort_column": -1,
+      "sortable": true
+    },
+    "events": [
+      "edit",
+      "select"
+    ],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "dispatch": "(self, event, value)",
+      "edit": "(self, row, column, value)",
+      "emit_event": "(self, event, value=None)",
+      "export_csv": "(self, path, *, filtered=False)",
+      "filter": "(self, text)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "load_csv": "(self, path)",
+      "on": "(self, event, callback)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "set": "(self, **properties)",
+      "sort": "(self, column, *, descending=False)",
+      "sortColumn": "(self, column)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "motionActive",
+      "native",
+      "state",
+      "view"
+    ],
+    "signature": "(parent=<implicit parent>, **properties)"
+  },
+  "TableModel": {
+    "defaults": {},
+    "events": [],
+    "kind": "class",
+    "methods": {
+      "append_rows": "(self, rows)",
+      "columnCount": "(self, parent=QModelIndex())",
+      "data": "(self, index, role=<ItemDataRole.DisplayRole: 0>)",
+      "export_csv": "(self, path)",
+      "flags": "(self, index)",
+      "headerData": "(self, section, orientation, role=<ItemDataRole.DisplayRole: 0>)",
+      "load_csv": "(self, path)",
+      "remove_rows": "(self, row, count=1)",
+      "roleNames": "(self)",
+      "row": "(self, index)",
+      "rowCount": "(self, parent=QModelIndex())",
+      "setData": "(self, index, value, role=<ItemDataRole.EditRole: 2>)",
+      "set_rows": "(self, rows)"
+    },
+    "properties": [
+      "rows"
+    ],
+    "signature": "(columns, rows=(), *, types=None, validators=None, undo_stack=None, parent=None)"
+  },
+  "Tabs": {
+    "defaults": {
+      "close_shortcut": "Ctrl+W",
+      "index": 0,
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "rotation": 0.0,
+      "scale": 1.0
+    },
+    "events": [
+      "close_request",
+      "select"
+    ],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "add_page": "(self, title='Page', *, index=None, select=True, **properties)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "move_page": "(self, page, index)",
+      "on": "(self, event, callback)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "request_close": "(self, index)",
+      "select_page": "(self, index)",
+      "set": "(self, **properties)",
+      "step": "(self, direction)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "current",
+      "currentUid",
+      "motionActive",
+      "native",
+      "pages",
+      "state"
+    ],
+    "signature": "(**properties)"
+  },
+  "Text": {
+    "defaults": {
+      "color": "",
+      "muted": false,
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "rotation": 0.0,
+      "scale": 1.0,
+      "size": 14,
+      "text": "",
+      "weight": "normal",
+      "wrap": true
+    },
+    "events": [],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "motionActive",
+      "native",
+      "state"
+    ],
+    "signature": "(text='', **kwargs)"
+  },
+  "TextArea": {
+    "defaults": {
+      "error": "",
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "password": false,
+      "pattern": "",
+      "placeholder": "",
+      "read_only": false,
+      "required": false,
+      "rotation": 0.0,
+      "scale": 1.0,
+      "text": ""
+    },
+    "events": [
+      "input"
+    ],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "validate": "(self)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "motionActive",
+      "native",
+      "state"
+    ],
+    "signature": "(*, validator=None, **kwargs)"
+  },
+  "ToolBar": {
+    "defaults": {
+      "gap": 6,
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "padding": 8,
+      "rotation": 0.0,
+      "scale": 1.0
+    },
+    "events": [],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "motionActive",
+      "native",
+      "state"
+    ],
+    "signature": "(parent=<implicit parent>, **properties)"
+  },
+  "Tree": {
+    "defaults": {
+      "editable": false,
+      "error": "",
+      "height": 320,
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "rotation": 0.0,
+      "scale": 1.0,
+      "selected_id": ""
+    },
+    "events": [
+      "edit",
+      "select"
+    ],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "collapse": "(self, key)",
+      "collapse_all": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "expand": "(self, key)",
+      "expand_all": "(self)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "select": "(self, key)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "motionActive",
+      "native",
+      "qt_model",
+      "qt_selection",
+      "state"
+    ],
+    "signature": "(*, nodes=None, model=None, **properties)"
+  },
+  "TreeModel": {
+    "defaults": {},
+    "events": [],
+    "kind": "class",
+    "methods": {
+      "append": "(self, node, *, parent_id=None)",
+      "columnCount": "(self, parent=QModelIndex())",
+      "data": "(self, index, role=<ItemDataRole.DisplayRole: 0>)",
+      "flags": "(self, index)",
+      "index": "(self, row, column=0, parent=QModelIndex())",
+      "index_for_id": "(self, key)",
+      "node": "(self, key)",
+      "parent": "(self, index)",
+      "remove": "(self, key)",
+      "rename": "(self, key, text)",
+      "roleNames": "(self)",
+      "rowCount": "(self, parent=QModelIndex())",
+      "setData": "(self, index, value, role=<ItemDataRole.EditRole: 2>)",
+      "set_nodes": "(self, nodes)"
+    },
+    "properties": [],
+    "signature": "(nodes=(), *, parent=None)"
+  },
+  "Tween": {
+    "defaults": {},
+    "events": [],
+    "kind": "class",
+    "methods": {
+      "play": "(self, *, on_finished=None)"
+    },
+    "properties": [
+      "targets"
+    ],
+    "signature": "(component, *, duration=250, easing='out_cubic', **targets)"
+  },
+  "UndoStack": {
+    "defaults": {},
+    "events": [],
+    "kind": "class",
+    "methods": {
+      "clear": "(self)",
+      "create_actions": "(self, parent)",
+      "execute": "(self, text, redo, undo)",
+      "mark_clean": "(self)",
+      "redo": "(self)",
+      "undo": "(self)"
+    },
+    "properties": [
+      "can_redo",
+      "can_undo",
+      "is_clean",
+      "redo_text",
+      "state",
+      "undo_text"
+    ],
+    "signature": "(*, limit=100, parent=None)"
+  },
+  "View": {
+    "defaults": {
+      "gap": 12,
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "padding": 0,
+      "rotation": 0.0,
+      "scale": 1.0
+    },
+    "events": [],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "compose": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "motionActive",
+      "native",
+      "state"
+    ],
+    "signature": "(**properties)"
+  },
+  "Window": {
+    "defaults": {
+      "close_pending": false,
+      "height": 520,
+      "min_height": 260,
+      "min_width": 360,
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "opened": false,
+      "rotation": 0.0,
+      "scale": 1.0,
+      "title": "Aurora",
+      "width": 740
+    },
+    "events": [
+      "close",
+      "close_request"
+    ],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "build": "(self)",
+      "cancel_close": "(self)",
+      "clear": "(self)",
+      "close": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "open": "(self)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "requestClose": "(self)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)",
+      "windowClosed": "(self)"
+    },
+    "properties": [
+      "application",
+      "motionActive",
+      "native",
+      "state"
+    ],
+    "signature": "(parent=<implicit parent>, **properties)"
+  },
+  "available_icons": {
+    "kind": "function",
+    "signature": "()"
+  }
+}

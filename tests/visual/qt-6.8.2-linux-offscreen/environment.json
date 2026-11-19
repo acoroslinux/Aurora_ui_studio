@@ -1,0 +1,6 @@
+{
+  "platform": "offscreen",
+  "qt": "6.8.2",
+  "scale": 1.0,
+  "font": "DejaVu Sans"
+}

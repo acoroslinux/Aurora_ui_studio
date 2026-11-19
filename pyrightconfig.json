@@ -1,0 +1,7 @@
+{
+  "include": ["tests/typing/valid.py"],
+  "extraPaths": ["src"],
+  "pythonVersion": "3.10",
+  "typeCheckingMode": "standard",
+  "reportMissingTypeStubs": "none"
+}

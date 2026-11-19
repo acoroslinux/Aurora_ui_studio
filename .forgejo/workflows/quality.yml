@@ -1,0 +1,66 @@
+name: Quality and compatibility
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# Register a trusted Forgejo runner with the `docker` label and enable Actions.
+# Codeberg does not automatically provide this project's runner or approval.
+jobs:
+  python-qt:
+    runs-on: docker
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - python: '3.10'
+            qt: 'PySide6==6.8.3'
+          - python: '3.13'
+            qt: 'PySide6==6.8.3'
+          - python: '3.13'
+            qt: 'PySide6>=6.8,<7'
+    container:
+      image: python:${{ matrix.python }}-bookworm
+    steps:
+      - uses: https://data.forgejo.org/actions/checkout@v4
+      - name: Install platform libraries and check tools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends libegl1 libgl1 libopengl0 libglib2.0-0 libfontconfig1 libxkbcommon0 libdbus-1-3 fonts-dejavu-core
+          python -m pip install -e '.[dev]' -r requirements-docs.txt -r requirements-quality.txt '${{ matrix.qt }}'
+      - name: Lint, security, typing and API checks
+        run: python tools/quality.py
+      - name: Unit and integration tests with the matrix interpreter
+        run: python -m pytest -q -m 'not debian'
+
+  debian-distribution:
+    runs-on: docker
+    container:
+      image: debian:13
+      env:
+        DEBIAN_FRONTEND: noninteractive
+        AURORA_DISPOSABLE_CONTAINER: '1'
+    steps:
+      - uses: https://data.forgejo.org/actions/checkout@v4
+      - name: Install declared package/build/test dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends python3 python3-pytest python3-build python3-setuptools python3-typing-extensions python3-markdown python3-pygments python3-packaging python3-venv python3-pyside6.qtcore python3-pyside6.qtgui python3-pyside6.qtqml python3-pyside6.qtquick python3-pyside6.qtquickcontrols2 qml6-module-qtquick qml6-module-qtquick-controls qml6-module-qtquick-layouts qml6-module-qtquick-window qml6-module-qtquick-dialogs qml6-module-qtquick-templates qml6-module-qtqml-workerscript libqt6svg6 fonts-dejavu-core xvfb xauth weston
+      - name: Full suite and distributable artifacts
+        run: |
+          python3 -m pytest -q
+          python3 tools/build_docs.py
+          python3 tools/check_docs.py
+          python3 tools/build_deb.py --output /tmp/aurora-candidate.deb
+          python3 -m build --no-isolation
+      - name: Display backends, scales and bounded stress
+        run: |
+          python3 tools/platform_probe.py --backend offscreen
+          python3 tools/visual_regression.py
+          xvfb-run -a -s '-screen 0 3200x2400x24 -nolisten tcp' python3 tools/platform_probe.py --backend xcb
+          python3 tools/wayland_probe.py
+          python3 tools/stress.py --iterations 100 --rows 10000
+          python3 tools/benchmark.py
+      - name: Installed package lifecycle
+        run: python3 tools/deb_lifecycle.py --package /tmp/aurora-candidate.deb

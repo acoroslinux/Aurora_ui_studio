@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Aurora UI Studio
+Comment=Python interface kit and component laboratory
+Exec=aurora-ui-studio
+Icon=aurora-ui-studio
+Terminal=false
+Categories=Development;GUIDesigner;
+StartupNotify=true
+Actions=Documentation;
+
+[Desktop Action Documentation]
+Name=Documentation
+Exec=aurora-ui-studio --docs
