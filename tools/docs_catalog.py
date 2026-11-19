@@ -199,6 +199,7 @@ PROPERTY_HELP = {
     "required": "Reject empty/whitespace-only text during validation.",
     "pattern": "Full-match regular expression used by input validation.",
     "error": "Current validation error message, also exposed to accessibility.",
+    "clearable": "Show an optional clear action for nonempty editable text; clearing emits one input event and preserves focus.",
     "placeholder": "Hint displayed when editable text is empty.",
     "read_only": "Display text without allowing user edits.",
     "password": "Mask the editable input text.",
@@ -240,6 +241,11 @@ PROPERTY_HELP = {
     "native": "Opt into system-native picker behavior and platform-controlled language.",
 }
 RECIPES = [
+    (
+        "project_dashboard",
+        "A modern project dashboard",
+        "Responsive cards, input icons/clearing, themed selection popups and local filters.",
+    ),
     ("hello", "Your first application", "State, click events, a live binding and light/dark appearance."),
     ("forms", "A validated contact form", "Named values, required fields, a custom validator and error feedback."),
     ("data_table", "An editable data table", "Typed model columns, search, boolean cells, selection and undo/redo."),

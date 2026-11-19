@@ -81,7 +81,18 @@ def load_recipe(name):
 
 
 @pytest.mark.parametrize(
-    "name", ["hello", "forms", "data_table", "background_tasks", "navigation", "appearance", "charts", "paging"]
+    "name",
+    [
+        "hello",
+        "forms",
+        "data_table",
+        "background_tasks",
+        "navigation",
+        "appearance",
+        "charts",
+        "paging",
+        "project_dashboard",
+    ],
 )
 def test_recipe_builds_without_qml_errors_or_preference_writes(name, tmp_path):
     env = dict(

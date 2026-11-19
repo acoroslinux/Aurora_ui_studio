@@ -72,6 +72,28 @@ def foreground(background: str) -> str:
     return max(("#000000", "#ffffff"), key=lambda color: contrast_ratio(color, background))
 
 
+def _tinted(background, color, opacity=0.13):
+    base, tint = QColor(background), QColor(color)
+    alpha = opacity * tint.alphaF()
+    return QColor.fromRgbF(
+        *(a * (1 - alpha) + b * alpha for a, b in zip(base.getRgbF()[:3], tint.getRgbF()[:3]))
+    ).name()
+
+
+def _readable(color, backgrounds, theme):
+    value = QColor(color)
+    target = QColor("#ffffff" if theme == "dark" else "#000000")
+    best, score = value.name(), -1.0
+    for _ in range(100):
+        ratio = min(contrast_ratio(value.name(), background) for background in backgrounds)
+        if ratio > score:
+            best, score = value.name(), ratio
+        if ratio >= 4.5:
+            break
+        value = QColor.fromRgbF(*(a * 0.94 + b * 0.06 for a, b in zip(value.getRgbF()[:3], target.getRgbF()[:3])))
+    return best
+
+
 def palette(theme="dark", accent="#8b7cf8", overrides=None, high_contrast=False):
     result = dict(PALETTES[theme])
     if high_contrast:
@@ -101,13 +123,15 @@ def palette(theme="dark", accent="#8b7cf8", overrides=None, high_contrast=False)
     result["on_accent"] = foreground(accent)
     result["on_danger"] = foreground(result["danger"])
     result["focus"] = result["text"]
-    color = QColor(accent)
-    target = QColor("#ffffff" if theme == "dark" else "#000000")
-    for _ in range(100):
-        if min(contrast_ratio(color.name(), result[key]) for key in ("bg", "surface", "field", "raised")) >= 4.5:
-            break
-        color = QColor.fromRgbF(*(a * 0.94 + b * 0.06 for a, b in zip(color.getRgbF()[:3], target.getRgbF()[:3])))
-    result["link"] = color.name()
+    backgrounds = [result[key] for key in ("bg", "surface", "field", "raised")]
+    result["link"] = _readable(accent, backgrounds, theme)
+    for tone, color in (
+        ("info", accent),
+        ("success", result["success"]),
+        ("warning", result["warning"]),
+        ("danger", result["danger"]),
+    ):
+        result[tone + "_text"] = _readable(color, backgrounds + [_tinted(base, color) for base in backgrounds], theme)
     return result
 
 

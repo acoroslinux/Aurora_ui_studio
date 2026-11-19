@@ -255,6 +255,8 @@ class Input(Component):
         "required": False,
         "pattern": "",
         "error": "",
+        "icon": "",
+        "clearable": False,
     }
     events = ("input", "submit")
 
@@ -266,6 +268,12 @@ class Input(Component):
 
     def _validate(self, properties):
         super()._validate(properties)
+        from .icons import ICONS
+
+        if "icon" in properties and properties["icon"] != "" and properties["icon"] not in ICONS:
+            raise ValueError("Unknown icon")
+        if "clearable" in properties and type(properties["clearable"]) is not bool:
+            raise TypeError("clearable must be bool")
         if "pattern" in properties:
             re.compile(properties["pattern"])
 

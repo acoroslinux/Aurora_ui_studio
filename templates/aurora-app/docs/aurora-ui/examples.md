@@ -6,6 +6,7 @@ Start with a focused recipe, then explore the larger demonstration windows. Comp
 
 | Recipe | What you learn | Source command |
 | --- | --- | --- |
+| [Modern project dashboard](recipes/project_dashboard.md) | Responsive cards, search icons, clearing and selection popups | `examples/recipes/project_dashboard.py` |
 | [First application](recipes/hello.md) | State, events, binding and theme | `examples/recipes/hello.py` |
 | [Validated form](recipes/forms.md) | Required fields and custom validation | `examples/recipes/forms.py` |
 | [Editable table](recipes/data_table.md) | Typed records, search and undo | `examples/recipes/data_table.py` |

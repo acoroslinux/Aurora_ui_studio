@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.0rc2 — interface refinements
+
+- Optional leading icons and clear actions on Input/TextArea, preserving text bindings, focus and single input-event delivery.
+- Themed Select popups with bounded height, scrolling, scaled rows, accessible labels and plain-text option rendering.
+- Contrast-adjusted semantic text for tinted badges/alerts, with matching selection styling.
+- A responsive project-dashboard recipe and interaction/contrast regression tests.
+- Existing applications retain their input defaults; the release remains a candidate.
+
 ## 1.0.0rc1 — production preparation
 
 - GPL-3.0-only licensing and Manuel Rosa author/maintainer metadata.

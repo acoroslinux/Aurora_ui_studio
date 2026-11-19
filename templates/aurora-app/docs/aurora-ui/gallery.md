@@ -2,6 +2,12 @@
 
 Real screenshots from the repository's rendered showcase/workbench previews. These illustrate implemented controls; they are not concept mockups. Their appearance reflects the version and rendering environment in which each preview was captured.
 
+## Project dashboard
+
+![A light Aurora project dashboard with metric cards, a clearable search field and a themed selection popup](assets/project-dashboard.png)
+
+Run `examples/recipes/project_dashboard.py` for responsive cards, local filtering, optional input icons/clearing and the styled selection popup. Its [complete recipe](recipes/project_dashboard.md) uses only public API components.
+
 ## Professional workbench
 
 ![A dark Aurora workbench with a product table, filters, chart and docked panels](assets/workbench.png)

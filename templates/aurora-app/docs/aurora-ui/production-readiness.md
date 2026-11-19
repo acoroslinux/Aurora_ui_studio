@@ -1,6 +1,6 @@
 # Production readiness and release gates
 
-Aurora UI **1.0.0rc1** is a release candidate, not an approved stable release. The candidate makes release checks reproducible and records limits explicitly. A configured workflow or a generated report is not proof that an external platform check ran.
+Aurora UI **1.0.0rc2** is a release candidate, not an approved stable release. The candidate makes release checks reproducible and records limits explicitly. A configured workflow or a generated report is not proof that an external platform check ran.
 
 ## Ownership and licensing
 
@@ -33,11 +33,11 @@ The local offscreen probe covers both themes at 1, 1.25, 1.5 and 2 device scale 
 | Visual regression | Environment-matched reviewed light/dark baselines | Compare with `tools/visual_regression.py`; mismatches require review |
 | Repeated native lifetimes | `tools/stress.py` | Bounded test, not prolonged real-user usage |
 | Performance | `tools/benchmark.py` | Measurements recorded; no universal throughput guarantee |
-| Package install/reinstall/purge | `tools/deb_lifecycle.py` in disposable Debian container | Prepared; cannot execute system lifecycle in this restricted session |
+| Package install/reinstall/purge | `tools/deb_lifecycle.py` in disposable Debian container | RC1 installation, upgrade, removal and reinstallation confirmed by the maintainer on the existing Debian host; clean-ISO validation deferred until the AçorOS builder is ready |
 | Real prior-release upgrade | Same tool with `--previous previous-release.deb` | Requires the actual previous artifact and disposable target |
 | Keyboard/assistive technology | Target desktop and screen reader | Manual sign-off required |
 | CI execution | `.forgejo/workflows/quality.yml` | Requires repository Actions and a trusted registered runner |
-| Remote source and documentation deployment | Verified push/deployment result | Blocked locally by DNS/network restrictions |
+| Remote source and documentation deployment | Verified push/deployment result | Main and pages branches pushed; online documentation confirmed by the maintainer |
 
 Statuses must be updated from actual evidence. Do not mark the release stable while a required gate is unavailable or failing. Prefer a narrower explicit supported matrix to an untested broad claim.
 
@@ -72,7 +72,7 @@ Use an isolated disposable Docker container, never your workstation:
 ```bash
 docker run --rm -e AURORA_DISPOSABLE_CONTAINER=1 \
   -v "$PWD:/source:ro" -w /source debian:13 \
-  sh -c 'apt-get update && apt-get install -y python3 && python3 tools/deb_lifecycle.py --package /source/dist/aurora-ui-studio_1.0.0~rc1_all.deb --previous /source/dist/aurora-ui-studio_0.15.0_all.deb'
+  sh -c 'apt-get update && apt-get install -y python3 && python3 tools/deb_lifecycle.py --package /source/dist/aurora-ui-studio_1.0.0~rc2_all.deb --previous /source/dist/aurora-ui-studio_0.15.0_all.deb'
 ```
 
 Provide real artifact paths. Without `--previous`, the tool tests install/reinstall/purge and explicitly reports upgrade as not run. The environment flag/root/container checks are safeguards, not permission to use a valuable existing container. Docker must be available and the host must allow the daemon connection; it is not usable in this session.
@@ -85,6 +85,8 @@ There is no current contractual support period or response-time SLA. Report vuln
 
 ## Online documentation
 
-A Site identity has been reserved and the static source is prepared under the independent `website/` checkout, with its registered identity mirrored in `packaging/documentation-site.json`. It is not a live deployment until source synchronization and a successful deployment complete. No public URL should be advertised as live based only on registration.
+The maintainer has confirmed that the RC1 documentation is online at https://manuelr1.codeberg.page/aurora-ui-studio/. The RC2 documentation is built locally with the candidate; confirm its version when updating the public site.
+
+A separate Site identity has been reserved and the static source is prepared under the independent `website/` checkout, with its registered identity mirrored in `packaging/documentation-site.json`. It is not a live deployment until source synchronization and a successful deployment complete. No public URL should be advertised as live based only on registration.
 
 The repository can alternatively use Codeberg Pages. Its current service requires a git-pages webhook or an Actions deployment; simply pushing a `pages` branch is not sufficient to assume publication. See [Codeberg's Pages instructions](https://docs.codeberg.org/codeberg-pages/) and [runner requirements](https://docs.codeberg.org/ci/actions/).

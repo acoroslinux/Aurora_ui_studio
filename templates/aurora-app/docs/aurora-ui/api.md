@@ -107,6 +107,18 @@ else:
 
 `Form.validate()` checks every descendant input, including unnamed ones. `values` and `errors` include named fields only; duplicate names are rejected. Selectors return indices, and checkboxes/switches return booleans. Forms do not save automatically or impose validation on other control types.
 
+## Input icons and clearing
+
+```python
+search = ui.Input(icon="search", clearable=True, placeholder="Search projects",
+                  accessible_name="Search projects", on_input=filter_projects)
+notes = ui.TextArea(clearable=True, accessible_name="Notes")
+```
+
+`icon` is a built-in icon name or an empty string. `clearable=False` preserves the ordinary field by default. When enabled, the clear action appears only for nonempty editable text. It keeps focus in the field and delivers one `on_input("")` callback. Later Python `.set(text=...)` updates continue to work. Read-only fields hide the action; programmatic `.set()` still does not simulate input events.
+
+`Select` uses a themed, bounded-height popup with scrolling and scaled option rows. Mouse selection, arrow keys, Enter and native type-ahead remain available. User-supplied option labels are plain text.
+
 ## Menus and shortcuts
 
 ```python

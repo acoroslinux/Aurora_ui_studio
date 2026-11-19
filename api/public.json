@@ -1391,7 +1391,9 @@
   },
   "Input": {
     "defaults": {
+      "clearable": false,
       "error": "",
+      "icon": "",
       "offset_x": 0.0,
       "offset_y": 0.0,
       "opacity": 1.0,
@@ -2470,7 +2472,9 @@
   },
   "TextArea": {
     "defaults": {
+      "clearable": false,
       "error": "",
+      "icon": "",
       "offset_x": 0.0,
       "offset_y": 0.0,
       "opacity": 1.0,

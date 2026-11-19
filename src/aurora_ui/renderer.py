@@ -54,7 +54,7 @@ background: Rectangle {{ color: t.surface; radius: 10; border.color: t.border }}
             return f"""MenuBar {{ {basic}
 background: Rectangle {{ color: t.surface }}
 delegate: MenuBarItem {{ id: menuEntry
-contentItem: Text {{ text: menuEntry.text; color: t.text; font.pixelSize: t.fontSize
+contentItem: Text {{ text: menuEntry.text; textFormat: Text.PlainText; color: t.text; font.pixelSize: t.fontSize
 horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }}
 background: Rectangle {{ color: menuEntry.highlighted ? t.raised : "transparent"; radius: 6 }}
 }}
@@ -286,8 +286,8 @@ ScrollBar.vertical: ScrollBar {{}}
 delegate: ItemDelegate {{ id: option{i}; required property var modelData; required property int index
 width: choices{i}.width; implicitHeight: 44
 onClicked: {event("select", "index")}
-contentItem: Text {{ text: String(option{i}.modelData); color: option{i}.index === {p("index")} ? t.accent : t.text
-font.pixelSize: t.fontSize; verticalAlignment: Text.AlignVCenter; elide: Text.ElideRight }}
+contentItem: Text {{ text: String(option{i}.modelData); color: option{i}.index === {p("index")} ? t.link : t.text
+textFormat: Text.PlainText; font.pixelSize: t.fontSize; verticalAlignment: Text.AlignVCenter; elide: Text.ElideRight }}
 background: Rectangle {{ radius: 7; color: option{i}.index === {p("index")} || option{i}.hovered ? t.raised : "transparent" }}
 }}
 activeFocusOnTab: true
@@ -344,9 +344,35 @@ opacity: {p("opacity")} * (enabled ? 1 : 0.45)"""
 readOnly: {p("read_only")}; selectByMouse: true
 color: t.text; placeholderTextColor: t.muted; font.pixelSize: t.fontSize
 padding: 13
+leftPadding: {p("icon")} ? (t ? t.iconSize : 18) + 26 : 13
+rightPadding: clearInput{i}.visible ? 44 : 13
 onTextChanged: {{ if (text !== {p("text")}) {event("input", "text")}; }}
-background: Rectangle {{ implicitHeight: Math.max(t.inputHeight, t.fontSize + 24); radius: 10; color: t.field
+background: Rectangle {{ implicitHeight: Math.max(t.inputHeight, t.fontSize + 24); radius: t.radius; color: t.field
 border.width: {ident}.activeFocus ? t.focusWidth : 1; border.color: {p("error")} ? t.danger : ({ident}.activeFocus ? t.accent : t.border) }}"""
+            leading = canvas(f"n{i}", s, 't ? t.muted : "#9ca7bf"', ident=f"fieldIcon{i}", size="(t ? t.iconSize : 18)")
+            leading = leading.replace(
+                "implicitWidth:",
+                f'objectName: "input_icon_{i}"; visible: {p("icon")}.length > 0; width: (t ? t.iconSize : 18); height: (t ? t.iconSize : 18); x: 13; y: '
+                + (
+                    f"({ident} ? {ident}.height - height : 0) / 2; implicitWidth:"
+                    if kind == "input"
+                    else "13; implicitWidth:"
+                ),
+                1,
+            )
+            extra += f"""
+{leading}
+Button {{ id: clearInput{i}; objectName: "input_clear_{i}"
+visible: {p("clearable")} && {ident} && {ident}.text.length > 0 && !{p("read_only")}
+enabled: {ident} ? {ident}.enabled : false; focusPolicy: Qt.NoFocus
+Accessible.name: "Clear text"; ToolTip.text: "Clear text"; ToolTip.visible: hovered; ToolTip.delay: 600
+width: 32; height: 32; x: {ident} ? {ident}.width - width - 6 : 0
+ y: {"(" + ident + " ? " + ident + ".height - height : 0) / 2" if kind == "input" else "6"}
+onClicked: {{ {ident}.forceActiveFocus(); {event("input", "String()")}; }}
+contentItem: Text {{ text: "×"; color: t ? t.muted : "#9ca7bf"; font.pixelSize: 22
+horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }}
+background: Rectangle {{ radius: t ? t.smallRadius : 6; color: parent && t && (parent.hovered || parent.down) ? t.raised : "transparent" }}
+}}"""
             if kind == "input":
                 extra += f"\nechoMode: {p('password')} ? TextInput.Password : TextInput.Normal\nonAccepted: {event('submit', 'text')}"
             else:
@@ -372,7 +398,7 @@ Text {{ anchors.centerIn: parent; text: "✓"; color: t.onAccent; visible: {iden
 implicitHeight: Math.max(t.controlHeight, t.fontSize + 16)
 indicator: {indicator}
 contentItem: Text {{ text: {ident}.text; color: t.text; font.pixelSize: t.fontSize
-leftPadding: {ident}.indicator.width + {ident}.spacing; verticalAlignment: Text.AlignVCenter }}"""
+textFormat: Text.PlainText; leftPadding: {ident}.indicator.width + {ident}.spacing; verticalAlignment: Text.AlignVCenter }}"""
 
         elif kind == "select":
             qt = "ComboBox"
@@ -380,9 +406,29 @@ leftPadding: {ident}.indicator.width + {ident}.spacing; verticalAlignment: Text.
 onActivated: function(index) {{ {event("select", "index")} }}
 background: Rectangle {{ color: t.field; radius: t.radius; border.width: {ident}.activeFocus ? t.focusWidth : 1; border.color: {ident}.activeFocus ? t.focus : t.border }}
 contentItem: Text {{ text: {ident}.displayText; color: t.text; font.pixelSize: t.fontSize
-leftPadding: 14; rightPadding: 32; verticalAlignment: Text.AlignVCenter; elide: Text.ElideRight }}
+textFormat: Text.PlainText; leftPadding: 14; rightPadding: 32; verticalAlignment: Text.AlignVCenter; elide: Text.ElideRight }}
 indicator: Text {{ text: "▾"; color: t.muted; font.pixelSize: 18
-x: {ident}.width - width - 14; y: ({ident}.height - height) / 2 }}"""
+x: {ident} ? {ident}.width - width - 14 : 0; y: {ident} ? ({ident}.height - height) / 2 : 0 }}
+delegate: ItemDelegate {{ id: choice{i}; required property int index; required property var modelData
+objectName: "select_option_" + {i} + "_" + index
+text: String(modelData); Accessible.name: text
+width: {ident} ? {ident}.width - 12 : 0; implicitHeight: Math.max(t.controlHeight, t.fontSize + 20)
+highlighted: {ident} && {ident}.highlightedIndex === index
+contentItem: Text {{ text: String(choice{i}.modelData); textFormat: Text.PlainText
+color: choice{i}.highlighted ? t.link : t.text; font.pixelSize: t.fontSize
+verticalAlignment: Text.AlignVCenter; elide: Text.ElideRight }}
+background: Rectangle {{ radius: t.smallRadius; color: choice{i}.highlighted || choice{i}.hovered ? t.raised : "transparent" }}
+}}
+popup: Popup {{ objectName: "select_popup_{i}"; y: {ident} ? {ident}.height + 4 : 0; width: {ident} ? {ident}.width : 0
+padding: 6; margins: 8
+implicitHeight: Math.min((contentItem ? contentItem.implicitHeight : 0) + 12, Math.max(80, window ? window.height - 48 : 80), 320)
+contentItem: ListView {{ clip: true; implicitHeight: contentHeight
+model: {ident} && {ident}.popup && {ident}.popup.visible ? {ident}.delegateModel : null
+currentIndex: {ident} ? {ident}.highlightedIndex : -1
+ScrollBar.vertical: ScrollBar {{}}
+}}
+background: Rectangle {{ radius: t.largeRadius; color: t.surface; border.color: t.border }}
+}}"""
         elif kind in {"slider", "spinbox", "progress"}:
             qt = {"slider": "Slider", "spinbox": "SpinBox", "progress": "ProgressBar"}[kind]
             extra = f"from: {p('minimum')}; to: {p('maximum')}; value: {p('value')}"
@@ -436,7 +482,7 @@ NumberAnimation {{ from: 1; to: 0.35; duration: 650 }} }} }} }}"""
             qt = "Label"
             extra = f"""text: {p("text")}; textFormat: Text.PlainText
 property color toneColor: {p("tone")} === "error" ? t.danger : ({p("tone")} === "success" ? t.success : ({p("tone")} === "warning" ? t.warning : t.accent))
-color: toneColor; padding: {12 if kind == "alert" else 8}; font.pixelSize: {p("size")} * n0.state.text_scale
+color: {p("tone")} === "error" ? t.dangerText : ({p("tone")} === "success" ? t.successText : ({p("tone")} === "warning" ? t.warningText : t.infoText)); padding: {12 if kind == "alert" else 8}; font.pixelSize: {p("size")} * n0.state.text_scale
 wrapMode: Text.Wrap
 background: Rectangle {{ radius: {10 if kind == "alert" else 16}
 color: Qt.rgba(parent.toneColor.r, parent.toneColor.g, parent.toneColor.b, 0.13)
@@ -455,7 +501,7 @@ Repeater {{ model: {p("items")}
 RadioButton {{ id: radio{i}; required property var modelData; required property int index
 text: String(modelData); checked: index === {p("index")}
 onClicked: {event("select", "index")}
-contentItem: Text {{ text: radio{i}.text; leftPadding: 30; color: t.text; font.pixelSize: t.fontSize; verticalAlignment: Text.AlignVCenter }}
+contentItem: Text {{ text: radio{i}.text; textFormat: Text.PlainText; leftPadding: 30; color: t.text; font.pixelSize: t.fontSize; verticalAlignment: Text.AlignVCenter }}
 indicator: Rectangle {{ implicitWidth: 22; implicitHeight: 22; radius: 11
 x: radio{i}.leftPadding; y: (radio{i}.height - height) / 2
 color: t.field; border.color: radio{i}.checked || radio{i}.activeFocus ? t.accent : t.border
@@ -594,10 +640,17 @@ property color link: colors.link
 property color focus: colors.focus
 property color onAccent: colors.on_accent
 property color onDanger: colors.on_danger
+property color infoText: colors.info_text
+property color successText: colors.success_text
+property color warningText: colors.warning_text
+property color dangerText: colors.danger_text
 property real controlHeight: design.control_height
 property real inputHeight: design.input_height
 property real rowHeight: design.row_height
 property real radius: design.radius
+property real smallRadius: design.small_radius
+property real largeRadius: design.large_radius
+property real iconSize: design.icon_size
 property real fontSize: design.font_size
 property real smallFont: design.small_font_size
 property real captionSize: design.caption_size

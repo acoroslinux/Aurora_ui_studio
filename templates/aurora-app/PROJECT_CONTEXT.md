@@ -1,6 +1,6 @@
 # Application project context
 
-This is a fresh application project using Aurora UI, a Python API for modern Qt Quick desktop interfaces. Install the matching library on the Debian host using `aurora-ui-studio_1.0.0~rc1_all.deb`. Its Python import is `aurora_ui`.
+This is a fresh application project using Aurora UI, a Python API for modern Qt Quick desktop interfaces. Install the matching library on the Debian host using `aurora-ui-studio_1.0.0~rc2_all.deb`. Its Python import is `aurora_ui`.
 
 The application can be developed independently of the library repository and the conversation in which that library was created. `AGENTS.md` explains the API conventions and runtime. `docs/aurora-ui/` contains the portable English reference.
 

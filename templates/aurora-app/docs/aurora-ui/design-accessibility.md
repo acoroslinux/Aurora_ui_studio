@@ -23,7 +23,7 @@ Themes are `dark` and `light`. Palette overrides apply to both themes until clea
 | `text`, `muted` | Primary and secondary text |
 | `success`, `warning`, `danger` | Semantic status colors |
 
-Read `app.themeColors` for the effective palette, including computed `accent`, `on_accent`, `on_danger`, `focus` and `link`. The computed tokens are not accepted by `configure_theme()`. Foreground colors are selected for the accent/danger backgrounds; the link token is adjusted towards a contrasting color. Custom overrides can still create poor contrast elsewhere.
+Read `app.themeColors` for the effective palette, including computed `accent`, `on_accent`, `on_danger`, `focus`, `link`, `info_text`, `success_text`, `warning_text` and `danger_text`. The computed tokens are not accepted by `configure_theme()`. Foreground colors are selected for the accent/danger backgrounds; the link token is adjusted towards a contrasting color. Badge/Alert text uses derived semantic foregrounds adjusted against the default surfaces and their 13% tinted backgrounds. Custom overrides can still create poor contrast elsewhere.
 
 ## Density and text scaling
 
