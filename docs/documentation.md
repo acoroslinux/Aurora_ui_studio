@@ -61,3 +61,9 @@ Markdown guides remain under `/usr/share/doc/aurora-ui-studio/docs/`. Inventory 
 Edit guides in `docs/*.md`, presentation assets in `docs/assets/`, recipe programs in `examples/recipes/`, and navigation/component explanations in `tools/docs_catalog.py`. `build_docs.py` imports the current library for signatures/defaults instead of copying those values into hand-written HTML.
 
 Rebuild after API or documentation changes. The generated HTML/ZIP live in `dist/`, which is ignored by version control. Treat repository documentation sources as trusted input: Markdown can contain intentional raw HTML.
+
+## Publish on GitHub Pages
+
+The repository includes a GitHub Actions workflow that rebuilds, checks and publishes the portal when documentation or API sources change on `main`. Enable it once in the repository's **Settings → Pages → Build and deployment → Source → GitHub Actions**. The project site is then available at `https://acoroslinux.github.io/Aurora_ui_studio/`. Use **Actions → Publish documentation → Run workflow** to republish manually.
+
+The workflow installs the library and documentation requirements, generates `dist/docs`, validates all local links and Python examples, then deploys that directory as a Pages artifact. The published portal is public according to the GitHub repository's visibility and Pages settings.

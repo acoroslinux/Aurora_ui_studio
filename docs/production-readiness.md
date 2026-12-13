@@ -37,7 +37,7 @@ The local offscreen probe covers both themes at 1, 1.25, 1.5 and 2 device scale 
 | Real prior-release upgrade | Same tool with `--previous previous-release.deb` | Requires the actual previous artifact and disposable target |
 | Keyboard/assistive technology | Target desktop and screen reader | Manual sign-off required |
 | CI execution | Repository CI workflow | Requires enabled Actions and a trusted registered runner |
-| Remote source and documentation deployment | Verified push/deployment result | Main and pages branches pushed; online documentation confirmed by the maintainer |
+| Remote source and documentation deployment | GitHub Actions Pages deployment | Verify the workflow succeeds and the online portal matches the current API |
 
 Statuses must be updated from actual evidence. Do not mark the release stable while a required gate is unavailable or failing. Prefer a narrower explicit supported matrix to an untested broad claim.
 
@@ -85,8 +85,4 @@ There is no current contractual support period or response-time SLA. Report vuln
 
 ## Online documentation
 
-The maintainer has confirmed that the RC1 documentation is online at https://manuelr1.codeberg.page/aurora-ui-studio/. The RC2 documentation is built locally with the candidate; confirm its version when updating the public site.
-
-A separate Site identity has been reserved and the static source is prepared under the independent `website/` checkout, with its registered identity mirrored in `packaging/documentation-site.json`. It is not a live deployment until source synchronization and a successful deployment complete. No public URL should be advertised as live based only on registration.
-
-The repository can alternatively use Codeberg Pages. Its current service requires a git-pages webhook or an Actions deployment; simply pushing a `pages` branch is not sufficient to assume publication. See [Codeberg's Pages instructions](https://docs.codeberg.org/codeberg-pages/) and [runner requirements](https://docs.codeberg.org/ci/actions/).
+GitHub Pages deployment is handled by `.github/workflows/docs-pages.yml`. The repository must have **Settings → Pages → Build and deployment → Source** set to **GitHub Actions**. The workflow build and deployment result, rather than a local artifact or a successful push, is the evidence that the site is live.

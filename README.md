@@ -101,7 +101,7 @@ python -m pip install -r requirements-docs.txt
 /usr/bin/python3 tools/check_docs.py
 ```
 
-Open `dist/docs/index.html` or extract `dist/aurora-ui-docs-1.0.0rc4.zip`. Debian packages include the same portal at `/usr/share/doc/aurora-ui-studio/html/index.html`. No server or internet access is needed to read it. See the [documentation build guide](docs/documentation.md) for complete instructions.
+Open `dist/docs/index.html`, visit the [online documentation](https://acoroslinux.github.io/Aurora_ui_studio/), or extract `dist/aurora-ui-docs-1.0.0rc4.zip`. Debian packages include the same portal at `/usr/share/doc/aurora-ui-studio/html/index.html`. No server or internet access is needed to read the local copy. See the [documentation build guide](docs/documentation.md) for complete instructions.
 
 Nine complete programs in `examples/recipes/` cover greeting/state, validation, editable tables, background work, reusable views/routes, appearance, charts/export and paged loading. Each supports `--smoke-test` and `--screenshot`. The inventory application remains source-only and is excluded from Debian/wheel packages.
 
