@@ -24,6 +24,34 @@ Or use the installed `aurora-ui-studio` command. See [professional features](pro
 
 Start with the [recipe gallery](examples.md) to see the full Python behind forms, data tables, charts and navigation. Each recipe supports `--screenshot /tmp/preview.png` for a software-rendered image.
 
+## Recipe previews
+
+These screenshots are rendered from the runnable recipes with Qt Quick's software backend. Open each linked tutorial for the complete program and instructions.
+
+### Project dashboard
+
+![Responsive project dashboard with search and status cards](assets/example-dashboard.png)
+
+[Open the dashboard tutorial](recipes/project_dashboard.md).
+
+### Validated form
+
+![A themed form with required fields, validation feedback and submit action](assets/example-forms.png)
+
+[Open the forms tutorial](recipes/forms.md).
+
+### Editable data table
+
+![A data table with typed rows, selection and editing controls](assets/example-data-table.png)
+
+[Open the data table tutorial](recipes/data_table.md).
+
+### Charts
+
+![A themed chart example with chart controls and plotted data](assets/example-charts.png)
+
+[Open the charts tutorial](recipes/charts.md).
+
 ## Regenerate application previews
 
 ```bash

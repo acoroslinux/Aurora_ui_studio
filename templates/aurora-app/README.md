@@ -1,6 +1,6 @@
 # Aurora application starter
 
-A standalone project for the system-installed Aurora UI 1.0.0rc2 API. It does not depend on the original library checkout or its conversation history.
+A standalone project for the system-installed Aurora UI 1.0.0rc4 API. It does not depend on the original library checkout or its conversation history.
 
 ## Run
 

@@ -1,6 +1,6 @@
 # Production readiness and release gates
 
-Aurora UI **1.0.0rc2** is a release candidate, not an approved stable release. The candidate makes release checks reproducible and records limits explicitly. A configured workflow or a generated report is not proof that an external platform check ran.
+Aurora UI **1.0.0rc4** is a release candidate, not an approved stable release. The candidate makes release checks reproducible and records limits explicitly. A configured workflow or a generated report is not proof that an external platform check ran.
 
 ## Ownership and licensing
 
@@ -72,7 +72,7 @@ Use an isolated disposable Docker container, never your workstation:
 ```bash
 docker run --rm -e AURORA_DISPOSABLE_CONTAINER=1 \
   -v "$PWD:/source:ro" -w /source debian:13 \
-  sh -c 'apt-get update && apt-get install -y python3 && python3 tools/deb_lifecycle.py --package /source/dist/aurora-ui-studio_1.0.0~rc2_all.deb --previous /source/dist/aurora-ui-studio_0.15.0_all.deb'
+  sh -c 'apt-get update && apt-get install -y python3 && python3 tools/deb_lifecycle.py --package /source/dist/aurora-ui-studio_1.0.0~rc4_all.deb --previous /source/dist/aurora-ui-studio_0.15.0_all.deb'
 ```
 
 Provide real artifact paths. Without `--previous`, the tool tests install/reinstall/purge and explicitly reports upgrade as not run. The environment flag/root/container checks are safeguards, not permission to use a valuable existing container. Docker must be available and the host must allow the daemon connection; it is not usable in this session.

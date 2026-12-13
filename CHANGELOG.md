@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.0rc4 — category icon set
+
+- Added themed outline icons for packages, internet, images, multimedia, games, development, office and utilities.
+- Kept new icon names available through the existing `Icon` component and `available_icons()` API.
+
+## 1.0.0rc3 — multiline output controls
+
+- Added a public `TextArea.wrap` option, enabled by default, for multiline content.
+- Preserved explicit no-wrap behavior for logs and other fixed-line output.
+
 ## 1.0.0rc2 — interface refinements
 
 - Optional leading icons and clear actions on Input/TextArea, preserving text bindings, focus and single input-event delivery.

@@ -1,4 +1,4 @@
-# Aurora UI · release candidate 1.0.0rc2
+# Aurora UI · release candidate 1.0.0rc4
 
 A Python library independent of Tkinter, with its own API and Qt Quick as its graphics engine. **Aurora is a provisional name.** Applications are written in Python; the library generates QML internally. The interface, built-in messages, examples and documentation are in English.
 
@@ -101,7 +101,7 @@ python -m pip install -r requirements-docs.txt
 /usr/bin/python3 tools/check_docs.py
 ```
 
-Open `dist/docs/index.html` or extract `dist/aurora-ui-docs-1.0.0rc2.zip`. Debian packages include the same portal at `/usr/share/doc/aurora-ui-studio/html/index.html`. No server or internet access is needed to read it. See the [documentation build guide](docs/documentation.md) for complete instructions.
+Open `dist/docs/index.html` or extract `dist/aurora-ui-docs-1.0.0rc4.zip`. Debian packages include the same portal at `/usr/share/doc/aurora-ui-studio/html/index.html`. No server or internet access is needed to read it. See the [documentation build guide](docs/documentation.md) for complete instructions.
 
 Nine complete programs in `examples/recipes/` cover greeting/state, validation, editable tables, background work, reusable views/routes, appearance, charts/export and paged loading. Each supports `--smoke-test` and `--screenshot`. The inventory application remains source-only and is excluded from Debian/wheel packages.
 

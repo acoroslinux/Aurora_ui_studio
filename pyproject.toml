@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aurora-ui-prototype"
-version = "1.0.0rc2"
+version = "1.0.0rc4"
 description = "A Python API for Qt Quick interfaces, independent of Tkinter"
 readme = "README.md"
 license = "GPL-3.0-only"

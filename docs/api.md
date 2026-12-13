@@ -50,7 +50,7 @@ with ui.Split(orientation="horizontal", fill_width=True, fill_height=True):
 
 ## Text, images and feedback
 
-`Text` supports `text`, `size`, `weight` (`normal`, `medium`, `bold`), `color`, `muted` and `wrap`. Text is plain, without HTML/QML interpretation. For local images, use `Image(source=Path("photo.png").resolve().as_uri())`; remote images need network access.
+`Text` supports `text`, `size`, `weight` (`normal`, `medium`, `bold`), `color`, `muted` and `wrap`. `TextArea` also supports `wrap` (default `True`) to control multiline line wrapping. Text is plain, without HTML/QML interpretation. For local images, use `Image(source=Path("photo.png").resolve().as_uri())`; remote images need network access.
 
 `Badge` and `Alert` add `tone="info" | "success" | "warning" | "error"`. `Busy(running=True)` shows an animated indicator. `Progress` supports `value`, `minimum`, `maximum` and `indeterminate`.
 

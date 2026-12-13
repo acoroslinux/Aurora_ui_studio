@@ -102,7 +102,7 @@ ui.IconButton("save", label="Save changes", on_click=save)
 print(ui.available_icons())
 ```
 
-Included names are `back`, `check`, `close`, `file`, `folder`, `forward`, `minus`, `plus`, `refresh`, `save`, `search`, `settings`, `window`.
+Included names are `back`, `briefcase`, `check`, `close`, `code`, `file`, `folder`, `forward`, `gamepad`, `globe`, `image`, `minus`, `package`, `play`, `plus`, `refresh`, `save`, `search`, `settings`, `window`, and `wrench`.
 
 These original stroke drawings use Qt Quick Canvas, without an icon font or additional SVG plugin. Colors follow the theme and button variant/state. `Icon.color` overrides the color. Names refer to the included set rather than system icons.
 

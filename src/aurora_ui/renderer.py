@@ -376,7 +376,7 @@ background: Rectangle {{ radius: t ? t.smallRadius : 6; color: parent && t && (p
             if kind == "input":
                 extra += f"\nechoMode: {p('password')} ? TextInput.Password : TextInput.Normal\nonAccepted: {event('submit', 'text')}"
             else:
-                extra += "\nwrapMode: TextEdit.Wrap; implicitHeight: 110"
+                extra += f"\nwrapMode: {p('wrap')} ? TextEdit.Wrap : TextEdit.NoWrap; implicitHeight: 110"
         elif kind in {"checkbox", "switch"}:
             qt = "CheckBox" if kind == "checkbox" else "Switch"
             extra = f"text: {p('text')}; checked: {p('checked')}; font.pixelSize: t.fontSize\nonToggled: {event('toggle', 'checked')}"

@@ -299,7 +299,7 @@ class Input(Component):
 
 class TextArea(Input):
     kind = "textarea"
-    defaults = {**Input.defaults}
+    defaults = {**Input.defaults, "wrap": True}
     events = ("input",)
 
 

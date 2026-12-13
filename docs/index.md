@@ -48,6 +48,6 @@ Browse the [visual gallery](gallery.md) for the showcase and workbench. The inve
 
 ## Status and scope
 
-These documents describe **Aurora UI 1.0.0rc2**, an experimental API. Examples and built-in interface text use English. Qt/PySide6 6.8 or later is required; Debian is the locally validated platform. See [compatibility and limits](compatibility.md) before committing to platform-specific behavior or long-term API assumptions.
+These documents describe **Aurora UI 1.0.0rc4**, an experimental API. Examples and built-in interface text use English. Qt/PySide6 6.8 or later is required; Debian is the locally validated platform. See [compatibility and limits](compatibility.md) before committing to platform-specific behavior or long-term API assumptions.
 
 The HTML portal runs from local files, works without a network connection and has no third-party scripts or fonts. Use the search button or **Ctrl+K / ⌘K** to search the documentation.
