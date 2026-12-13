@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Component reference ¶ The HTML reference documents every name exported by aurora_ui , using the current library for constructor signatures, inherited default state, declared events"><meta name="color-scheme" content="dark light">
+<title>Component reference · Aurora UI</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/highlight.css">
+<script src="assets/theme.js"></script></head>
+<body class="article-page"><a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar"><button class="menu-toggle icon-button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">A</span><span>Aurora<span class="brand-ui"> UI</span></span><span class="docs-label">Docs</span></a>
+<span class="version">v1.0.0rc4<span class="version-dot" aria-hidden="true"></span></span>
+<button class="search-trigger" aria-haspopup="dialog"><span aria-hidden="true">⌕</span><span>Search documentation…</span><kbd>Ctrl K</kbd></button>
+<button class="theme-toggle icon-button" aria-label="Switch color theme" title="Switch color theme">◐</button><a class="header-start" href="getting-started.html">Get started</a></header>
+<div class="layout"><aside id="sidebar" class="sidebar" aria-label="Documentation navigation"><div class="sidebar-intro"><span class="eyebrow">THE PYTHON DESKTOP TOOLKIT</span><p>Ideas into interfaces.</p></div><nav><div class="nav-group"><p>Start here</p><a href="index.html">Overview</a><a href="getting-started.html">Installation &amp; first window</a><a href="concepts.html">Core concepts</a><a href="examples.html">Examples &amp; recipes</a></div><div class="nav-group"><p>Build interfaces</p><a href="api.html">Practical API guide</a><a href="design-accessibility.html">Design &amp; accessibility</a><a href="composition.html">Views &amp; navigation</a><a href="tabs.html">Document tabs</a><a href="motion.html">Animation &amp; motion</a><a href="settings-toolbars.html">Settings, icons &amp; toolbars</a></div><div class="nav-group"><p>Work with data</p><a href="data-windows.html">Models, tables &amp; trees</a><a href="paging.html">Background paging</a><a href="columns.html">Column layout &amp; CSV</a><a href="professional.html">Cells, charts, docks &amp; undo</a></div><div class="nav-group"><p>Application workflows</p><a href="application-guide.html">Application structure</a><a href="tasks-errors.html">Tasks &amp; error handling</a><a href="commands.html">Commands &amp; shortcuts</a><a href="context-menus.html">Context menus</a><a href="closing.html">Unsaved work &amp; closing</a></div><div class="nav-group"><p>Reference &amp; delivery</p><a href="reference.html" class="active" aria-current="page">Component reference</a><a href="production-readiness.html">Production readiness</a><a href="license.html">Author &amp; license</a><a href="gallery.html">Visual gallery</a><a href="distribution.html">Debian distribution</a><a href="documentation.html">Offline HTML &amp; downloads</a><a href="testing.html">Testing &amp; validation</a><a href="troubleshooting.html">Troubleshooting</a><a href="compatibility.html">Compatibility &amp; limits</a><a href="architecture.html">Internal architecture</a></div></nav><div class="sidebar-footer"><span class="status-dot"></span> Offline ready · Experimental API</div></aside>
+<div class="page-content"><main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html">Documentation</a><span aria-hidden="true">/</span><span>Reference &amp; delivery</span></div>
+<article><h1 id="component-reference">Component reference<a class="headerlink" href="#component-reference" title="Permanent link">¶</a></h1>
+<p>The HTML reference documents every name exported by <code>aurora_ui</code>, using the current library for constructor signatures, inherited default state, declared events and callable/property listings.</p>
+<h2 id="how-to-read-a-component-page">How to read a component page<a class="headerlink" href="#how-to-read-a-component-page" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Constructor</strong> shows positional and explicit keyword arguments. Most components also accept state properties and <code>on_event</code> callbacks through <code>**properties</code> or <code>**kwargs</code>.</li>
+<li><strong>Default state</strong> lists inherited state keys and their actual default values. Common layout/accessibility keys may be accepted even when absent from the default map.</li>
+<li><strong>Events</strong> lists accepted callbacks. Programmatic <code>.set()</code> does not simulate those user interactions.</li>
+<li><strong>Methods and properties</strong> includes public Aurora-defined members. Lower-level Qt/rendering hooks are separated from normal application operations.</li>
+</ul>
+<p>All visual components inherit the lifecycle/state operations documented under <code>Component</code>. QObject-native methods inherited directly from Qt are outside the generated Aurora member list; consult the matching PySide6 version when using <code>.native</code> or custom Qt models.</p>
+<h2 id="shared-conventions">Shared conventions<a class="headerlink" href="#shared-conventions" title="Permanent link">¶</a></h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Convention</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>parent</code> omitted</td>
+<td>Use the enclosing component's <code>with</code> context</td>
+</tr>
+<tr>
+<td><code>parent=None</code></td>
+<td>Construct an unattached component</td>
+</tr>
+<tr>
+<td><code>.get(key)</code></td>
+<td>Read component state, with defensive copies</td>
+</tr>
+<tr>
+<td><code>.set(**changes)</code></td>
+<td>Validate and update state</td>
+</tr>
+<tr>
+<td><code>.on(event, callback)</code></td>
+<td>Set/replace a callback</td>
+</tr>
+<tr>
+<td><code>.bind(target_key, source, source_key, transform=...)</code></td>
+<td>One-way live binding</td>
+</tr>
+<tr>
+<td><code>.native</code></td>
+<td>Native Qt object after mounting</td>
+</tr>
+<tr>
+<td>Indices</td>
+<td>Zero-based; table callbacks retain source coordinates</td>
+</tr>
+<tr>
+<td>Dimensions</td>
+<td>Qt logical pixels</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="reference-categories">Reference categories<a class="headerlink" href="#reference-categories" title="Permanent link">¶</a></h2>
+<p>The HTML build expands the categories below into an individual page for every exported name. Use the <a href="api.html">practical guide</a> for explanations and composed examples, and <a href="concepts.html">core concepts</a> for common layout/accessibility properties.</p>
+<h2 id="application-and-composition">Application and composition<a class="headerlink" href="#application-and-composition" title="Permanent link">¶</a></h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>API</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="reference/app.html">App</a></td>
+<td>Own the main window, Qt Quick engine, theme, task executor and application lifecycle.</td>
+</tr>
+<tr>
+<td><a href="reference/component.html">Component</a></td>
+<td>Base class for live component state, callbacks, bindings and tree ownership.</td>
+</tr>
+<tr>
+<td><a href="reference/view.html">View</a></td>
+<td>Create a reusable column-like component by implementing compose(), defaults and events.</td>
+</tr>
+<tr>
+<td><a href="reference/router.html">Router</a></td>
+<td>Navigate between lazy Python page factories with route parameters, history and optional caching.</td>
+</tr>
+<tr>
+<td><a href="reference/window.html">Window</a></td>
+<td>Manage a secondary application window with preserved content, geometry and close guards.</td>
+</tr>
+<tr>
+<td><a href="reference/closerequest.html">CloseRequest</a></td>
+<td>Accept, reject or defer a one-shot coordinated close decision on the UI thread.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="layout-containers">Layout containers<a class="headerlink" href="#layout-containers" title="Permanent link">¶</a></h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>API</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="reference/column.html">Column</a></td>
+<td>Arrange child controls vertically with configurable padding and gaps.</td>
+</tr>
+<tr>
+<td><a href="reference/row.html">Row</a></td>
+<td>Arrange child controls horizontally with configurable padding and gaps.</td>
+</tr>
+<tr>
+<td><a href="reference/grid.html">Grid</a></td>
+<td>Arrange content in a fixed or width-adaptive number of columns.</td>
+</tr>
+<tr>
+<td><a href="reference/card.html">Card</a></td>
+<td>Group related content on a rounded themed surface using a vertical layout.</td>
+</tr>
+<tr>
+<td><a href="reference/scroll.html">Scroll</a></td>
+<td>Make a vertical content layout scroll when it exceeds the available viewport.</td>
+</tr>
+<tr>
+<td><a href="reference/split.html">Split</a></td>
+<td>Provide horizontally or vertically arranged panels with user-draggable dividers.</td>
+</tr>
+<tr>
+<td><a href="reference/spacer.html">Spacer</a></td>
+<td>Consume available layout space; default fill flags are enabled in both dimensions.</td>
+</tr>
+<tr>
+<td><a href="reference/separator.html">Separator</a></td>
+<td>Draw a themed visual divider between related groups.</td>
+</tr>
+<tr>
+<td><a href="reference/collapsible.html">Collapsible</a></td>
+<td>Show or hide a vertical content group with expansion state and optional animation.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="content-and-feedback">Content and feedback<a class="headerlink" href="#content-and-feedback" title="Permanent link">¶</a></h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>API</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="reference/text.html">Text</a></td>
+<td>Display plain, optionally wrapped text with size, weight and semantic muted styling.</td>
+</tr>
+<tr>
+<td><a href="reference/image.html">Image</a></td>
+<td>Display a local or Qt-supported URL image; use file URIs for local resources.</td>
+</tr>
+<tr>
+<td><a href="reference/icon.html">Icon</a></td>
+<td>Draw one of Aurora's built-in stroke icons without an external icon font.</td>
+</tr>
+<tr>
+<td><a href="reference/badge.html">Badge</a></td>
+<td>Present a short status label with info, success, warning or error tone.</td>
+</tr>
+<tr>
+<td><a href="reference/alert.html">Alert</a></td>
+<td>Display a themed informational, success, warning or error message in the layout.</td>
+</tr>
+<tr>
+<td><a href="reference/busy.html">Busy</a></td>
+<td>Display an animated busy indicator controlled by its running state.</td>
+</tr>
+<tr>
+<td><a href="reference/progress.html">Progress</a></td>
+<td>Display a determinate value range or an indeterminate progress indicator.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="forms-and-controls">Forms and controls<a class="headerlink" href="#forms-and-controls" title="Permanent link">¶</a></h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>API</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="reference/form.html">Form</a></td>
+<td>Collect named descendant field values and validate every descendant text input.</td>
+</tr>
+<tr>
+<td><a href="reference/input.html">Input</a></td>
+<td>Edit one line of text with optional password mode, validation and submit callbacks.</td>
+</tr>
+<tr>
+<td><a href="reference/textarea.html">TextArea</a></td>
+<td>Edit multiple lines of text with the same validation contract as Input.</td>
+</tr>
+<tr>
+<td><a href="reference/button.html">Button</a></td>
+<td>Invoke a callback, optionally showing an icon or maintaining a checkable state.</td>
+</tr>
+<tr>
+<td><a href="reference/iconbutton.html">IconButton</a></td>
+<td>Provide a compact icon action with an accessible text label.</td>
+</tr>
+<tr>
+<td><a href="reference/checkbox.html">CheckBox</a></td>
+<td>Edit a boolean checked state with a visible text label.</td>
+</tr>
+<tr>
+<td><a href="reference/switch.html">Switch</a></td>
+<td>Edit a boolean setting using a switch-style control.</td>
+</tr>
+<tr>
+<td><a href="reference/select.html">Select</a></td>
+<td>Choose an item from a string list; state and callbacks use zero-based indices.</td>
+</tr>
+<tr>
+<td><a href="reference/radiogroup.html">RadioGroup</a></td>
+<td>Choose one option from a visible group of labeled choices.</td>
+</tr>
+<tr>
+<td><a href="reference/slider.html">Slider</a></td>
+<td>Adjust a numeric value over a range using a draggable control.</td>
+</tr>
+<tr>
+<td><a href="reference/spinbox.html">SpinBox</a></td>
+<td>Adjust an integer-style value using a field and step controls.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="navigation-and-commands">Navigation and commands<a class="headerlink" href="#navigation-and-commands" title="Permanent link">¶</a></h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>API</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="reference/tabs.html">Tabs</a></td>
+<td>Manage Page children with selection, dynamic addition, reordering and close requests.</td>
+</tr>
+<tr>
+<td><a href="reference/page.html">Page</a></td>
+<td>Declare a tab's title, closability and vertically arranged page content.</td>
+</tr>
+<tr>
+<td><a href="reference/listbox.html">ListBox</a></td>
+<td>Select a zero-based item from a scrollable string list.</td>
+</tr>
+<tr>
+<td><a href="reference/toolbar.html">ToolBar</a></td>
+<td>Arrange application actions horizontally in a themed toolbar.</td>
+</tr>
+<tr>
+<td><a href="reference/menubar.html">MenuBar</a></td>
+<td>Host Menu children attached to the application window.</td>
+</tr>
+<tr>
+<td><a href="reference/menu.html">Menu</a></td>
+<td>Group actions, separators and nested submenus under a title.</td>
+</tr>
+<tr>
+<td><a href="reference/menuseparator.html">MenuSeparator</a></td>
+<td>Separate groups of actions in a menu.</td>
+</tr>
+<tr>
+<td><a href="reference/action.html">Action</a></td>
+<td>Share a callback, shortcut and enabled/checkable state between command surfaces.</td>
+</tr>
+<tr>
+<td><a href="reference/commandpalette.html">CommandPalette</a></td>
+<td>Search and execute registered actions by title, category, keywords and description.</td>
+</tr>
+<tr>
+<td><a href="reference/contextmenu.html">ContextMenu</a></td>
+<td>Present a shared action collection against a source snapshot and optional prepared data.</td>
+</tr>
+<tr>
+<td><a href="reference/contextarea.html">ContextArea</a></td>
+<td>Add pointer and keyboard context-menu gestures to a content layout.</td>
+</tr>
+<tr>
+<td><a href="reference/menubutton.html">MenuButton</a></td>
+<td>Open a shared context menu from a standard button.</td>
+</tr>
+<tr>
+<td><a href="reference/menucontext.html">MenuContext</a></td>
+<td>Carry the source component and captured data for a context-menu invocation.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="data-and-workspaces">Data and workspaces<a class="headerlink" href="#data-and-workspaces" title="Permanent link">¶</a></h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>API</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="reference/table.html">Table</a></td>
+<td>Display/edit a simple in-memory list of equal-width columns with source-row indices.</td>
+</tr>
+<tr>
+<td><a href="reference/tablemodel.html">TableModel</a></td>
+<td>Store typed scalar rows in a Qt model with validation, incremental changes and optional undo.</td>
+</tr>
+<tr>
+<td><a href="reference/datatable.html">DataTable</a></td>
+<td>Display a Qt source model with virtualized cells, filtering, sorting and logical column layout.</td>
+</tr>
+<tr>
+<td><a href="reference/pagedtablemodel.html">PagedTableModel</a></td>
+<td>Load read-only source batches in workers using an application-supplied provider.</td>
+</tr>
+<tr>
+<td><a href="reference/pagerequest.html">PageRequest</a></td>
+<td>Describe a provider request using offset, limit and a defensive JSON query copy.</td>
+</tr>
+<tr>
+<td><a href="reference/pageresult.html">PageResult</a></td>
+<td>Return materialized rows with optional total count and explicit has_more information.</td>
+</tr>
+<tr>
+<td><a href="reference/tree.html">Tree</a></td>
+<td>Display and select a hierarchy backed by TreeModel, with stable node IDs.</td>
+</tr>
+<tr>
+<td><a href="reference/treemodel.html">TreeModel</a></td>
+<td>Store and mutate a single-column hierarchy of ID/text/children nodes using Qt notifications.</td>
+</tr>
+<tr>
+<td><a href="reference/cell.html">Cell</a></td>
+<td>Create JSON presentation configurations for text, checkbox, selector, progress, image or button cells.</td>
+</tr>
+<tr>
+<td><a href="reference/chart.html">Chart</a></td>
+<td>Draw line, bar or pie series with point callbacks, keyboard inspection and PNG export.</td>
+</tr>
+<tr>
+<td><a href="reference/dockarea.html">DockArea</a></td>
+<td>Arrange DockPanel children in five resizable regions and restore named panel layouts.</td>
+</tr>
+<tr>
+<td><a href="reference/dockpanel.html">DockPanel</a></td>
+<td>Move, detach, hide and reopen workspace content while preserving its native controls.</td>
+</tr>
+<tr>
+<td><a href="reference/undostack.html">UndoStack</a></td>
+<td>Record bounded atomic redo/undo commands and create synchronized menu actions.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="dialogs-settings-and-motion">Dialogs, settings and motion<a class="headerlink" href="#dialogs-settings-and-motion" title="Permanent link">¶</a></h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>API</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="reference/dialog.html">Dialog</a></td>
+<td>Open a themed modal confirmation or custom-content dialog attached to the host.</td>
+</tr>
+<tr>
+<td><a href="reference/filedialog.html">FileDialog</a></td>
+<td>Choose local file paths in open, open_many or save mode; saving contents is application-owned.</td>
+</tr>
+<tr>
+<td><a href="reference/folderdialog.html">FolderDialog</a></td>
+<td>Choose a local directory, optionally opting into the platform's native dialog.</td>
+</tr>
+<tr>
+<td><a href="reference/colordialog.html">ColorDialog</a></td>
+<td>Choose a color using a Qt dialog or optional system-native integration.</td>
+</tr>
+<tr>
+<td><a href="reference/settings.html">Settings</a></td>
+<td>Read, modify and atomically save finite JSON preferences with defensive copies.</td>
+</tr>
+<tr>
+<td><a href="reference/settingserror.html">SettingsError</a></td>
+<td>Report invalid preference data, incompatible snapshots or an unsupported settings format.</td>
+</tr>
+<tr>
+<td><a href="reference/tween.html">Tween</a></td>
+<td>Describe an animation of numeric/color component properties with duration and easing.</td>
+</tr>
+<tr>
+<td><a href="reference/sequence.html">Sequence</a></td>
+<td>Play several animation plans one after another.</td>
+</tr>
+<tr>
+<td><a href="reference/parallel.html">Parallel</a></td>
+<td>Play several animation plans concurrently.</td>
+</tr>
+<tr>
+<td><a href="reference/animation.html">Animation</a></td>
+<td>Control a running animation handle through pause, resume, cancellation and status.</td>
+</tr>
+<tr>
+<td><a href="reference/available_icons.html">available_icons</a></td>
+<td>Return the available built-in icon names for Icon and icon-bearing buttons.</td>
+</tr>
+</tbody>
+</table></div></article><nav class="page-pager" aria-label="Adjacent pages"><a href="closing.html"><span>Previous</span><strong>Unsaved work &amp; closing </strong></a><a href="production-readiness.html"><span>Next</span><strong>Production readiness →</strong></a></nav><footer class="article-footer"><span>© 2026 Manuel Rosa · Aurora UI 1.0.0rc4</span><a href="license.html">GPL-3.0-only</a><a href="_sources/reference.md" download>Markdown source</a></footer></main>
+<aside class="page-toc" aria-label="On this page"><p>ON THIS PAGE</p><div class="toc">
+<ul>
+<li><a href="#how-to-read-a-component-page">How to read a component page</a></li>
+<li><a href="#shared-conventions">Shared conventions</a></li>
+<li><a href="#reference-categories">Reference categories</a></li>
+<li><a href="#application-and-composition">Application and composition</a></li>
+<li><a href="#layout-containers">Layout containers</a></li>
+<li><a href="#content-and-feedback">Content and feedback</a></li>
+<li><a href="#forms-and-controls">Forms and controls</a></li>
+<li><a href="#navigation-and-commands">Navigation and commands</a></li>
+<li><a href="#data-and-workspaces">Data and workspaces</a></li>
+<li><a href="#dialogs-settings-and-motion">Dialogs, settings and motion</a></li>
+</ul>
+</div>
+<div class="toc-note"><span class="status-dot"></span><strong>Built for your next idea.</strong><span>Python at the surface.<br>Qt Quick underneath.</span></div></aside></div></div>
+<dialog id="search-dialog" aria-labelledby="search-title"><div class="search-heading"><h2 id="search-title">Search the documentation</h2><button class="close-search icon-button" aria-label="Close search">×</button></div><label class="sr-only" for="search-input">Search by component, topic or method</label><input id="search-input" type="search" autocomplete="off" placeholder="Try DataTable, validation, background tasks…"><p id="search-status" role="status" aria-live="polite">Type to search guides, components and examples.</p><div id="search-results"></div><div class="search-footer">↑ ↓ Navigate <span>Enter Open</span><span>Esc Close</span></div></dialog>
+<script src="assets/search-index.js"></script><script src="assets/app.js" data-root="." defer></script></body></html>

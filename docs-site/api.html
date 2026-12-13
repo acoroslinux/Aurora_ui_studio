@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Practical API reference ¶ Construction and state ¶ Create an App with exactly one main content component. A MenuBar , actions and dialogs may be siblings directly inside App . Decl"><meta name="color-scheme" content="dark light">
+<title>Practical API guide · Aurora UI</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/highlight.css">
+<script src="assets/theme.js"></script></head>
+<body class="article-page"><a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar"><button class="menu-toggle icon-button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">A</span><span>Aurora<span class="brand-ui"> UI</span></span><span class="docs-label">Docs</span></a>
+<span class="version">v1.0.0rc4<span class="version-dot" aria-hidden="true"></span></span>
+<button class="search-trigger" aria-haspopup="dialog"><span aria-hidden="true">⌕</span><span>Search documentation…</span><kbd>Ctrl K</kbd></button>
+<button class="theme-toggle icon-button" aria-label="Switch color theme" title="Switch color theme">◐</button><a class="header-start" href="getting-started.html">Get started</a></header>
+<div class="layout"><aside id="sidebar" class="sidebar" aria-label="Documentation navigation"><div class="sidebar-intro"><span class="eyebrow">THE PYTHON DESKTOP TOOLKIT</span><p>Ideas into interfaces.</p></div><nav><div class="nav-group"><p>Start here</p><a href="index.html">Overview</a><a href="getting-started.html">Installation &amp; first window</a><a href="concepts.html">Core concepts</a><a href="examples.html">Examples &amp; recipes</a></div><div class="nav-group"><p>Build interfaces</p><a href="api.html" class="active" aria-current="page">Practical API guide</a><a href="design-accessibility.html">Design &amp; accessibility</a><a href="composition.html">Views &amp; navigation</a><a href="tabs.html">Document tabs</a><a href="motion.html">Animation &amp; motion</a><a href="settings-toolbars.html">Settings, icons &amp; toolbars</a></div><div class="nav-group"><p>Work with data</p><a href="data-windows.html">Models, tables &amp; trees</a><a href="paging.html">Background paging</a><a href="columns.html">Column layout &amp; CSV</a><a href="professional.html">Cells, charts, docks &amp; undo</a></div><div class="nav-group"><p>Application workflows</p><a href="application-guide.html">Application structure</a><a href="tasks-errors.html">Tasks &amp; error handling</a><a href="commands.html">Commands &amp; shortcuts</a><a href="context-menus.html">Context menus</a><a href="closing.html">Unsaved work &amp; closing</a></div><div class="nav-group"><p>Reference &amp; delivery</p><a href="reference.html">Component reference</a><a href="production-readiness.html">Production readiness</a><a href="license.html">Author &amp; license</a><a href="gallery.html">Visual gallery</a><a href="distribution.html">Debian distribution</a><a href="documentation.html">Offline HTML &amp; downloads</a><a href="testing.html">Testing &amp; validation</a><a href="troubleshooting.html">Troubleshooting</a><a href="compatibility.html">Compatibility &amp; limits</a><a href="architecture.html">Internal architecture</a></div></nav><div class="sidebar-footer"><span class="status-dot"></span> Offline ready · Experimental API</div></aside>
+<div class="page-content"><main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html">Documentation</a><span aria-hidden="true">/</span><span>Build interfaces</span></div>
+<article><h1 id="practical-api-reference">Practical API reference<a class="headerlink" href="#practical-api-reference" title="Permanent link">¶</a></h1>
+<h2 id="construction-and-state">Construction and state<a class="headerlink" href="#construction-and-state" title="Permanent link">¶</a></h2>
+<p>Create an <code>App</code> with exactly one main content component. A <code>MenuBar</code>, actions and dialogs may be siblings directly inside <code>App</code>. Declare the main structure before <code>build()</code>/<code>run()</code>; layouts then support incremental additions, removal and replacement. See <a href="composition.html">composition and navigation</a>.</p>
+<div class="codehilite"><pre><span></span><code><span class="k">with</span> <span class="n">app</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">Column</span><span class="p">(</span><span class="n">padding</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span> <span class="n">fill_width</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">fill_height</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+        <span class="n">field</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">Input</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="s2">&quot;Hello&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;message&quot;</span><span class="p">)</span>
+        <span class="n">label</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">Text</span><span class="p">()</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="s2">&quot;text&quot;</span><span class="p">,</span> <span class="n">field</span><span class="p">,</span> <span class="s2">&quot;text&quot;</span><span class="p">,</span> <span class="n">transform</span><span class="o">=</span><span class="nb">str</span><span class="o">.</span><span class="n">upper</span><span class="p">)</span>
+        <span class="n">button</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">Button</span><span class="p">(</span><span class="s2">&quot;Run&quot;</span><span class="p">)</span>
+        <span class="n">button</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="s2">&quot;click&quot;</span><span class="p">,</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">app</span><span class="o">.</span><span class="n">notify</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;text&quot;</span><span class="p">)))</span>
+</code></pre></div>
+
+<ul>
+<li><code>.get("text")</code> returns a defensive copy.</li>
+<li><code>.set(text="New text", enabled=True)</code> validates and applies properties together.</li>
+<li><code>.on("click", callback)</code> sets/replaces a handler, including after building.</li>
+<li><code>.bind("text", source, "text", transform=function)</code> creates a one-way live binding.</li>
+<li><code>.unbind("text")</code> removes the binding and preserves the last value.</li>
+<li><code>.native</code> exposes the Qt object after building; direct use follows the relevant Qt API.</li>
+</ul>
+<p>Mutating a returned list does not update the interface. Use <code>.set()</code>. Bindings must have valid transformations and avoid cycles. Calling <code>.set()</code> does not remove a binding; use <code>.unbind()</code> to take permanent control of a property.</p>
+<h2 id="layouts">Layouts<a class="headerlink" href="#layouts" title="Permanent link">¶</a></h2>
+<p>Visual components accept <code>width</code>, <code>height</code>, minimum/maximum dimensions, <code>fill_width</code>, <code>fill_height</code>, <code>stretch</code>, <code>visible</code>, <code>enabled</code>, <code>tooltip</code> and <code>accessible_name</code>. Dimensions are preferences in Qt logical units; layouts determine actual sizes.</p>
+<p><code>Column</code>, <code>Row</code>, <code>Grid</code>, <code>Card</code>, <code>Scroll</code>, <code>Page</code> and <code>Form</code> support <code>gap</code> and <code>padding</code>. <code>Grid</code> adds <code>columns</code> and <code>min_cell_width</code>; <code>Card</code> adds <code>radius</code>. Explicitly enable window filling on the main content.</p>
+<div class="codehilite"><pre><span></span><code><span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">Scroll</span><span class="p">(</span><span class="n">fill_height</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">Grid</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">min_cell_width</span><span class="o">=</span><span class="mi">280</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">16</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">title</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;One&quot;</span><span class="p">,</span> <span class="s2">&quot;Two&quot;</span><span class="p">,</span> <span class="s2">&quot;Three&quot;</span><span class="p">]:</span>
+            <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">Card</span><span class="p">():</span>
+                <span class="n">ui</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">&quot;bold&quot;</span><span class="p">)</span>
+</code></pre></div>
+
+<p><code>columns</code> is the maximum; <code>min_cell_width=0</code> keeps a fixed count. Place vertically growing content in <code>Scroll</code> and use <code>min_height</code> for usable table/panel dimensions.</p>
+<div class="codehilite"><pre><span></span><code><span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">Split</span><span class="p">(</span><span class="n">orientation</span><span class="o">=</span><span class="s2">&quot;horizontal&quot;</span><span class="p">,</span> <span class="n">fill_width</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">fill_height</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">Card</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">240</span><span class="p">,</span> <span class="n">min_width</span><span class="o">=</span><span class="mi">160</span><span class="p">):</span>
+        <span class="n">ui</span><span class="o">.</span><span class="n">ListBox</span><span class="p">(</span><span class="n">items</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Projects&quot;</span><span class="p">,</span> <span class="s2">&quot;People&quot;</span><span class="p">,</span> <span class="s2">&quot;Settings&quot;</span><span class="p">])</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">Column</span><span class="p">(</span><span class="n">fill_width</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+        <span class="n">ui</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span><span class="s2">&quot;Main panel&quot;</span><span class="p">)</span>
+</code></pre></div>
+
+<p><code>Split</code> also accepts <code>orientation="vertical"</code>. Child sizes are initial preferences; users can drag dividers. <code>Tabs</code> accepts only <code>Page</code> children, including dynamic pages. Tab/list indices start at zero; <code>-1</code> means no selection. See <a href="tabs.html">tabs</a> for identity, reordering and close requests.</p>
+<h2 id="text-images-and-feedback">Text, images and feedback<a class="headerlink" href="#text-images-and-feedback" title="Permanent link">¶</a></h2>
+<p><code>Text</code> supports <code>text</code>, <code>size</code>, <code>weight</code> (<code>normal</code>, <code>medium</code>, <code>bold</code>), <code>color</code>, <code>muted</code> and <code>wrap</code>. <code>TextArea</code> also supports <code>wrap</code> (default <code>True</code>) to control multiline line wrapping. Text is plain, without HTML/QML interpretation. For local images, use <code>Image(source=Path("photo.png").resolve().as_uri())</code>; remote images need network access.</p>
+<p><code>Badge</code> and <code>Alert</code> add <code>tone="info" | "success" | "warning" | "error"</code>. <code>Busy(running=True)</code> shows an animated indicator. <code>Progress</code> supports <code>value</code>, <code>minimum</code>, <code>maximum</code> and <code>indeterminate</code>.</p>
+<div class="codehilite"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">Badge</span><span class="p">(</span><span class="s2">&quot;Available&quot;</span><span class="p">,</span> <span class="n">tone</span><span class="o">=</span><span class="s2">&quot;success&quot;</span><span class="p">)</span>
+<span class="n">ui</span><span class="o">.</span><span class="n">Alert</span><span class="p">(</span><span class="s2">&quot;Complete the required fields.&quot;</span><span class="p">,</span> <span class="n">tone</span><span class="o">=</span><span class="s2">&quot;warning&quot;</span><span class="p">)</span>
+<span class="n">app</span><span class="o">.</span><span class="n">notify</span><span class="p">(</span><span class="s2">&quot;Changes saved.&quot;</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">&quot;success&quot;</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="mi">3500</span><span class="p">)</span>
+</code></pre></div>
+
+<p>Notifications are in-app. <code>duration=0</code> keeps one until dismissed; <code>app.dismissNotification()</code> closes it. A new notification replaces the previous one and resets its timer.</p>
+<h2 id="events">Events<a class="headerlink" href="#events" title="Permanent link">¶</a></h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Callback</th>
+<th>Argument</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Button</code></td>
+<td><code>on_click</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td>Checkable <code>Button</code>/<code>Action</code></td>
+<td><code>on_toggle</code></td>
+<td>Boolean</td>
+</tr>
+<tr>
+<td><code>Action</code></td>
+<td><code>on_trigger</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td><code>Input</code>, <code>TextArea</code></td>
+<td><code>on_input</code></td>
+<td>Text</td>
+</tr>
+<tr>
+<td><code>Input</code></td>
+<td><code>on_submit</code></td>
+<td>Text when Enter is pressed</td>
+</tr>
+<tr>
+<td><code>CheckBox</code>, <code>Switch</code></td>
+<td><code>on_toggle</code></td>
+<td>Boolean</td>
+</tr>
+<tr>
+<td><code>Tabs</code></td>
+<td><code>on_close_request</code></td>
+<td><code>Page</code>; the application decides when to remove it</td>
+</tr>
+<tr>
+<td><code>Select</code>, <code>RadioGroup</code>, <code>Tabs</code>, <code>ListBox</code></td>
+<td><code>on_select</code></td>
+<td>Zero-based index</td>
+</tr>
+<tr>
+<td><code>Slider</code>, <code>SpinBox</code></td>
+<td><code>on_change</code></td>
+<td>Value</td>
+</tr>
+<tr>
+<td><code>Table</code></td>
+<td><code>on_select</code></td>
+<td>Source-row index</td>
+</tr>
+<tr>
+<td><code>Table</code></td>
+<td><code>on_edit</code></td>
+<td>Dictionary with <code>row</code>, <code>column</code>, <code>value</code></td>
+</tr>
+<tr>
+<td><code>App</code>, <code>Window</code></td>
+<td><code>on_close_request</code></td>
+<td><code>CloseRequest</code> to accept, reject or defer</td>
+</tr>
+<tr>
+<td><code>Dialog</code></td>
+<td><code>on_accept</code>, <code>on_reject</code>, <code>on_close</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td><code>FileDialog</code></td>
+<td><code>on_accept</code></td>
+<td>List of local paths</td>
+</tr>
+<tr>
+<td><code>FolderDialog</code></td>
+<td><code>on_accept</code></td>
+<td>Local path</td>
+</tr>
+<tr>
+<td><code>ColorDialog</code></td>
+<td><code>on_accept</code></td>
+<td>Color, such as <code>#8b7cf8</code></td>
+</tr>
+<tr>
+<td>Pickers</td>
+<td><code>on_reject</code></td>
+<td>None</td>
+</tr>
+</tbody>
+</table></div>
+<p>Input events update state before calling handlers. <code>.set()</code> is programmatic and does not simulate user interaction. Callback exceptions are forwarded to <code>sys.excepthook</code> and the component's <code>callbackFailed</code> signal.</p>
+<p><code>Button.variant</code> accepts <code>primary</code>, <code>secondary</code>, <code>danger</code> and <code>ghost</code>. <code>checkable=True</code> toggles <code>checked</code>.</p>
+<h2 id="forms">Forms<a class="headerlink" href="#forms" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">Form</span><span class="p">()</span> <span class="k">as</span> <span class="n">form</span><span class="p">:</span>
+    <span class="n">ui</span><span class="o">.</span><span class="n">Input</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">placeholder</span><span class="o">=</span><span class="s2">&quot;Name&quot;</span><span class="p">,</span>
+             <span class="n">validator</span><span class="o">=</span><span class="k">lambda</span> <span class="n">text</span><span class="p">:</span> <span class="kc">None</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">3</span> <span class="k">else</span> <span class="s2">&quot;Name is too short&quot;</span><span class="p">)</span>
+    <span class="n">ui</span><span class="o">.</span><span class="n">Input</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;email&quot;</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">pattern</span><span class="o">=</span><span class="sa">r</span><span class="s2">&quot;[^@]+@[^@]+\.[^@]+&quot;</span><span class="p">)</span>
+    <span class="n">ui</span><span class="o">.</span><span class="n">CheckBox</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;updates&quot;</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="s2">&quot;Receive updates&quot;</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="n">form</span><span class="o">.</span><span class="n">validate</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">form</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">form</span><span class="o">.</span><span class="n">errors</span><span class="p">)</span>
+</code></pre></div>
+
+<p><code>Input</code> and <code>TextArea</code> support <code>required</code>, <code>pattern</code>, <code>error</code> and a Python <code>validator</code>. It receives text and returns <code>None</code>/empty text to accept, or an error message to reject. Border, accessibility description and tooltip reflect the error; editing clears the previous error. Use an <code>Alert</code> to display a summary if needed.</p>
+<p><code>Form.validate()</code> checks every descendant input, including unnamed ones. <code>values</code> and <code>errors</code> include named fields only; duplicate names are rejected. Selectors return indices, and checkboxes/switches return booleans. Forms do not save automatically or impose validation on other control types.</p>
+<h2 id="input-icons-and-clearing">Input icons and clearing<a class="headerlink" href="#input-icons-and-clearing" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="n">search</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">Input</span><span class="p">(</span><span class="n">icon</span><span class="o">=</span><span class="s2">&quot;search&quot;</span><span class="p">,</span> <span class="n">clearable</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">placeholder</span><span class="o">=</span><span class="s2">&quot;Search projects&quot;</span><span class="p">,</span>
+                  <span class="n">accessible_name</span><span class="o">=</span><span class="s2">&quot;Search projects&quot;</span><span class="p">,</span> <span class="n">on_input</span><span class="o">=</span><span class="n">filter_projects</span><span class="p">)</span>
+<span class="n">notes</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">TextArea</span><span class="p">(</span><span class="n">clearable</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">accessible_name</span><span class="o">=</span><span class="s2">&quot;Notes&quot;</span><span class="p">)</span>
+</code></pre></div>
+
+<p><code>icon</code> is a built-in icon name or an empty string. <code>clearable=False</code> preserves the ordinary field by default. When enabled, the clear action appears only for nonempty editable text. It keeps focus in the field and delivers one <code>on_input("")</code> callback. Later Python <code>.set(text=...)</code> updates continue to work. Read-only fields hide the action; programmatic <code>.set()</code> still does not simulate input events.</p>
+<p><code>Select</code> uses a themed, bounded-height popup with scrolling and scaled option rows. Mouse selection, arrow keys, Enter and native type-ahead remain available. User-supplied option labels are plain text.</p>
+<h2 id="menus-and-shortcuts">Menus and shortcuts<a class="headerlink" href="#menus-and-shortcuts" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="k">with</span> <span class="n">app</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">MenuBar</span><span class="p">():</span>
+        <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">Menu</span><span class="p">(</span><span class="s2">&quot;File&quot;</span><span class="p">):</span>
+            <span class="n">ui</span><span class="o">.</span><span class="n">Action</span><span class="p">(</span><span class="s2">&quot;New&quot;</span><span class="p">,</span> <span class="n">shortcut</span><span class="o">=</span><span class="s2">&quot;Ctrl+N&quot;</span><span class="p">,</span> <span class="n">on_trigger</span><span class="o">=</span><span class="n">create</span><span class="p">)</span>
+            <span class="n">ui</span><span class="o">.</span><span class="n">MenuSeparator</span><span class="p">()</span>
+            <span class="n">ui</span><span class="o">.</span><span class="n">Action</span><span class="p">(</span><span class="s2">&quot;Quit&quot;</span><span class="p">,</span> <span class="n">shortcut</span><span class="o">=</span><span class="s2">&quot;Ctrl+Q&quot;</span><span class="p">,</span> <span class="n">on_trigger</span><span class="o">=</span><span class="n">app</span><span class="o">.</span><span class="n">close</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">Column</span><span class="p">(</span><span class="n">fill_width</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">fill_height</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+        <span class="n">ui</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span><span class="s2">&quot;Content&quot;</span><span class="p">)</span>
+</code></pre></div>
+
+<p><code>Menu</code> accepts submenus. <code>Action</code> supports <code>enabled</code>, <code>checkable</code> and <code>checked</code>. A direct <code>App</code> action creates a shortcut without a menu. Sequences use Qt notation; avoid duplicate shortcuts in a window.</p>
+<h2 id="dialogs">Dialogs<a class="headerlink" href="#dialogs" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="n">dialog</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">Dialog</span><span class="p">(</span><span class="n">parent</span><span class="o">=</span><span class="n">app</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">&quot;Confirm&quot;</span><span class="p">,</span> <span class="n">message</span><span class="o">=</span><span class="s2">&quot;Continue?&quot;</span><span class="p">,</span>
+                   <span class="n">accept_text</span><span class="o">=</span><span class="s2">&quot;Continue&quot;</span><span class="p">,</span> <span class="n">cancel_text</span><span class="o">=</span><span class="s2">&quot;Cancel&quot;</span><span class="p">,</span> <span class="n">on_accept</span><span class="o">=</span><span class="n">proceed</span><span class="p">)</span>
+<span class="n">dialog</span><span class="o">.</span><span class="n">open</span><span class="p">()</span>
+</code></pre></div>
+
+<p>Dialogs follow the theme, are modal by default and close with Escape. <code>open()</code>/<code>close()</code> update <code>opened</code>. Accept/reject closes before the callback. <code>on_close</code> handles a Qt-initiated close without acceptance/rejection; programmatic <code>close()</code> does not simulate it.</p>
+<p>Add content with <code>with dialog:</code>. For validation that prevents closing, hide the standard accept button with <code>accept_text=""</code>, add your own button, validate, and close only when valid. <code>cancel_text=""</code> hides the cancel button.</p>
+<div class="codehilite"><pre><span></span><code><span class="n">picker</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">FileDialog</span><span class="p">(</span><span class="n">parent</span><span class="o">=</span><span class="n">app</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">&quot;Select files&quot;</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;open_many&quot;</span><span class="p">,</span>
+                       <span class="n">filters</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Images (*.png *.jpg)&quot;</span><span class="p">,</span> <span class="s2">&quot;All files (*)&quot;</span><span class="p">],</span> <span class="n">on_accept</span><span class="o">=</span><span class="n">use_files</span><span class="p">)</span>
+<span class="n">folder</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">FolderDialog</span><span class="p">(</span><span class="n">parent</span><span class="o">=</span><span class="n">app</span><span class="p">,</span> <span class="n">folder</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()),</span> <span class="n">on_accept</span><span class="o">=</span><span class="n">use_folder</span><span class="p">)</span>
+<span class="n">color</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">ColorDialog</span><span class="p">(</span><span class="n">parent</span><span class="o">=</span><span class="n">app</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;#8b7cf8&quot;</span><span class="p">,</span> <span class="n">on_accept</span><span class="o">=</span><span class="k">lambda</span> <span class="n">value</span><span class="p">:</span> <span class="n">app</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">accent</span><span class="o">=</span><span class="n">value</span><span class="p">))</span>
+<span class="n">picker</span><span class="o">.</span><span class="n">open</span><span class="p">()</span>
+</code></pre></div>
+
+<p>Modes are <code>open</code>, <code>open_many</code> and <code>save</code>. Results also update <code>selected_files</code>, <code>folder</code> or <code>color</code>. Pickers return local paths rather than <code>file://</code> URLs. Save mode chooses a destination; the callback writes the file. Since 0.14, Qt dialogs (<code>native=False</code>) are the default, keeping built-in labels in English. <code>native=True</code> opts into platform integration, which may use the operating-system language.</p>
+<h2 id="qt-models-trees-and-windows">Qt models, trees and windows<a class="headerlink" href="#qt-models-trees-and-windows" title="Permanent link">¶</a></h2>
+<p>Version 0.4 introduced <code>TableModel</code>, <code>DataTable</code>, <code>TreeModel</code>, <code>Tree</code> and <code>Window</code>. See <a href="data-windows.html">data and windows</a> for typed validation, multiple selection, expansion and shared models. The simpler <code>Table</code> API remains available.</p>
+<h2 id="simple-tables-and-csv">Simple tables and CSV<a class="headerlink" href="#simple-tables-and-csv" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="n">table</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">Table</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Name&quot;</span><span class="p">,</span> <span class="s2">&quot;Quantity&quot;</span><span class="p">],</span> <span class="n">rows</span><span class="o">=</span><span class="p">[[</span><span class="s2">&quot;Alpha&quot;</span><span class="p">,</span> <span class="mi">10</span><span class="p">],</span> <span class="p">[</span><span class="s2">&quot;Beta&quot;</span><span class="p">,</span> <span class="mi">2</span><span class="p">]],</span>
+                 <span class="n">editable</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">on_edit</span><span class="o">=</span><span class="k">lambda</span> <span class="n">cell</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">cell</span><span class="p">))</span>
+<span class="n">table</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">descending</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">table</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="s2">&quot;alpha&quot;</span><span class="p">)</span>
+<span class="n">table</span><span class="o">.</span><span class="n">export_csv</span><span class="p">(</span><span class="s2">&quot;data.csv&quot;</span><span class="p">,</span> <span class="n">filtered</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">table</span><span class="o">.</span><span class="n">load_csv</span><span class="p">(</span><span class="s2">&quot;other.csv&quot;</span><span class="p">)</span>
+</code></pre></div>
+
+<ul>
+<li><code>rows</code> preserves source data and order; <code>view</code> contains filtered/sorted <code>source</code> and <code>cells</code> pairs.</li>
+<li>Selection and edit indices always refer to source rows.</li>
+<li><code>sortable=False</code> disables header sorting; programmatic sorting still works.</li>
+<li>Editable cells commit text on focus loss or Enter.</li>
+<li>Numbers sort numerically; text is case-insensitive. Numbers precede text in ascending mixed-type data.</li>
+<li>Edits write text. Convert values in <code>on_edit</code> or use <code>TableModel</code> for typed data.</li>
+<li>Every row needs one cell per column. Replace incompatible data with <code>.set(columns=..., rows=..., index=-1, sort_column=-1)</code> in one call.</li>
+</ul>
+<p>CSV is UTF-8 with a header. Export defaults to all rows; <code>filtered=True</code> uses the current view and order. Import reads string cells and resets filtering, sorting and selection. Invalid input leaves prior data unchanged; file errors propagate. <code>Table</code> virtualizes rows with <code>ListView</code> but filters/sorts a Python list; use <code>DataTable</code> for external Qt models and resizable columns.</p>
+<h2 id="settings-toolbars-and-icons">Settings, toolbars and icons<a class="headerlink" href="#settings-toolbars-and-icons" title="Permanent link">¶</a></h2>
+<p><code>Settings</code>, <code>ToolBar</code>, <code>Icon</code>, <code>IconButton</code>, <code>App.use_settings()</code>, <code>save_state()</code> and <code>restore_state()</code> were introduced in 0.5. See <a href="settings-toolbars.html">settings and toolbars</a> for atomic saves, stable names and restore limits.</p>
+<h2 id="themes">Themes<a class="headerlink" href="#themes" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="n">app</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">theme</span><span class="o">=</span><span class="s2">&quot;light&quot;</span><span class="p">,</span> <span class="n">accent</span><span class="o">=</span><span class="s2">&quot;#387de8&quot;</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="s2">&quot;Sans Serif&quot;</span><span class="p">)</span>
+<span class="n">app</span><span class="o">.</span><span class="n">configure_theme</span><span class="p">(</span><span class="n">surface</span><span class="o">=</span><span class="s2">&quot;#202434&quot;</span><span class="p">,</span> <span class="n">border</span><span class="o">=</span><span class="s2">&quot;#41485e&quot;</span><span class="p">)</span>
+</code></pre></div>
+
+<p>Tokens are <code>bg</code>, <code>surface</code>, <code>raised</code>, <code>field</code>, <code>border</code>, <code>text</code>, <code>muted</code>, <code>success</code>, <code>warning</code>, <code>danger</code>. Overrides apply in both themes; <code>app.set(colors={})</code> restores automatic tokens. Qt validates colors. Custom palettes do not automatically guarantee contrast. Building an application sets Qt's default locale to English; application-provided content is left untouched.</p>
+<h2 id="tasks-and-lifecycle">Tasks and lifecycle<a class="headerlink" href="#tasks-and-lifecycle" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="n">future</span> <span class="o">=</span> <span class="n">app</span><span class="o">.</span><span class="n">run_task</span><span class="p">(</span>
+    <span class="n">calculate</span><span class="p">,</span>
+    <span class="n">on_success</span><span class="o">=</span><span class="k">lambda</span> <span class="n">result</span><span class="p">:</span> <span class="n">label</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">result</span><span class="p">)),</span>
+    <span class="n">on_error</span><span class="o">=</span><span class="k">lambda</span> <span class="n">error</span><span class="p">:</span> <span class="n">app</span><span class="o">.</span><span class="n">notify</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">error</span><span class="p">),</span> <span class="n">kind</span><span class="o">=</span><span class="s2">&quot;error&quot;</span><span class="p">),</span>
+<span class="p">)</span>
+</code></pre></div>
+
+<p><code>run_task()</code> uses up to four workers and returns a <code>Future</code>. Tasks run outside the UI thread; callbacks run on the main thread. This keeps blocking work responsive, subject to Python's CPU-threading limitations. For your own thread, use <code>app.call_soon(...)</code>. Do not call <code>.set()</code> or wait for <code>future.result()</code> in UI callbacks.</p>
+<p><code>run()</code> builds, runs the event loop and disposes on exit. <code>close()</code> requests closing. With an external event loop, call <code>dispose()</code> on the main thread afterward. Disposal is permanent and idempotent: Qt objects, bindings and callbacks are released, queued tasks are cancelled and late results ignored. Running tasks finish cooperatively; they are not forcibly interrupted.</p>
+<h2 id="additional-guides">Additional guides<a class="headerlink" href="#additional-guides" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="motion.html">Motion</a>: <code>Tween</code>, <code>Sequence</code>, <code>Parallel</code>, transforms, <code>Collapsible</code>, Router transitions and reduced motion.</li>
+<li><a href="commands.html">Commands</a>: <code>CommandPalette</code>, action metadata, shared actions and keyboard search.</li>
+<li><a href="paging.html">Paging</a>: <code>PagedTableModel</code>, request/result contracts, loading and cancellation.</li>
+<li><a href="tabs.html">Tabs</a>: dynamic pages, identity, keyboard controls and deferred close requests.</li>
+<li><a href="closing.html">Closing</a>: <code>CloseRequest</code>, <code>cancel_close()</code>, <code>close_pending</code> and coordinated exit.</li>
+<li><a href="context-menus.html">Context menus</a>: shared collections, source snapshots, preparation and deferred delivery.</li>
+</ul>
+<h2 id="datatable-columns-version-012">DataTable columns · version 0.12<a class="headerlink" href="#datatable-columns-version-012" title="Permanent link">¶</a></h2>
+<p>See <a href="columns.html">columns</a> for native reordering and persistence.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>API</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>column_order=[]</code></td>
+<td>Complete source-column permutation; <code>[]</code> means original order</td>
+</tr>
+<tr>
+<td><code>hidden_columns=[]</code></td>
+<td>Unique hidden source-column indices</td>
+</tr>
+<tr>
+<td><code>movable_columns=True</code></td>
+<td>Header dragging when rows exist</td>
+</tr>
+<tr>
+<td><code>table.column_order</code></td>
+<td>Copy of the effective complete order</td>
+</tr>
+<tr>
+<td><code>table.visible_columns</code></td>
+<td>Visible indices in presentation order</td>
+</tr>
+<tr>
+<td><code>move_column(column, position)</code></td>
+<td>Move a source column to its final position, including hidden columns</td>
+</tr>
+<tr>
+<td><code>hide_column(column)</code> / <code>show_column(column)</code></td>
+<td>Preserve position and width</td>
+</tr>
+<tr>
+<td><code>column_width(column)</code></td>
+<td>Query a logical column's width, including native adjustments</td>
+</tr>
+<tr>
+<td><code>on_column_move(layout)</code></td>
+<td>Completed native move: <code>order</code> and <code>visible_columns</code></td>
+</tr>
+<tr>
+<td><code>columnLayoutChanged</code></td>
+<td>No-argument Qt signal for layout changes</td>
+</tr>
+<tr>
+<td><code>export_csv(path, filtered=False, visible_only=False)</code></td>
+<td>Optionally export visible columns in presentation order</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>resize_column</code>, <code>sort</code>, <code>edit</code> and callbacks retain source coordinates. Exporting visible columns when none are visible raises <code>ValueError</code> before opening the file. Named tables persist order, visibility and widths.</p>
+<h2 id="professional-features-version-013">Professional features · version 0.13<a class="headerlink" href="#professional-features-version-013" title="Permanent link">¶</a></h2>
+<p>See the <a href="professional.html">full guide</a>.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>API</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Cell.text/checkbox/select/progress/image/button</code></td>
+<td>JSON configurations for <code>column_cells</code></td>
+</tr>
+<tr>
+<td><code>set_column_cell(column, config)</code></td>
+<td>Change a logical column's presentation</td>
+</tr>
+<tr>
+<td><code>on_cell_action(context)</code> / <code>activate_cell(row, column)</code></td>
+<td>Button actions with source coordinates/data</td>
+</tr>
+<tr>
+<td><code>set_filters(rules, mode="all")</code></td>
+<td>Column conditions; <code>"any"</code> accepts alternatives</td>
+</tr>
+<tr>
+<td><code>clear_filters()</code></td>
+<td>Clear conditions and global search</td>
+</tr>
+<tr>
+<td><code>column_filters</code>, <code>filter_mode</code></td>
+<td>Equivalent state properties</td>
+</tr>
+<tr>
+<td><code>UndoStack(limit=100, parent=None)</code></td>
+<td>Bounded history, commands, undo/redo and clean markers</td>
+</tr>
+<tr>
+<td><code>TableModel(..., undo_stack=history)</code></td>
+<td>Validated edit history; structural changes clear it</td>
+</tr>
+<tr>
+<td><code>history.create_actions(parent)</code></td>
+<td>Live action titles/availability and shortcuts</td>
+</tr>
+<tr>
+<td><code>Chart(chart_type="line", series=[], categories=[])</code></td>
+<td>Line, bar or pie charts</td>
+</tr>
+<tr>
+<td><code>chart.export_png(path, width=1000, height=560, theme=None)</code></td>
+<td>PNG using the same drawing code</td>
+</tr>
+<tr>
+<td><code>Chart.on_point</code> / <code>on_hover</code></td>
+<td>Series, index, category and value context</td>
+</tr>
+<tr>
+<td><code>DockArea</code> / <code>DockPanel</code></td>
+<td>Five regions, resizable dividers and floating windows</td>
+</tr>
+<tr>
+<td><code>panel.dock(area)</code>, <code>detach()</code>, <code>open()</code>, <code>close()</code></td>
+<td>Move/detach/show/hide without rebuilding fields</td>
+</tr>
+<tr>
+<td><code>workspace.save_layout()</code> / <code>restore_layout(layout)</code></td>
+<td>Validated layout and named-component persistence</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>tools/build_deb.py</code> builds the <a href="distribution.html">Debian installer</a>.</p></article><nav class="page-pager" aria-label="Adjacent pages"><a href="examples.html"><span>Previous</span><strong>Examples &amp; recipes </strong></a><a href="design-accessibility.html"><span>Next</span><strong>Design &amp; accessibility →</strong></a></nav><footer class="article-footer"><span>© 2026 Manuel Rosa · Aurora UI 1.0.0rc4</span><a href="license.html">GPL-3.0-only</a><a href="_sources/api.md" download>Markdown source</a></footer></main>
+<aside class="page-toc" aria-label="On this page"><p>ON THIS PAGE</p><div class="toc">
+<ul>
+<li><a href="#construction-and-state">Construction and state</a></li>
+<li><a href="#layouts">Layouts</a></li>
+<li><a href="#text-images-and-feedback">Text, images and feedback</a></li>
+<li><a href="#events">Events</a></li>
+<li><a href="#forms">Forms</a></li>
+<li><a href="#input-icons-and-clearing">Input icons and clearing</a></li>
+<li><a href="#menus-and-shortcuts">Menus and shortcuts</a></li>
+<li><a href="#dialogs">Dialogs</a></li>
+<li><a href="#qt-models-trees-and-windows">Qt models, trees and windows</a></li>
+<li><a href="#simple-tables-and-csv">Simple tables and CSV</a></li>
+<li><a href="#settings-toolbars-and-icons">Settings, toolbars and icons</a></li>
+<li><a href="#themes">Themes</a></li>
+<li><a href="#tasks-and-lifecycle">Tasks and lifecycle</a></li>
+<li><a href="#additional-guides">Additional guides</a></li>
+<li><a href="#datatable-columns-version-012">DataTable columns · version 0.12</a></li>
+<li><a href="#professional-features-version-013">Professional features · version 0.13</a></li>
+</ul>
+</div>
+<div class="toc-note"><span class="status-dot"></span><strong>Built for your next idea.</strong><span>Python at the surface.<br>Qt Quick underneath.</span></div></aside></div></div>
+<dialog id="search-dialog" aria-labelledby="search-title"><div class="search-heading"><h2 id="search-title">Search the documentation</h2><button class="close-search icon-button" aria-label="Close search">×</button></div><label class="sr-only" for="search-input">Search by component, topic or method</label><input id="search-input" type="search" autocomplete="off" placeholder="Try DataTable, validation, background tasks…"><p id="search-status" role="status" aria-live="polite">Type to search guides, components and examples.</p><div id="search-results"></div><div class="search-footer">↑ ↓ Navigate <span>Enter Open</span><span>Esc Close</span></div></dialog>
+<script src="assets/search-index.js"></script><script src="assets/app.js" data-root="." defer></script></body></html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Troubleshooting ¶ Start with the exact interpreter and error output. Many installation issues come from running a different Python than the one that owns the installed library. Imp"><meta name="color-scheme" content="dark light">
+<title>Troubleshooting · Aurora UI</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/highlight.css">
+<script src="assets/theme.js"></script></head>
+<body class="article-page"><a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar"><button class="menu-toggle icon-button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">A</span><span>Aurora<span class="brand-ui"> UI</span></span><span class="docs-label">Docs</span></a>
+<span class="version">v1.0.0rc4<span class="version-dot" aria-hidden="true"></span></span>
+<button class="search-trigger" aria-haspopup="dialog"><span aria-hidden="true">⌕</span><span>Search documentation…</span><kbd>Ctrl K</kbd></button>
+<button class="theme-toggle icon-button" aria-label="Switch color theme" title="Switch color theme">◐</button><a class="header-start" href="getting-started.html">Get started</a></header>
+<div class="layout"><aside id="sidebar" class="sidebar" aria-label="Documentation navigation"><div class="sidebar-intro"><span class="eyebrow">THE PYTHON DESKTOP TOOLKIT</span><p>Ideas into interfaces.</p></div><nav><div class="nav-group"><p>Start here</p><a href="index.html">Overview</a><a href="getting-started.html">Installation &amp; first window</a><a href="concepts.html">Core concepts</a><a href="examples.html">Examples &amp; recipes</a></div><div class="nav-group"><p>Build interfaces</p><a href="api.html">Practical API guide</a><a href="design-accessibility.html">Design &amp; accessibility</a><a href="composition.html">Views &amp; navigation</a><a href="tabs.html">Document tabs</a><a href="motion.html">Animation &amp; motion</a><a href="settings-toolbars.html">Settings, icons &amp; toolbars</a></div><div class="nav-group"><p>Work with data</p><a href="data-windows.html">Models, tables &amp; trees</a><a href="paging.html">Background paging</a><a href="columns.html">Column layout &amp; CSV</a><a href="professional.html">Cells, charts, docks &amp; undo</a></div><div class="nav-group"><p>Application workflows</p><a href="application-guide.html">Application structure</a><a href="tasks-errors.html">Tasks &amp; error handling</a><a href="commands.html">Commands &amp; shortcuts</a><a href="context-menus.html">Context menus</a><a href="closing.html">Unsaved work &amp; closing</a></div><div class="nav-group"><p>Reference &amp; delivery</p><a href="reference.html">Component reference</a><a href="production-readiness.html">Production readiness</a><a href="license.html">Author &amp; license</a><a href="gallery.html">Visual gallery</a><a href="distribution.html">Debian distribution</a><a href="documentation.html">Offline HTML &amp; downloads</a><a href="testing.html">Testing &amp; validation</a><a href="troubleshooting.html" class="active" aria-current="page">Troubleshooting</a><a href="compatibility.html">Compatibility &amp; limits</a><a href="architecture.html">Internal architecture</a></div></nav><div class="sidebar-footer"><span class="status-dot"></span> Offline ready · Experimental API</div></aside>
+<div class="page-content"><main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html">Documentation</a><span aria-hidden="true">/</span><span>Reference &amp; delivery</span></div>
+<article><h1 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">¶</a></h1>
+<p>Start with the exact interpreter and error output. Many installation issues come from running a different Python than the one that owns the installed library.</p>
+<h2 id="import-fails">Import fails<a class="headerlink" href="#import-fails" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code>/usr/bin/python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;import sys; print(sys.executable); import aurora_ui; print(aurora_ui.__file__)&quot;</span>
+/usr/bin/python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;import PySide6; print(PySide6.__version__)&quot;</span>
+</code></pre></div>
+
+<p>If Aurora was installed through apt, use <code>/usr/bin/python3</code> or a system-site-packages virtual environment. If using pip, activate the environment where you installed the project. A source checkout's <code>src/</code> layout is not automatically importable from every arbitrary directory; use an editable install during development.</p>
+<h2 id="the-qt-platform-plugin-cannot-load">The Qt platform plugin cannot load<a class="headerlink" href="#the-qt-platform-plugin-cannot-load" title="Permanent link">¶</a></h2>
+<p>Confirm that a graphical session is available and the selected Qt backend matches it. For diagnostics:</p>
+<div class="codehilite"><pre><span></span><code><span class="nv">QT_DEBUG_PLUGINS</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>/usr/bin/python3<span class="w"> </span>app.py
+</code></pre></div>
+
+<p>Read the error for the exact missing library/plugin and install the matching Debian system dependency. Do not mix unrelated Qt plugin directories through <code>QT_PLUGIN_PATH</code>. For construction checks without a display:</p>
+<div class="codehilite"><pre><span></span><code><span class="nv">QT_QPA_PLATFORM</span><span class="o">=</span>offscreen<span class="w"> </span><span class="nv">QT_QUICK_BACKEND</span><span class="o">=</span>software<span class="w"> </span>/usr/bin/python3<span class="w"> </span>app.py
+</code></pre></div>
+
+<p>That runs invisibly and remains in its event loop unless your application provides a smoke/exit path. The documented recipes support <code>--smoke-test</code> explicitly.</p>
+<h2 id="a-qml-module-is-missing">A QML module is missing<a class="headerlink" href="#a-qml-module-is-missing" title="Permanent link">¶</a></h2>
+<p>Check the <code>.deb</code> dependency list or <code>tools/build_deb.py</code>: Qt Quick, Controls, Layouts, Window, Dialogs, Templates and WorkerScript modules are required. Qt/PySide6 must be at least 6.8. If using Debian's split packages, install the required modules from a repository providing compatible versions.</p>
+<h2 id="unknown-property-or-event">Unknown property or event<a class="headerlink" href="#unknown-property-or-event" title="Permanent link">¶</a></h2>
+<p>Aurora has its own API. A Qt, Tkinter or web CSS property is not automatically an Aurora property. Look up the component's exact state defaults and callbacks in the <a href="reference.html">reference</a>. Constructor callbacks use <code>on_click=...</code>; late registration uses <code>.on("click", ...)</code>.</p>
+<p>Properties such as custom CSS stylesheets, arbitrary HTML content and a general grid row/column-span API are not currently exposed. Use the supported layouts and theme API.</p>
+<h2 id="more-than-one-main-content-root">More than one main content root<a class="headerlink" href="#more-than-one-main-content-root" title="Permanent link">¶</a></h2>
+<p>Put the main visuals in one <code>Column</code>, <code>Row</code>, <code>Split</code>, or another appropriate container. Direct application siblings can include menus/actions/dialogs/managed windows. Two unrelated top-level visual columns are not a valid main layout.</p>
+<h2 id="a-control-is-too-small-or-content-is-clipped">A control is too small or content is clipped<a class="headerlink" href="#a-control-is-too-small-or-content-is-clipped" title="Permanent link">¶</a></h2>
+<p>Set <code>fill_width=True</code>/<code>fill_height=True</code> on the intended growing containers. Use minimum dimensions for a table/panel, and wrap long content in <code>Scroll</code>. Explicit fixed heights can conflict with larger text; test at your expected scale and compact window sizes. See <a href="design-accessibility.html">design and accessibility</a>.</p>
+<h2 id="a-binding-overwrites-a-manual-value">A binding overwrites a manual value<a class="headerlink" href="#a-binding-overwrites-a-manual-value" title="Permanent link">¶</a></h2>
+<p>Bindings remain active after <code>.set()</code>. Call <code>.unbind("property")</code> before taking permanent manual control. Avoid circular bindings or transforms that only accept some possible source values.</p>
+<h2 id="programmatic-changes-do-not-run-a-handler">Programmatic changes do not run a handler<a class="headerlink" href="#programmatic-changes-do-not-run-a-handler" title="Permanent link">¶</a></h2>
+<p>This is deliberate. <code>.set(text=...)</code> changes state without simulating user input. Factor shared behavior into an application function and call it explicitly when needed.</p>
+<h2 id="a-table-selects-the-wrong-record-after-sorting">A table selects the wrong record after sorting<a class="headerlink" href="#a-table-selects-the-wrong-record-after-sorting" title="Permanent link">¶</a></h2>
+<p>Callbacks report <strong>source model</strong> indices, not visible positions. Use <code>model.row(source_index)</code> and keep a stable ID field for business identity. Do not index an independently sorted Python list with a view position. Source indices can change after insertions/removals/reloads.</p>
+<h2 id="paging-searchexport-misses-records">Paging search/export misses records<a class="headerlink" href="#paging-searchexport-misses-records" title="Permanent link">¶</a></h2>
+<p>Local filters/sorting and normal CSV export affect loaded rows. For a global query, pass criteria through <code>model.reload(query=...)</code> and apply them in the provider before paging. A full-query export must be implemented by the source service; it must not silently treat loaded rows as the full source.</p>
+<h2 id="model-editing-is-rejected">Model editing is rejected<a class="headerlink" href="#model-editing-is-rejected" title="Permanent link">¶</a></h2>
+<p>Check <code>editable=True</code>, model flags, column type conversion and validators. <code>TableModel</code> validators return an error message or <code>None</code>, rather than a success boolean. Paged models are read-only. Inspect the model's <code>validationFailed</code> signal or the DataTable error message.</p>
+<h2 id="the-ui-freezes">The UI freezes<a class="headerlink" href="#the-ui-freezes" title="Permanent link">¶</a></h2>
+<p>Move blocking work out of callbacks with <code>run_task()</code>. Do not call <code>future.result()</code>, <code>time.sleep()</code>, network requests or large synchronous database operations on the UI thread. Keep result application small; thousands of individual control creations are not a substitute for a virtualized table.</p>
+<h2 id="settings-do-not-restore-data">Settings do not restore data<a class="headerlink" href="#settings-do-not-restore-data" title="Permanent link">¶</a></h2>
+<p>Layout settings save appearance, geometry and supported named layouts. They do not save records, form values or passwords. Assign stable names and use application storage for domain data. Invalid settings are reported, not silently repaired. See <a href="settings-toolbars.html">settings</a>.</p>
+<h2 id="a-native-object-is-missing">A native object is missing<a class="headerlink" href="#a-native-object-is-missing" title="Permanent link">¶</a></h2>
+<p>Before build/mount, <code>.native</code> is <code>None</code>. For a dynamically added visual, wait for the next tick or call <code>app.flush()</code>. After removal/disposal, native access is invalid. Native Qt APIs are outside Aurora's portability guarantees.</p>
+<h2 id="dialog-labels-use-another-language">Dialog labels use another language<a class="headerlink" href="#dialog-labels-use-another-language" title="Permanent link">¶</a></h2>
+<p>Built-in Qt dialogs default to <code>native=False</code> for English controls. <code>native=True</code> opts into system integration and platform-controlled language. The library does not translate your own application data or text.</p>
+<h2 id="documentation-search-is-unavailable">Documentation search is unavailable<a class="headerlink" href="#documentation-search-is-unavailable" title="Permanent link">¶</a></h2>
+<p>The HTML portal includes its search index as a local script; no server is necessary. Ensure <code>assets/search-index.js</code> and <code>assets/app.js</code> remain alongside the pages, enable JavaScript, and extract the entire documentation ZIP before opening <code>index.html</code>. Navigation and article content work without JavaScript.</p></article><nav class="page-pager" aria-label="Adjacent pages"><a href="testing.html"><span>Previous</span><strong>Testing &amp; validation </strong></a><a href="compatibility.html"><span>Next</span><strong>Compatibility &amp; limits →</strong></a></nav><footer class="article-footer"><span>© 2026 Manuel Rosa · Aurora UI 1.0.0rc4</span><a href="license.html">GPL-3.0-only</a><a href="_sources/troubleshooting.md" download>Markdown source</a></footer></main>
+<aside class="page-toc" aria-label="On this page"><p>ON THIS PAGE</p><div class="toc">
+<ul>
+<li><a href="#import-fails">Import fails</a></li>
+<li><a href="#the-qt-platform-plugin-cannot-load">The Qt platform plugin cannot load</a></li>
+<li><a href="#a-qml-module-is-missing">A QML module is missing</a></li>
+<li><a href="#unknown-property-or-event">Unknown property or event</a></li>
+<li><a href="#more-than-one-main-content-root">More than one main content root</a></li>
+<li><a href="#a-control-is-too-small-or-content-is-clipped">A control is too small or content is clipped</a></li>
+<li><a href="#a-binding-overwrites-a-manual-value">A binding overwrites a manual value</a></li>
+<li><a href="#programmatic-changes-do-not-run-a-handler">Programmatic changes do not run a handler</a></li>
+<li><a href="#a-table-selects-the-wrong-record-after-sorting">A table selects the wrong record after sorting</a></li>
+<li><a href="#paging-searchexport-misses-records">Paging search/export misses records</a></li>
+<li><a href="#model-editing-is-rejected">Model editing is rejected</a></li>
+<li><a href="#the-ui-freezes">The UI freezes</a></li>
+<li><a href="#settings-do-not-restore-data">Settings do not restore data</a></li>
+<li><a href="#a-native-object-is-missing">A native object is missing</a></li>
+<li><a href="#dialog-labels-use-another-language">Dialog labels use another language</a></li>
+<li><a href="#documentation-search-is-unavailable">Documentation search is unavailable</a></li>
+</ul>
+</div>
+<div class="toc-note"><span class="status-dot"></span><strong>Built for your next idea.</strong><span>Python at the surface.<br>Qt Quick underneath.</span></div></aside></div></div>
+<dialog id="search-dialog" aria-labelledby="search-title"><div class="search-heading"><h2 id="search-title">Search the documentation</h2><button class="close-search icon-button" aria-label="Close search">×</button></div><label class="sr-only" for="search-input">Search by component, topic or method</label><input id="search-input" type="search" autocomplete="off" placeholder="Try DataTable, validation, background tasks…"><p id="search-status" role="status" aria-live="polite">Type to search guides, components and examples.</p><div id="search-results"></div><div class="search-footer">↑ ↓ Navigate <span>Enter Open</span><span>Esc Close</span></div></dialog>
+<script src="assets/search-index.js"></script><script src="assets/app.js" data-root="." defer></script></body></html>

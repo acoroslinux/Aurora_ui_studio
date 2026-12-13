@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Paged tables and background loading ¶ Available since experimental version 0.8. Examples use import aurora_ui as ui . A data provider ¶ app = ui . App ( title = &quot;Catalog&quot; ) def loa"><meta name="color-scheme" content="dark light">
+<title>Background paging · Aurora UI</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/highlight.css">
+<script src="assets/theme.js"></script></head>
+<body class="article-page"><a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar"><button class="menu-toggle icon-button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">A</span><span>Aurora<span class="brand-ui"> UI</span></span><span class="docs-label">Docs</span></a>
+<span class="version">v1.0.0rc4<span class="version-dot" aria-hidden="true"></span></span>
+<button class="search-trigger" aria-haspopup="dialog"><span aria-hidden="true">⌕</span><span>Search documentation…</span><kbd>Ctrl K</kbd></button>
+<button class="theme-toggle icon-button" aria-label="Switch color theme" title="Switch color theme">◐</button><a class="header-start" href="getting-started.html">Get started</a></header>
+<div class="layout"><aside id="sidebar" class="sidebar" aria-label="Documentation navigation"><div class="sidebar-intro"><span class="eyebrow">THE PYTHON DESKTOP TOOLKIT</span><p>Ideas into interfaces.</p></div><nav><div class="nav-group"><p>Start here</p><a href="index.html">Overview</a><a href="getting-started.html">Installation &amp; first window</a><a href="concepts.html">Core concepts</a><a href="examples.html">Examples &amp; recipes</a></div><div class="nav-group"><p>Build interfaces</p><a href="api.html">Practical API guide</a><a href="design-accessibility.html">Design &amp; accessibility</a><a href="composition.html">Views &amp; navigation</a><a href="tabs.html">Document tabs</a><a href="motion.html">Animation &amp; motion</a><a href="settings-toolbars.html">Settings, icons &amp; toolbars</a></div><div class="nav-group"><p>Work with data</p><a href="data-windows.html">Models, tables &amp; trees</a><a href="paging.html" class="active" aria-current="page">Background paging</a><a href="columns.html">Column layout &amp; CSV</a><a href="professional.html">Cells, charts, docks &amp; undo</a></div><div class="nav-group"><p>Application workflows</p><a href="application-guide.html">Application structure</a><a href="tasks-errors.html">Tasks &amp; error handling</a><a href="commands.html">Commands &amp; shortcuts</a><a href="context-menus.html">Context menus</a><a href="closing.html">Unsaved work &amp; closing</a></div><div class="nav-group"><p>Reference &amp; delivery</p><a href="reference.html">Component reference</a><a href="production-readiness.html">Production readiness</a><a href="license.html">Author &amp; license</a><a href="gallery.html">Visual gallery</a><a href="distribution.html">Debian distribution</a><a href="documentation.html">Offline HTML &amp; downloads</a><a href="testing.html">Testing &amp; validation</a><a href="troubleshooting.html">Troubleshooting</a><a href="compatibility.html">Compatibility &amp; limits</a><a href="architecture.html">Internal architecture</a></div></nav><div class="sidebar-footer"><span class="status-dot"></span> Offline ready · Experimental API</div></aside>
+<div class="page-content"><main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html">Documentation</a><span aria-hidden="true">/</span><span>Work with data</span></div>
+<article><h1 id="paged-tables-and-background-loading">Paged tables and background loading<a class="headerlink" href="#paged-tables-and-background-loading" title="Permanent link">¶</a></h1>
+<p>Available since experimental version 0.8. Examples use <code>import aurora_ui as ui</code>.</p>
+<h2 id="a-data-provider">A data provider<a class="headerlink" href="#a-data-provider" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="n">app</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">&quot;Catalog&quot;</span><span class="p">)</span>
+
+<span class="k">def</span> <span class="nf">load_page</span><span class="p">(</span><span class="n">request</span><span class="p">):</span>
+    <span class="c1"># Runs on a worker thread.</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">offset</span>
+    <span class="n">end</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="mi">10_000</span><span class="p">,</span> <span class="n">start</span> <span class="o">+</span> <span class="n">request</span><span class="o">.</span><span class="n">limit</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">ui</span><span class="o">.</span><span class="n">PageResult</span><span class="p">([[</span><span class="n">i</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;Product </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">)],</span> <span class="n">total</span><span class="o">=</span><span class="mi">10_000</span><span class="p">)</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">PagedTableModel</span><span class="p">(</span>
+    <span class="p">[</span><span class="s2">&quot;ID&quot;</span><span class="p">,</span> <span class="s2">&quot;Product&quot;</span><span class="p">],</span> <span class="n">load_page</span><span class="p">,</span> <span class="n">app</span><span class="o">=</span><span class="n">app</span><span class="p">,</span> <span class="n">page_size</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">types</span><span class="o">=</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span>
+<span class="p">)</span>
+<span class="k">with</span> <span class="n">app</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">Column</span><span class="p">(</span><span class="n">padding</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span> <span class="n">fill_height</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+        <span class="n">ui</span><span class="o">.</span><span class="n">DataTable</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">model</span><span class="p">,</span> <span class="n">fill_height</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">app</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</code></pre></div>
+
+<p><code>PagedTableModel</code> is a read-only Qt model receiving batches. <code>DataTable</code> requests the first page when visible and more near the end of loaded rows. Delegates remain virtualized. Accepted pages append with incremental notifications, preserving earlier row indices.</p>
+<p>Providers can query a database, file or API. Return materialized Python data; do not access Qt controls/models in the worker. <code>App.run_task()</code> runs the work, and results are validated/applied on the UI thread.</p>
+<h2 id="requests-and-results">Requests and results<a class="headerlink" href="#requests-and-results" title="Permanent link">¶</a></h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th><code>PageRequest</code> field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>offset</code></td>
+<td>Zero-based number of rows already accepted for this query</td>
+</tr>
+<tr>
+<td><code>limit</code></td>
+<td>Maximum rows to return</td>
+</tr>
+<tr>
+<td><code>query</code></td>
+<td>Independent copy of JSON query parameters</td>
+</tr>
+</tbody>
+</table></div>
+<p>Source ordering must remain stable between pages. The provider defines query semantics; the model does not interpret them.</p>
+<p>Return a list/tuple of rows or <code>PageResult(rows, total=None, has_more=None)</code>:</p>
+<ul>
+<li>Each row has one cell per column; types and validators follow <code>TableModel</code>.</li>
+<li><code>total</code> is the whole query's count, or <code>None</code> if unknown.</li>
+<li><code>has_more</code> can explicitly indicate further pages.</li>
+<li>With known total, loading ends when that total is reached.</li>
+<li>Without either field, a short page ends loading; a full page permits another request. An exact multiple may require a final empty page.</li>
+<li>Empty pages cannot advertise more results. Total and <code>has_more</code> must be consistent.</li>
+</ul>
+<p>Invalid pages are rejected atomically. Previous rows remain, an error is published and explicit retry is required.</p>
+<h2 id="configuration-and-status">Configuration and status<a class="headerlink" href="#configuration-and-status" title="Permanent link">¶</a></h2>
+<p><code>PagedTableModel(columns, loader, *, app, page_size=100, query=None, total=None, auto_fetch=True, types=None, validators=None)</code> belongs to its App. Page size ranges from 1 to 10,000; total is <code>None</code> or a nonnegative integer below <code>2**31</code>.</p>
+<p><code>model.status</code> returns a fresh dictionary:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>paged</code></td>
+<td><code>True</code></td>
+</tr>
+<tr>
+<td><code>loading</code></td>
+<td>A current request is awaiting delivery</td>
+</tr>
+<tr>
+<td><code>paused</code></td>
+<td>Loading was paused with <code>cancel()</code></td>
+</tr>
+<tr>
+<td><code>loaded</code></td>
+<td>In-memory row count</td>
+</tr>
+<tr>
+<td><code>total</code></td>
+<td>Known total or <code>None</code></td>
+</tr>
+<tr>
+<td><code>has_more</code></td>
+<td>Further pages may exist</td>
+</tr>
+<tr>
+<td><code>error</code></td>
+<td>Last error message or empty text</td>
+</tr>
+<tr>
+<td><code>auto_fetch</code></td>
+<td>Whether views may request automatically</td>
+</tr>
+</tbody>
+</table></div>
+<p>Qt signals are <code>statusChanged()</code>, <code>pageLoaded(offset, count)</code> and <code>loadFailed(message)</code>.</p>
+<div class="codehilite"><pre><span></span><code><span class="n">model</span><span class="o">.</span><span class="n">statusChanged</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">status</span><span class="p">))</span>
+</code></pre></div>
+
+<p><code>DataTable.load_status</code> exposes this state. The table supplies count, loading/error messages and <strong>Load more</strong>, <strong>Resume</strong> or <strong>Try again</strong> controls.</p>
+<h2 id="load-pause-and-retry">Load, pause and retry<a class="headerlink" href="#load-pause-and-retry" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="n">future</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">load_more</span><span class="p">()</span>
+<span class="n">model</span><span class="o">.</span><span class="n">cancel</span><span class="p">()</span>
+<span class="n">model</span><span class="o">.</span><span class="n">load_more</span><span class="p">()</span>  <span class="c1"># Resume or retry</span>
+</code></pre></div>
+
+<p><code>load_more()</code> returns the accepted request's Future, or <code>None</code> when one is already current or loading is complete. Only one logical request is current per model. Count/offset advance after valid results only.</p>
+<p><code>cancel()</code> invalidates pending delivery and pauses automatic loading while retaining rows. Running work finishes by itself and its obsolete result is ignored. Resuming uses the same offset. Failures also suspend automatic requests, preventing retry loops.</p>
+<p>With <code>auto_fetch=False</code>, explicit calls and the table button still work. Qt <code>canFetchMore()</code>/<code>fetchMore()</code> are implemented for other views.</p>
+<h2 id="source-side-search-and-ordering">Source-side search and ordering<a class="headerlink" href="#source-side-search-and-ordering" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="n">model</span><span class="o">.</span><span class="n">reload</span><span class="p">(</span><span class="n">query</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;search&quot;</span><span class="p">:</span> <span class="s2">&quot;keyboard&quot;</span><span class="p">,</span> <span class="s2">&quot;order&quot;</span><span class="p">:</span> <span class="s2">&quot;name_desc&quot;</span><span class="p">})</span>
+</code></pre></div>
+
+<p><code>reload()</code> validates parameters, invalidates the previous request, clears data/selection and starts from the first page. Omitting query retains current parameters. Total becomes unknown unless supplied; <code>total=0</code> completes without invoking the provider.</p>
+<p>Queries are copied before crossing threads; obsolete responses are ignored. Use finite JSON values. <code>model.query</code> returns a copy.</p>
+<p>The provider must apply global search/order <strong>before</strong> selecting a page. DataTable header sorting and column/global filters affect loaded rows only. A local filter may trigger additional automatic requests to fill the viewport. Pass global criteria through <code>reload(query=...)</code>.</p>
+<h2 id="sharing-and-lifecycle">Sharing and lifecycle<a class="headerlink" href="#sharing-and-lifecycle" title="Permanent link">¶</a></h2>
+<p>Multiple tables share loading/data while keeping independent local proxies and selections. Removing a view does not delete the model. App disposal suppresses late results and releases Qt objects; running workers are not forcibly interrupted.</p>
+<p>This model does not write back to the source. <code>setData()</code> rejects edits; append/remove/set rows and CSV import are unsupported. Use <code>TableModel</code> for editable local data, or update the external source in application code and reload.</p>
+<p><code>rows</code>, <code>row()</code> and CSV export include loaded records only, without implicitly downloading the full query. Accepted pages stay in memory until reload; there is no eviction cache or cursor-based pagination.</p>
+<h2 id="try-it">Try it<a class="headerlink" href="#try-it" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code>/usr/bin/python3<span class="w"> </span>examples/paging.py
+/usr/bin/python3<span class="w"> </span>examples/showcase.py
+</code></pre></div>
+
+<p>Open <strong>Open paged data</strong> from Data, Resources or <code>Ctrl+K</code>. The example simulates 20,000 records, source search, ID ordering, pause and a recoverable failure.</p></article><nav class="page-pager" aria-label="Adjacent pages"><a href="data-windows.html"><span>Previous</span><strong>Models, tables &amp; trees </strong></a><a href="columns.html"><span>Next</span><strong>Column layout &amp; CSV →</strong></a></nav><footer class="article-footer"><span>© 2026 Manuel Rosa · Aurora UI 1.0.0rc4</span><a href="license.html">GPL-3.0-only</a><a href="_sources/paging.md" download>Markdown source</a></footer></main>
+<aside class="page-toc" aria-label="On this page"><p>ON THIS PAGE</p><div class="toc">
+<ul>
+<li><a href="#a-data-provider">A data provider</a></li>
+<li><a href="#requests-and-results">Requests and results</a></li>
+<li><a href="#configuration-and-status">Configuration and status</a></li>
+<li><a href="#load-pause-and-retry">Load, pause and retry</a></li>
+<li><a href="#source-side-search-and-ordering">Source-side search and ordering</a></li>
+<li><a href="#sharing-and-lifecycle">Sharing and lifecycle</a></li>
+<li><a href="#try-it">Try it</a></li>
+</ul>
+</div>
+<div class="toc-note"><span class="status-dot"></span><strong>Built for your next idea.</strong><span>Python at the surface.<br>Qt Quick underneath.</span></div></aside></div></div>
+<dialog id="search-dialog" aria-labelledby="search-title"><div class="search-heading"><h2 id="search-title">Search the documentation</h2><button class="close-search icon-button" aria-label="Close search">×</button></div><label class="sr-only" for="search-input">Search by component, topic or method</label><input id="search-input" type="search" autocomplete="off" placeholder="Try DataTable, validation, background tasks…"><p id="search-status" role="status" aria-live="polite">Type to search guides, components and examples.</p><div id="search-results"></div><div class="search-footer">↑ ↓ Navigate <span>Enter Open</span><span>Esc Close</span></div></dialog>
+<script src="assets/search-index.js"></script><script src="assets/app.js" data-root="." defer></script></body></html>

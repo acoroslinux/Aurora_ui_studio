@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Deferred window closing and application exit ¶ Available since experimental version 0.10. Examples use import aurora_ui as ui . Accept or reject closing ¶ App and Window accept on_"><meta name="color-scheme" content="dark light">
+<title>Unsaved work &amp; closing · Aurora UI</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/highlight.css">
+<script src="assets/theme.js"></script></head>
+<body class="article-page"><a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar"><button class="menu-toggle icon-button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">A</span><span>Aurora<span class="brand-ui"> UI</span></span><span class="docs-label">Docs</span></a>
+<span class="version">v1.0.0rc4<span class="version-dot" aria-hidden="true"></span></span>
+<button class="search-trigger" aria-haspopup="dialog"><span aria-hidden="true">⌕</span><span>Search documentation…</span><kbd>Ctrl K</kbd></button>
+<button class="theme-toggle icon-button" aria-label="Switch color theme" title="Switch color theme">◐</button><a class="header-start" href="getting-started.html">Get started</a></header>
+<div class="layout"><aside id="sidebar" class="sidebar" aria-label="Documentation navigation"><div class="sidebar-intro"><span class="eyebrow">THE PYTHON DESKTOP TOOLKIT</span><p>Ideas into interfaces.</p></div><nav><div class="nav-group"><p>Start here</p><a href="index.html">Overview</a><a href="getting-started.html">Installation &amp; first window</a><a href="concepts.html">Core concepts</a><a href="examples.html">Examples &amp; recipes</a></div><div class="nav-group"><p>Build interfaces</p><a href="api.html">Practical API guide</a><a href="design-accessibility.html">Design &amp; accessibility</a><a href="composition.html">Views &amp; navigation</a><a href="tabs.html">Document tabs</a><a href="motion.html">Animation &amp; motion</a><a href="settings-toolbars.html">Settings, icons &amp; toolbars</a></div><div class="nav-group"><p>Work with data</p><a href="data-windows.html">Models, tables &amp; trees</a><a href="paging.html">Background paging</a><a href="columns.html">Column layout &amp; CSV</a><a href="professional.html">Cells, charts, docks &amp; undo</a></div><div class="nav-group"><p>Application workflows</p><a href="application-guide.html">Application structure</a><a href="tasks-errors.html">Tasks &amp; error handling</a><a href="commands.html">Commands &amp; shortcuts</a><a href="context-menus.html">Context menus</a><a href="closing.html" class="active" aria-current="page">Unsaved work &amp; closing</a></div><div class="nav-group"><p>Reference &amp; delivery</p><a href="reference.html">Component reference</a><a href="production-readiness.html">Production readiness</a><a href="license.html">Author &amp; license</a><a href="gallery.html">Visual gallery</a><a href="distribution.html">Debian distribution</a><a href="documentation.html">Offline HTML &amp; downloads</a><a href="testing.html">Testing &amp; validation</a><a href="troubleshooting.html">Troubleshooting</a><a href="compatibility.html">Compatibility &amp; limits</a><a href="architecture.html">Internal architecture</a></div></nav><div class="sidebar-footer"><span class="status-dot"></span> Offline ready · Experimental API</div></aside>
+<div class="page-content"><main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html">Documentation</a><span aria-hidden="true">/</span><span>Application workflows</span></div>
+<article><h1 id="deferred-window-closing-and-application-exit">Deferred window closing and application exit<a class="headerlink" href="#deferred-window-closing-and-application-exit" title="Permanent link">¶</a></h1>
+<p>Available since experimental version 0.10. Examples use <code>import aurora_ui as ui</code>.</p>
+<h2 id="accept-or-reject-closing">Accept or reject closing<a class="headerlink" href="#accept-or-reject-closing" title="Permanent link">¶</a></h2>
+<p>App and Window accept <code>on_close_request</code>. The handler receives a <code>CloseRequest</code> and makes an explicit decision:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">def</span> <span class="nf">check_close</span><span class="p">(</span><span class="n">request</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">can_close</span><span class="p">():</span>
+        <span class="n">request</span><span class="o">.</span><span class="n">accept</span><span class="p">()</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">request</span><span class="o">.</span><span class="n">reject</span><span class="p">()</span>
+
+<span class="n">app</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="n">on_close_request</span><span class="o">=</span><span class="n">check_close</span><span class="p">)</span>
+<span class="c1"># Or window.on(&quot;close_request&quot;, check_close)</span>
+</code></pre></div>
+
+<p>Without a handler, closing stays immediate. With one, the request remains pending until accepted/rejected; return values are ignored. This covers native Qt close buttons, <code>app.close()</code>, <code>window.close()</code> and menu actions invoking them. A handler may decide immediately, open a confirmation or await background work.</p>
+<h2 id="nonblocking-confirmation">Nonblocking confirmation<a class="headerlink" href="#nonblocking-confirmation" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="n">pending</span> <span class="o">=</span> <span class="kc">None</span>
+
+<span class="k">def</span> <span class="nf">check_close</span><span class="p">(</span><span class="n">request</span><span class="p">):</span>
+    <span class="k">global</span> <span class="n">pending</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">has_unsaved_changes</span><span class="p">():</span>
+        <span class="n">request</span><span class="o">.</span><span class="n">accept</span><span class="p">()</span>
+        <span class="k">return</span>
+    <span class="n">pending</span> <span class="o">=</span> <span class="n">request</span>
+    <span class="n">request</span><span class="o">.</span><span class="n">on_resolved</span><span class="p">(</span><span class="n">clear_confirmation</span><span class="p">)</span>
+    <span class="n">confirmation</span><span class="o">.</span><span class="n">open</span><span class="p">()</span>
+
+<span class="k">def</span> <span class="nf">clear_confirmation</span><span class="p">(</span><span class="n">request</span><span class="p">):</span>
+    <span class="k">global</span> <span class="n">pending</span>
+    <span class="k">if</span> <span class="n">pending</span> <span class="ow">is</span> <span class="n">request</span><span class="p">:</span>
+        <span class="n">pending</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">confirmation</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+
+<span class="k">def</span> <span class="nf">discard_and_close</span><span class="p">():</span>
+    <span class="k">if</span> <span class="n">pending</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">pending</span><span class="o">.</span><span class="n">accept</span><span class="p">()</span>
+
+<span class="k">def</span> <span class="nf">keep_editing</span><span class="p">():</span>
+    <span class="k">if</span> <span class="n">pending</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">pending</span><span class="o">.</span><span class="n">reject</span><span class="p">()</span>
+
+<span class="n">confirmation</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">Dialog</span><span class="p">(</span>
+    <span class="n">parent</span><span class="o">=</span><span class="n">app</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">&quot;Close without saving?&quot;</span><span class="p">,</span>
+    <span class="n">message</span><span class="o">=</span><span class="s2">&quot;There are unsaved changes.&quot;</span><span class="p">,</span>
+    <span class="n">accept_text</span><span class="o">=</span><span class="s2">&quot;Close without saving&quot;</span><span class="p">,</span> <span class="n">cancel_text</span><span class="o">=</span><span class="s2">&quot;Keep editing&quot;</span><span class="p">,</span>
+    <span class="n">on_accept</span><span class="o">=</span><span class="n">discard_and_close</span><span class="p">,</span> <span class="n">on_reject</span><span class="o">=</span><span class="n">keep_editing</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">app</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="s2">&quot;close_request&quot;</span><span class="p">,</span> <span class="n">check_close</span><span class="p">)</span>
+</code></pre></div>
+
+<p>Declare the dialog before building. <code>on_resolved</code> lets you close obsolete confirmations, for example when another participant rejects global exit. The full example keeps documents in memory. Tab-close handlers receive a <code>Page</code>; App/Window handlers receive <code>CloseRequest</code>.</p>
+<h2 id="closerequest-contract">CloseRequest contract<a class="headerlink" href="#closerequest-contract" title="Permanent link">¶</a></h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>window</code></td>
+<td>App/Window whose guard received this request</td>
+</tr>
+<tr>
+<td><code>reason</code></td>
+<td><code>"window"</code> for an individual close, <code>"application"</code> for global exit</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td><code>pending</code>, <code>accepted</code>, <code>rejected</code> or <code>invalidated</code></td>
+</tr>
+<tr>
+<td><code>accept()</code></td>
+<td>Approve this participant; <code>True</code> on its first valid decision</td>
+</tr>
+<tr>
+<td><code>reject()</code></td>
+<td>Reject the attempt; <code>True</code> on its first valid decision</td>
+</tr>
+<tr>
+<td><code>on_resolved(callback)</code></td>
+<td>Receive this request when resolved; returns the request</td>
+</tr>
+</tbody>
+</table></div>
+<p>Decisions are one-shot. Repeated/stale responses return <code>False</code>. Deferred closing commits on the next UI tick, avoiding destruction inside a confirmation callback.</p>
+<p>Resolution callbacks run once when a request leaves pending state. Registering after resolution invokes immediately while the App is active. An accepted participant can still be waiting for others during global exit. Callback failures reach <code>callbackFailed</code> and <code>sys.excepthook</code>; a guard exception cancels the attempt and preserves open windows.</p>
+<h2 id="exit-with-multiple-windows">Exit with multiple windows<a class="headerlink" href="#exit-with-multiple-windows" title="Permanent link">¶</a></h2>
+<p>Closing the main window consults App and every managed secondary guard, including hidden windows that may retain data. Nothing closes before all decisions. One rejection cancels the whole exit and invalidates unresolved requests.</p>
+<div class="codehilite"><pre><span></span><code><span class="k">def</span> <span class="nf">check_secondary</span><span class="p">(</span><span class="n">request</span><span class="p">):</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">has_unsaved_changes</span><span class="p">():</span>
+        <span class="n">request</span><span class="o">.</span><span class="n">accept</span><span class="p">()</span>
+        <span class="k">return</span>
+    <span class="n">editor_window</span><span class="o">.</span><span class="n">open</span><span class="p">()</span>
+    <span class="n">show_confirmation_for</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+</code></pre></div>
+
+<p>Open a hidden host if its confirmation needs to be visible. Individual window-close attempts can coexist; global exit replaces them with one coordinated attempt. Repeated close gestures are coalesced without duplicating callbacks.</p>
+<p><code>Window.on_close</code> and exit autosave happen only after acceptance. Rejection does not save exit preferences or close windows.</p>
+<h2 id="changes-during-a-pending-attempt">Changes during a pending attempt<a class="headerlink" href="#changes-during-a-pending-attempt" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="k">def</span> <span class="nf">document_changed</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+    <span class="n">editor_window</span><span class="o">.</span><span class="n">cancel_close</span><span class="p">()</span>
+    <span class="n">update_document</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+</code></pre></div>
+
+<p>The application knows when approvals are stale. <code>window.cancel_close()</code> cancels its attempt and any participating global exit; <code>app.cancel_close()</code> cancels all attempts. Both report whether one existed, including an accepted close still queued for commitment.</p>
+<p>Creating/removing a window during global exit invalidates it. Replacing a guard with <code>.on()</code> cancels affected decisions. The user can request closing again against current state. <code>get("close_pending")</code> is library-managed status; writing it does not accept a request.</p>
+<h2 id="threads-and-lifetime">Threads and lifetime<a class="headerlink" href="#threads-and-lifetime" title="Permanent link">¶</a></h2>
+<p>Decide/cancel on the UI thread. Task completion callbacks already run there:</p>
+<div class="codehilite"><pre><span></span><code><span class="n">app</span><span class="o">.</span><span class="n">run_task</span><span class="p">(</span><span class="n">save_document</span><span class="p">,</span>
+    <span class="n">on_success</span><span class="o">=</span><span class="k">lambda</span> <span class="n">result</span><span class="p">:</span> <span class="n">request</span><span class="o">.</span><span class="n">accept</span><span class="p">(),</span>
+    <span class="n">on_error</span><span class="o">=</span><span class="k">lambda</span> <span class="n">error</span><span class="p">:</span> <span class="n">request</span><span class="o">.</span><span class="n">reject</span><span class="p">())</span>
+</code></pre></div>
+
+<p>Stale responses cannot close a window. Cancelling a close does not automatically interrupt a save Future; the application owns task effects.</p>
+<p><code>close()</code> returns <code>True</code> for an immediately accepted close or an already-hidden secondary window, and <code>False</code> for pending/rejected closing. Secondary controls survive for reopening. Accepted exit from <code>run()</code> ends with disposal.</p>
+<p><code>Window.remove()</code> and <code>App.dispose()</code> are explicit final cleanup and do not ask for confirmation; associated requests are invalidated. <code>set(opened=False)</code> only hides a secondary. Direct <code>QGuiApplication.quit()</code> does not use this close protocol.</p>
+<h2 id="examples">Examples<a class="headerlink" href="#examples" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code>/usr/bin/python3<span class="w"> </span>examples/closing.py
+/usr/bin/python3<span class="w"> </span>examples/showcase.py
+</code></pre></div>
+
+<p>Edit a document and use Ctrl+Q or native closing. In the showcase, open <strong>Composition → Open document workspace</strong>, edit text and close that window or choose <strong>File → Quit</strong>. Keep editing preserves fields; Close without saving approves the requested operation. Documents remain session-only.</p></article><nav class="page-pager" aria-label="Adjacent pages"><a href="context-menus.html"><span>Previous</span><strong>Context menus </strong></a><a href="reference.html"><span>Next</span><strong>Component reference →</strong></a></nav><footer class="article-footer"><span>© 2026 Manuel Rosa · Aurora UI 1.0.0rc4</span><a href="license.html">GPL-3.0-only</a><a href="_sources/closing.md" download>Markdown source</a></footer></main>
+<aside class="page-toc" aria-label="On this page"><p>ON THIS PAGE</p><div class="toc">
+<ul>
+<li><a href="#accept-or-reject-closing">Accept or reject closing</a></li>
+<li><a href="#nonblocking-confirmation">Nonblocking confirmation</a></li>
+<li><a href="#closerequest-contract">CloseRequest contract</a></li>
+<li><a href="#exit-with-multiple-windows">Exit with multiple windows</a></li>
+<li><a href="#changes-during-a-pending-attempt">Changes during a pending attempt</a></li>
+<li><a href="#threads-and-lifetime">Threads and lifetime</a></li>
+<li><a href="#examples">Examples</a></li>
+</ul>
+</div>
+<div class="toc-note"><span class="status-dot"></span><strong>Built for your next idea.</strong><span>Python at the surface.<br>Qt Quick underneath.</span></div></aside></div></div>
+<dialog id="search-dialog" aria-labelledby="search-title"><div class="search-heading"><h2 id="search-title">Search the documentation</h2><button class="close-search icon-button" aria-label="Close search">×</button></div><label class="sr-only" for="search-input">Search by component, topic or method</label><input id="search-input" type="search" autocomplete="off" placeholder="Try DataTable, validation, background tasks…"><p id="search-status" role="status" aria-live="polite">Type to search guides, components and examples.</p><div id="search-results"></div><div class="search-footer">↑ ↓ Navigate <span>Enter Open</span><span>Esc Close</span></div></dialog>
+<script src="assets/search-index.js"></script><script src="assets/app.js" data-root="." defer></script></body></html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Dynamic tabs and deferred page closing ¶ Available since experimental version 0.9. Examples use import aurora_ui as ui . Add pages at runtime ¶ with ui . Tabs ( parent = layout , f"><meta name="color-scheme" content="dark light">
+<title>Document tabs · Aurora UI</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/highlight.css">
+<script src="assets/theme.js"></script></head>
+<body class="article-page"><a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar"><button class="menu-toggle icon-button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">A</span><span>Aurora<span class="brand-ui"> UI</span></span><span class="docs-label">Docs</span></a>
+<span class="version">v1.0.0rc4<span class="version-dot" aria-hidden="true"></span></span>
+<button class="search-trigger" aria-haspopup="dialog"><span aria-hidden="true">⌕</span><span>Search documentation…</span><kbd>Ctrl K</kbd></button>
+<button class="theme-toggle icon-button" aria-label="Switch color theme" title="Switch color theme">◐</button><a class="header-start" href="getting-started.html">Get started</a></header>
+<div class="layout"><aside id="sidebar" class="sidebar" aria-label="Documentation navigation"><div class="sidebar-intro"><span class="eyebrow">THE PYTHON DESKTOP TOOLKIT</span><p>Ideas into interfaces.</p></div><nav><div class="nav-group"><p>Start here</p><a href="index.html">Overview</a><a href="getting-started.html">Installation &amp; first window</a><a href="concepts.html">Core concepts</a><a href="examples.html">Examples &amp; recipes</a></div><div class="nav-group"><p>Build interfaces</p><a href="api.html">Practical API guide</a><a href="design-accessibility.html">Design &amp; accessibility</a><a href="composition.html">Views &amp; navigation</a><a href="tabs.html" class="active" aria-current="page">Document tabs</a><a href="motion.html">Animation &amp; motion</a><a href="settings-toolbars.html">Settings, icons &amp; toolbars</a></div><div class="nav-group"><p>Work with data</p><a href="data-windows.html">Models, tables &amp; trees</a><a href="paging.html">Background paging</a><a href="columns.html">Column layout &amp; CSV</a><a href="professional.html">Cells, charts, docks &amp; undo</a></div><div class="nav-group"><p>Application workflows</p><a href="application-guide.html">Application structure</a><a href="tasks-errors.html">Tasks &amp; error handling</a><a href="commands.html">Commands &amp; shortcuts</a><a href="context-menus.html">Context menus</a><a href="closing.html">Unsaved work &amp; closing</a></div><div class="nav-group"><p>Reference &amp; delivery</p><a href="reference.html">Component reference</a><a href="production-readiness.html">Production readiness</a><a href="license.html">Author &amp; license</a><a href="gallery.html">Visual gallery</a><a href="distribution.html">Debian distribution</a><a href="documentation.html">Offline HTML &amp; downloads</a><a href="testing.html">Testing &amp; validation</a><a href="troubleshooting.html">Troubleshooting</a><a href="compatibility.html">Compatibility &amp; limits</a><a href="architecture.html">Internal architecture</a></div></nav><div class="sidebar-footer"><span class="status-dot"></span> Offline ready · Experimental API</div></aside>
+<div class="page-content"><main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html">Documentation</a><span aria-hidden="true">/</span><span>Build interfaces</span></div>
+<article><h1 id="dynamic-tabs-and-deferred-page-closing">Dynamic tabs and deferred page closing<a class="headerlink" href="#dynamic-tabs-and-deferred-page-closing" title="Permanent link">¶</a></h1>
+<p>Available since experimental version 0.9. Examples use <code>import aurora_ui as ui</code>.</p>
+<h2 id="add-pages-at-runtime">Add pages at runtime<a class="headerlink" href="#add-pages-at-runtime" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">Tabs</span><span class="p">(</span><span class="n">parent</span><span class="o">=</span><span class="n">layout</span><span class="p">,</span> <span class="n">fill_height</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">as</span> <span class="n">tabs</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">Page</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">&quot;Home&quot;</span><span class="p">):</span>
+        <span class="n">ui</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span><span class="s2">&quot;Always available&quot;</span><span class="p">)</span>
+
+<span class="k">with</span> <span class="n">tabs</span><span class="o">.</span><span class="n">add_page</span><span class="p">(</span><span class="s2">&quot;Notes&quot;</span><span class="p">,</span> <span class="n">closable</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">as</span> <span class="n">notes</span><span class="p">:</span>
+    <span class="n">editor</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">TextArea</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="s2">&quot;This text stays&quot;</span><span class="p">,</span> <span class="n">fill_height</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">app</span><span class="o">.</span><span class="n">flush</span><span class="p">()</span>  <span class="c1"># Only needed for immediate native access</span>
+</code></pre></div>
+
+<p>Tabs accepts Page children only. Existing pages retain native controls, values and focus when another page is added. Python metadata updates immediately; new content mounts on the next UI tick. <code>add_page(title="", select=True, **properties)</code> returns the page. <code>select=False</code> retains the current page; <code>parent=None</code> plus <code>tabs.add(page, index=...)</code> supports detached insertion.</p>
+<p>The first page is selected automatically when needed. <code>index=-1</code> clears selection. A nonnegative initial index must be valid when the group is prepared. Build a new page's contents before ending the callback or flushing.</p>
+<h2 id="identity-and-selection">Identity and selection<a class="headerlink" href="#identity-and-selection" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="n">tabs</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">tabs</span><span class="o">.</span><span class="n">current</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">tabs</span><span class="o">.</span><span class="n">pages</span><span class="p">)</span>
+<span class="n">page</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">&quot;Updated title&quot;</span><span class="p">,</span> <span class="n">closable</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">enabled</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</code></pre></div>
+
+<p><code>current</code> is the active Page or <code>None</code>. <code>pages</code> returns copied header metadata (<code>uid</code>, <code>title</code>, <code>enabled</code>, <code>closable</code>, <code>tooltip</code>); <code>pagesChanged</code> and <code>currentChanged</code> report changes. Pages remain mounted while inactive. Headers track title, closable, visible and enabled metadata. Selection follows page identity when indices shift. <code>on_select</code> receives the current zero-based index; library-driven changes may update selection as pages change.</p>
+<p>Programmatic <code>.set(index=...)</code> is not a user event. Disabled pages are skipped by header interaction. <code>visible=False</code> affects page content rather than removing its header. Use the group API rather than mutating its child list directly.</p>
+<h2 id="reorder-remove-and-replace">Reorder, remove and replace<a class="headerlink" href="#reorder-remove-and-replace" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="n">tabs</span><span class="o">.</span><span class="n">move_page</span><span class="p">(</span><span class="n">notes</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>  <span class="c1"># Final position in this group</span>
+<span class="n">notes</span><span class="o">.</span><span class="n">remove</span><span class="p">()</span>          <span class="c1"># Permanent removal</span>
+<span class="n">replacement</span> <span class="o">=</span> <span class="n">old_page</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">ui</span><span class="o">.</span><span class="n">Page</span><span class="p">(</span><span class="n">parent</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">&quot;Replacement&quot;</span><span class="p">))</span>
+<span class="n">tabs</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+</code></pre></div>
+
+<p>Reordering preserves page/control identity and active-page focus. <code>move_page()</code> accepts a Page and final position; <code>request_close()</code> accepts an index. Removing an inactive page preserves the active page; removing the active one selects a remaining neighbor, or <code>-1</code> when empty. Replacing the active page activates the replacement. Removed components cannot be reattached.</p>
+<p>These operations use the incremental runtime, including groups created in an earlier dynamic fragment. Changes belong on the UI thread; use <code>app.call_soon()</code> from workers.</p>
+<h2 id="request-closing">Request closing<a class="headerlink" href="#request-closing" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="k">def</span> <span class="nf">check_page</span><span class="p">(</span><span class="n">page</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">has_unsaved_changes</span><span class="p">(</span><span class="n">page</span><span class="p">):</span>
+        <span class="n">show_confirmation</span><span class="p">(</span><span class="n">page</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">page</span><span class="o">.</span><span class="n">remove</span><span class="p">()</span>
+
+<span class="n">tabs</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="s2">&quot;close_request&quot;</span><span class="p">,</span> <span class="n">check_page</span><span class="p">)</span>
+<span class="n">tabs</span><span class="o">.</span><span class="n">request_close</span><span class="p">(</span><span class="n">tabs</span><span class="o">.</span><span class="n">children</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">notes</span><span class="p">))</span>
+</code></pre></div>
+
+<p>Only closable pages show a close button. <code>request_close()</code> routes an eligible request through the handler. Without one, the page is removed. With one, the application decides whether/when to remove it; returning a value does not supply a decision. A later confirmation can keep a Page reference and call <code>.remove()</code> after checking it is still active/alive.</p>
+<p>This is distinct from <code>CloseRequest</code> used by App/Window: a tab handler receives the Page directly. Programmatic <code>.remove()</code>/<code>.clear()</code> are definitive and bypass close confirmation. Call <code>request_close()</code> for user-facing close commands.</p>
+<h2 id="keyboard-behavior">Keyboard behavior<a class="headerlink" href="#keyboard-behavior" title="Permanent link">¶</a></h2>
+<p>Arrow keys navigate enabled/visible headers. <code>close_shortcut="Ctrl+W"</code> is the default; set <code>""</code> to disable it. Nested tab groups route closing to the nearest group containing the focused control, avoiding duplicate closes. Header lists scroll horizontally when needed.</p>
+<p>Focus is preserved when unrelated pages are added/reordered. Closing the active page can naturally move focus with selection. Keyboard behavior uses Qt controls rather than manually recreated input widgets.</p>
+<h2 id="document-workspace-example">Document workspace example<a class="headerlink" href="#document-workspace-example" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code>/usr/bin/python3<span class="w"> </span>examples/tabs.py
+/usr/bin/python3<span class="w"> </span>examples/showcase.py
+</code></pre></div>
+
+<p>In the showcase, open <strong>Composition → Open document workspace</strong>. Create documents, edit, rename and move tabs. Save in session clears the dirty marker without writing a file. Dirty-page close requests open a dialog; Keep editing preserves the document, while Close without saving removes it.</p>
+<p>The same workspace also protects window/global exit through <a href="closing.html">close guards</a>. An unrelated edit cancels obsolete close approvals. Documents and undo-like dirty markers are in-memory only; tabs are not restored from preference snapshots.</p>
+<h2 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">¶</a></h2>
+<p>Pages cannot be dragged or transferred between arbitrary tab groups/windows. <code>move_page()</code> reorders within one group. There is no automatic document storage or general mounted-component reparenting. Provide application-level persistence and record identity where needed.</p></article><nav class="page-pager" aria-label="Adjacent pages"><a href="composition.html"><span>Previous</span><strong>Views &amp; navigation </strong></a><a href="motion.html"><span>Next</span><strong>Animation &amp; motion →</strong></a></nav><footer class="article-footer"><span>© 2026 Manuel Rosa · Aurora UI 1.0.0rc4</span><a href="license.html">GPL-3.0-only</a><a href="_sources/tabs.md" download>Markdown source</a></footer></main>
+<aside class="page-toc" aria-label="On this page"><p>ON THIS PAGE</p><div class="toc">
+<ul>
+<li><a href="#add-pages-at-runtime">Add pages at runtime</a></li>
+<li><a href="#identity-and-selection">Identity and selection</a></li>
+<li><a href="#reorder-remove-and-replace">Reorder, remove and replace</a></li>
+<li><a href="#request-closing">Request closing</a></li>
+<li><a href="#keyboard-behavior">Keyboard behavior</a></li>
+<li><a href="#document-workspace-example">Document workspace example</a></li>
+<li><a href="#limits">Limits</a></li>
+</ul>
+</div>
+<div class="toc-note"><span class="status-dot"></span><strong>Built for your next idea.</strong><span>Python at the surface.<br>Qt Quick underneath.</span></div></aside></div></div>
+<dialog id="search-dialog" aria-labelledby="search-title"><div class="search-heading"><h2 id="search-title">Search the documentation</h2><button class="close-search icon-button" aria-label="Close search">×</button></div><label class="sr-only" for="search-input">Search by component, topic or method</label><input id="search-input" type="search" autocomplete="off" placeholder="Try DataTable, validation, background tasks…"><p id="search-status" role="status" aria-live="polite">Type to search guides, components and examples.</p><div id="search-results"></div><div class="search-footer">↑ ↓ Navigate <span>Enter Open</span><span>Esc Close</span></div></dialog>
+<script src="assets/search-index.js"></script><script src="assets/app.js" data-root="." defer></script></body></html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Testing and validation ¶ Test application behavior, inspect actual rendered controls and distinguish automated checks from workflows that require a graphical session. Library tests"><meta name="color-scheme" content="dark light">
+<title>Testing &amp; validation · Aurora UI</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/highlight.css">
+<script src="assets/theme.js"></script></head>
+<body class="article-page"><a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar"><button class="menu-toggle icon-button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">A</span><span>Aurora<span class="brand-ui"> UI</span></span><span class="docs-label">Docs</span></a>
+<span class="version">v1.0.0rc4<span class="version-dot" aria-hidden="true"></span></span>
+<button class="search-trigger" aria-haspopup="dialog"><span aria-hidden="true">⌕</span><span>Search documentation…</span><kbd>Ctrl K</kbd></button>
+<button class="theme-toggle icon-button" aria-label="Switch color theme" title="Switch color theme">◐</button><a class="header-start" href="getting-started.html">Get started</a></header>
+<div class="layout"><aside id="sidebar" class="sidebar" aria-label="Documentation navigation"><div class="sidebar-intro"><span class="eyebrow">THE PYTHON DESKTOP TOOLKIT</span><p>Ideas into interfaces.</p></div><nav><div class="nav-group"><p>Start here</p><a href="index.html">Overview</a><a href="getting-started.html">Installation &amp; first window</a><a href="concepts.html">Core concepts</a><a href="examples.html">Examples &amp; recipes</a></div><div class="nav-group"><p>Build interfaces</p><a href="api.html">Practical API guide</a><a href="design-accessibility.html">Design &amp; accessibility</a><a href="composition.html">Views &amp; navigation</a><a href="tabs.html">Document tabs</a><a href="motion.html">Animation &amp; motion</a><a href="settings-toolbars.html">Settings, icons &amp; toolbars</a></div><div class="nav-group"><p>Work with data</p><a href="data-windows.html">Models, tables &amp; trees</a><a href="paging.html">Background paging</a><a href="columns.html">Column layout &amp; CSV</a><a href="professional.html">Cells, charts, docks &amp; undo</a></div><div class="nav-group"><p>Application workflows</p><a href="application-guide.html">Application structure</a><a href="tasks-errors.html">Tasks &amp; error handling</a><a href="commands.html">Commands &amp; shortcuts</a><a href="context-menus.html">Context menus</a><a href="closing.html">Unsaved work &amp; closing</a></div><div class="nav-group"><p>Reference &amp; delivery</p><a href="reference.html">Component reference</a><a href="production-readiness.html">Production readiness</a><a href="license.html">Author &amp; license</a><a href="gallery.html">Visual gallery</a><a href="distribution.html">Debian distribution</a><a href="documentation.html">Offline HTML &amp; downloads</a><a href="testing.html" class="active" aria-current="page">Testing &amp; validation</a><a href="troubleshooting.html">Troubleshooting</a><a href="compatibility.html">Compatibility &amp; limits</a><a href="architecture.html">Internal architecture</a></div></nav><div class="sidebar-footer"><span class="status-dot"></span> Offline ready · Experimental API</div></aside>
+<div class="page-content"><main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html">Documentation</a><span aria-hidden="true">/</span><span>Reference &amp; delivery</span></div>
+<article><h1 id="testing-and-validation">Testing and validation<a class="headerlink" href="#testing-and-validation" title="Permanent link">¶</a></h1>
+<p>Test application behavior, inspect actual rendered controls and distinguish automated checks from workflows that require a graphical session.</p>
+<h2 id="library-tests">Library tests<a class="headerlink" href="#library-tests" title="Permanent link">¶</a></h2>
+<p>From the source checkout, with the development dependencies installed:</p>
+<div class="codehilite"><pre><span></span><code>/usr/bin/python3<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>-q
+/usr/bin/python3<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/test_distribution.py<span class="w"> </span>-q
+/usr/bin/python3<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/test_documentation.py<span class="w"> </span>-q
+</code></pre></div>
+
+<p>The suite configures offscreen Qt/software rendering. The Debian test builds and extracts a package, checks its contents, and runs workbench/showcase smoke checks outside the source tree. It does not install the package with apt or prove a clean-machine dependency resolution.</p>
+<h2 id="documentation-and-recipe-checks">Documentation and recipe checks<a class="headerlink" href="#documentation-and-recipe-checks" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code>/usr/bin/python3<span class="w"> </span>tools/build_docs.py
+/usr/bin/python3<span class="w"> </span>tools/check_docs.py
+/usr/bin/python3<span class="w"> </span>examples/recipes/hello.py<span class="w"> </span>--smoke-test
+/usr/bin/python3<span class="w"> </span>examples/recipes/data_table.py<span class="w"> </span>--screenshot<span class="w"> </span>/tmp/aurora-table.png
+</code></pre></div>
+
+<p>The documentation check verifies local links/fragments, public-export coverage and Python syntax in Markdown examples. Recipe tests build all complete examples and exercise selected interactions. Markdown snippets with application-owned placeholders are teaching fragments, rather than independent applications; the downloadable recipes provide complete programs.</p>
+<h2 id="rendered-previews">Rendered previews<a class="headerlink" href="#rendered-previews" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code>/usr/bin/python3<span class="w"> </span>tools/render_preview.py
+/usr/bin/python3<span class="w"> </span>tools/render_workbench.py
+/usr/bin/python3<span class="w"> </span>tools/platform_probe.py<span class="w"> </span>--backend<span class="w"> </span>offscreen<span class="w"> </span>--scales<span class="w"> </span><span class="m">1</span>,1.25,1.5,2
+</code></pre></div>
+
+<p>The platform probe records the actual Qt platform/device pixel ratio, screenshots and selected keyboard/accessibility checks. It is a diagnostic tool, not a full accessibility or physical monitor audit. Use <code>--help</code> for output options and explicitly select <code>xcb</code> or <code>wayland</code> only when that backend is available in the test session.</p>
+<h2 id="performance-measurements">Performance measurements<a class="headerlink" href="#performance-measurements" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code>/usr/bin/python3<span class="w"> </span>tools/benchmark.py<span class="w"> </span>--help
+/usr/bin/python3<span class="w"> </span>tools/benchmark.py
+</code></pre></div>
+
+<p>Measurements depend on hardware, Qt, backend and workload. Compare compatible environments and retain the JSON metadata. A benchmark does not establish a universal performance guarantee. <code>TableModel</code> still holds its rows in memory even though <code>DataTable</code> virtualizes delegates.</p>
+<h2 id="application-tests">Application tests<a class="headerlink" href="#application-tests" title="Permanent link">¶</a></h2>
+<p>Keep business/storage logic testable without launching a window. Test conversion and validation before populating the model, transaction failures, identity after sort/filter/reload, and explicit recovery from background errors. Use a temporary configuration/data directory in tests so they do not modify a user's preferences.</p>
+<p>For a GUI smoke check, construct the app, call <code>build()</code>, allow Qt to process events, inspect required native elements and <code>dispose()</code> on the main thread. Do not reuse the disposed instance.</p>
+<h2 id="manual-platform-review">Manual platform review<a class="headerlink" href="#manual-platform-review" title="Permanent link">¶</a></h2>
+<p>Verify normal keyboard navigation, the target screen reader, display scaling, small-window layouts, native dialogs if used, floating/docked panels and window decorations. Test external errors such as a read-only save directory or an unavailable data source. Record which platform/version combinations were actually exercised.</p></article><nav class="page-pager" aria-label="Adjacent pages"><a href="documentation.html"><span>Previous</span><strong>Offline HTML &amp; downloads </strong></a><a href="troubleshooting.html"><span>Next</span><strong>Troubleshooting →</strong></a></nav><footer class="article-footer"><span>© 2026 Manuel Rosa · Aurora UI 1.0.0rc4</span><a href="license.html">GPL-3.0-only</a><a href="_sources/testing.md" download>Markdown source</a></footer></main>
+<aside class="page-toc" aria-label="On this page"><p>ON THIS PAGE</p><div class="toc">
+<ul>
+<li><a href="#library-tests">Library tests</a></li>
+<li><a href="#documentation-and-recipe-checks">Documentation and recipe checks</a></li>
+<li><a href="#rendered-previews">Rendered previews</a></li>
+<li><a href="#performance-measurements">Performance measurements</a></li>
+<li><a href="#application-tests">Application tests</a></li>
+<li><a href="#manual-platform-review">Manual platform review</a></li>
+</ul>
+</div>
+<div class="toc-note"><span class="status-dot"></span><strong>Built for your next idea.</strong><span>Python at the surface.<br>Qt Quick underneath.</span></div></aside></div></div>
+<dialog id="search-dialog" aria-labelledby="search-title"><div class="search-heading"><h2 id="search-title">Search the documentation</h2><button class="close-search icon-button" aria-label="Close search">×</button></div><label class="sr-only" for="search-input">Search by component, topic or method</label><input id="search-input" type="search" autocomplete="off" placeholder="Try DataTable, validation, background tasks…"><p id="search-status" role="status" aria-live="polite">Type to search guides, components and examples.</p><div id="search-results"></div><div class="search-footer">↑ ↓ Navigate <span>Enter Open</span><span>Esc Close</span></div></dialog>
+<script src="assets/search-index.js"></script><script src="assets/app.js" data-root="." defer></script></body></html>

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="TableModel ¶ Store typed scalar rows in a Qt model with validation, incremental changes and optional undo. Import: from aurora_ui import TableModel Feature guide: Read the guide Co"><meta name="color-scheme" content="dark light">
+<title>TableModel · Aurora UI</title><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/highlight.css">
+<script src="../assets/theme.js"></script></head>
+<body class="article-page"><a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar"><button class="menu-toggle icon-button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">A</span><span>Aurora<span class="brand-ui"> UI</span></span><span class="docs-label">Docs</span></a>
+<span class="version">v1.0.0rc4<span class="version-dot" aria-hidden="true"></span></span>
+<button class="search-trigger" aria-haspopup="dialog"><span aria-hidden="true">⌕</span><span>Search documentation…</span><kbd>Ctrl K</kbd></button>
+<button class="theme-toggle icon-button" aria-label="Switch color theme" title="Switch color theme">◐</button><a class="header-start" href="../getting-started.html">Get started</a></header>
+<div class="layout"><aside id="sidebar" class="sidebar" aria-label="Documentation navigation"><div class="sidebar-intro"><span class="eyebrow">THE PYTHON DESKTOP TOOLKIT</span><p>Ideas into interfaces.</p></div><nav><div class="nav-group"><p>Start here</p><a href="../index.html">Overview</a><a href="../getting-started.html">Installation &amp; first window</a><a href="../concepts.html">Core concepts</a><a href="../examples.html">Examples &amp; recipes</a></div><div class="nav-group"><p>Build interfaces</p><a href="../api.html">Practical API guide</a><a href="../design-accessibility.html">Design &amp; accessibility</a><a href="../composition.html">Views &amp; navigation</a><a href="../tabs.html">Document tabs</a><a href="../motion.html">Animation &amp; motion</a><a href="../settings-toolbars.html">Settings, icons &amp; toolbars</a></div><div class="nav-group"><p>Work with data</p><a href="../data-windows.html">Models, tables &amp; trees</a><a href="../paging.html">Background paging</a><a href="../columns.html">Column layout &amp; CSV</a><a href="../professional.html">Cells, charts, docks &amp; undo</a></div><div class="nav-group"><p>Application workflows</p><a href="../application-guide.html">Application structure</a><a href="../tasks-errors.html">Tasks &amp; error handling</a><a href="../commands.html">Commands &amp; shortcuts</a><a href="../context-menus.html">Context menus</a><a href="../closing.html">Unsaved work &amp; closing</a></div><div class="nav-group"><p>Reference &amp; delivery</p><a href="../reference.html" class="active" aria-current="page">Component reference</a><a href="../production-readiness.html">Production readiness</a><a href="../license.html">Author &amp; license</a><a href="../gallery.html">Visual gallery</a><a href="../distribution.html">Debian distribution</a><a href="../documentation.html">Offline HTML &amp; downloads</a><a href="../testing.html">Testing &amp; validation</a><a href="../troubleshooting.html">Troubleshooting</a><a href="../compatibility.html">Compatibility &amp; limits</a><a href="../architecture.html">Internal architecture</a></div></nav><div class="sidebar-footer"><span class="status-dot"></span> Offline ready · Experimental API</div></aside>
+<div class="page-content"><main id="main" tabindex="-1"><div class="breadcrumb"><a href="../index.html">Documentation</a><span aria-hidden="true">/</span><span>Data and workspaces</span></div>
+<article><h1 id="tablemodel">TableModel<a class="headerlink" href="#tablemodel" title="Permanent link">¶</a></h1>
+<p>Store typed scalar rows in a Qt model with validation, incremental changes and optional undo.</p>
+<p><strong>Import:</strong> <code>from aurora_ui import TableModel</code><br />
+<strong>Feature guide:</strong> <a href="../data-windows.html">Read the guide</a></p>
+<h2 id="constructor">Constructor<a class="headerlink" href="#constructor" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code>TableModel(columns, rows=(), *, types=None, validators=None, undo_stack=None, parent=None)
+</code></pre></div>
+
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>columns</code></td>
+<td>Column labels; a complete row has one scalar per label.</td>
+</tr>
+<tr>
+<td><code>rows</code></td>
+<td>Initial materialized rows; validation completes before mutation.</td>
+</tr>
+<tr>
+<td><code>types</code></td>
+<td>One conversion type per column: str, int, float, bool or None.</td>
+</tr>
+<tr>
+<td><code>validators</code></td>
+<td>Mapping from logical column index to a callback returning an error message or None.</td>
+</tr>
+<tr>
+<td><code>undo_stack</code></td>
+<td>Optional UndoStack recording validated TableModel edits.</td>
+</tr>
+<tr>
+<td><code>parent</code></td>
+<td>Owning component/QObject. Component construction can use the enclosing with context; parent=None explicitly detaches.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="usage-example">Usage example<a class="headerlink" href="#usage-example" title="Permanent link">¶</a></h2>
+<p>Examples use <code>import aurora_ui as ui</code>. Names such as <code>app</code>, <code>layout</code>, <code>model</code> and workflow callbacks are supplied by your application; see the complete runnable recipes for a full program.</p>
+<div class="codehilite"><pre><span></span><code><span class="n">model</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">TableModel</span><span class="p">([</span><span class="s2">&quot;Name&quot;</span><span class="p">,</span> <span class="s2">&quot;Stock&quot;</span><span class="p">],</span> <span class="p">[[</span><span class="s2">&quot;Keyboard&quot;</span><span class="p">,</span> <span class="mi">12</span><span class="p">]],</span>
+                      <span class="n">types</span><span class="o">=</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">parent</span><span class="o">=</span><span class="n">app</span><span class="p">,</span>
+                      <span class="n">validators</span><span class="o">=</span><span class="p">{</span><span class="mi">1</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">value</span><span class="p">:</span> <span class="s2">&quot;Negative stock&quot;</span> <span class="k">if</span> <span class="n">value</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="kc">None</span><span class="p">})</span>
+<span class="n">model</span><span class="o">.</span><span class="n">append_rows</span><span class="p">([[</span><span class="s2">&quot;Monitor&quot;</span><span class="p">,</span> <span class="mi">4</span><span class="p">]])</span>
+</code></pre></div>
+
+<h2 id="methods">Methods<a class="headerlink" href="#methods" title="Permanent link">¶</a></h2>
+<h3 id="append_rows">append_rows<a class="headerlink" href="#append_rows" title="Permanent link">¶</a></h3>
+<div class="codehilite"><pre><span></span><code>append_rows(self, rows)
+</code></pre></div>
+
+<p>Validate and append complete rows with Qt notifications. PagedTableModel rejects direct mutation.</p>
+<h3 id="export_csv">export_csv<a class="headerlink" href="#export_csv" title="Permanent link">¶</a></h3>
+<div class="codehilite"><pre><span></span><code>export_csv(self, path)
+</code></pre></div>
+
+<p>See the linked feature guide for this operation's contract.</p>
+<h3 id="load_csv">load_csv<a class="headerlink" href="#load_csv" title="Permanent link">¶</a></h3>
+<div class="codehilite"><pre><span></span><code>load_csv(self, path)
+</code></pre></div>
+
+<p>See the linked feature guide for this operation's contract.</p>
+<h3 id="remove_rows">remove_rows<a class="headerlink" href="#remove_rows" title="Permanent link">¶</a></h3>
+<div class="codehilite"><pre><span></span><code>remove_rows(self, row, count=1)
+</code></pre></div>
+
+<p>Remove a contiguous source-row range and clear positional edit history. PagedTableModel rejects direct mutation.</p>
+<h3 id="row">row<a class="headerlink" href="#row" title="Permanent link">¶</a></h3>
+<div class="codehilite"><pre><span></span><code>row(self, index)
+</code></pre></div>
+
+<p>Return a defensive copy of one source row; preserve a separate business ID when identity must survive reloads.</p>
+<h3 id="set_rows">set_rows<a class="headerlink" href="#set_rows" title="Permanent link">¶</a></h3>
+<div class="codehilite"><pre><span></span><code>set_rows(self, rows)
+</code></pre></div>
+
+<p>Validate all replacement rows before changing the source model and clear positional edit history.</p>
+<h2 id="readable-properties">Readable properties<a class="headerlink" href="#readable-properties" title="Permanent link">¶</a></h2>
+<p>Read these as Python attributes rather than through <code>.get()</code>. Component state keys in the earlier table still use <code>.get("key")</code>.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rows</code></td>
+<td>See the feature guide for this attribute's semantics.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="qt-integration-and-renderer-hooks">Qt integration and renderer hooks<a class="headerlink" href="#qt-integration-and-renderer-hooks" title="Permanent link">¶</a></h2>
+<p>These Aurora-defined members support Qt model protocols, QML delivery or lower-level integration. Prefer the high-level operations above for ordinary application code. Their presence does not mean a native interaction should be simulated by calling them.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>columnCount(self, parent=QModelIndex())</code></td>
+<td>See the linked feature guide for this operation's contract.</td>
+</tr>
+<tr>
+<td><code>data(self, index, role=&lt;ItemDataRole.DisplayRole: 0&gt;)</code></td>
+<td>See the linked feature guide for this operation's contract.</td>
+</tr>
+<tr>
+<td><code>flags(self, index)</code></td>
+<td>See the linked feature guide for this operation's contract.</td>
+</tr>
+<tr>
+<td><code>headerData(self, section, orientation, role=&lt;ItemDataRole.DisplayRole: 0&gt;)</code></td>
+<td>See the linked feature guide for this operation's contract.</td>
+</tr>
+<tr>
+<td><code>roleNames(self)</code></td>
+<td>See the linked feature guide for this operation's contract.</td>
+</tr>
+<tr>
+<td><code>rowCount(self, parent=QModelIndex())</code></td>
+<td>See the linked feature guide for this operation's contract.</td>
+</tr>
+<tr>
+<td><code>setData(self, index, value, role=&lt;ItemDataRole.EditRole: 2&gt;)</code></td>
+<td>See the linked feature guide for this operation's contract.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="qt-signals">Qt signals<a class="headerlink" href="#qt-signals" title="Permanent link">¶</a></h2>
+<p>Connect through <code>instance.signal_name.connect(callback)</code>. Signals provide Qt observation and differ from the constructor's on_event callbacks. Most components inherit <code>stateChanged</code>, <code>motionChanged</code> and <code>callbackFailed</code>.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>Declaration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>edited</code></td>
+<td><code>edited(int,int,PyObject)</code></td>
+</tr>
+<tr>
+<td><code>validationFailed</code></td>
+<td><code>validationFailed(QString)</code></td>
+</tr>
+</tbody>
+</table></div></article><nav class="page-pager" aria-label="Adjacent pages"><a href="../reference.html"><span>Explore more</span><strong>Back to reference</strong></a></nav><footer class="article-footer"><span>© 2026 Manuel Rosa · Aurora UI 1.0.0rc4</span><a href="../license.html">GPL-3.0-only</a><a href="../_sources/reference/tablemodel.md" download>Markdown source</a></footer></main>
+<aside class="page-toc" aria-label="On this page"><p>ON THIS PAGE</p><div class="toc">
+<ul>
+<li><a href="#constructor">Constructor</a></li>
+<li><a href="#usage-example">Usage example</a></li>
+<li><a href="#methods">Methods</a><ul>
+<li><a href="#append_rows">append_rows</a></li>
+<li><a href="#export_csv">export_csv</a></li>
+<li><a href="#load_csv">load_csv</a></li>
+<li><a href="#remove_rows">remove_rows</a></li>
+<li><a href="#row">row</a></li>
+<li><a href="#set_rows">set_rows</a></li>
+</ul>
+</li>
+<li><a href="#readable-properties">Readable properties</a></li>
+<li><a href="#qt-integration-and-renderer-hooks">Qt integration and renderer hooks</a></li>
+<li><a href="#qt-signals">Qt signals</a></li>
+</ul>
+</div>
+<div class="toc-note"><span class="status-dot"></span><strong>Built for your next idea.</strong><span>Python at the surface.<br>Qt Quick underneath.</span></div></aside></div></div>
+<dialog id="search-dialog" aria-labelledby="search-title"><div class="search-heading"><h2 id="search-title">Search the documentation</h2><button class="close-search icon-button" aria-label="Close search">×</button></div><label class="sr-only" for="search-input">Search by component, topic or method</label><input id="search-input" type="search" autocomplete="off" placeholder="Try DataTable, validation, background tasks…"><p id="search-status" role="status" aria-live="polite">Type to search guides, components and examples.</p><div id="search-results"></div><div class="search-footer">↑ ↓ Navigate <span>Enter Open</span><span>Esc Close</span></div></dialog>
+<script src="../assets/search-index.js"></script><script src="../assets/app.js" data-root=".." defer></script></body></html>

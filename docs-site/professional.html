@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Advanced tables, charts, docks and history ¶ Available since experimental version 0.13 , with an English interface since 0.14. Examples use import aurora_ui as ui . /usr/bin/python"><meta name="color-scheme" content="dark light">
+<title>Cells, charts, docks &amp; undo · Aurora UI</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/highlight.css">
+<script src="assets/theme.js"></script></head>
+<body class="article-page"><a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar"><button class="menu-toggle icon-button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">A</span><span>Aurora<span class="brand-ui"> UI</span></span><span class="docs-label">Docs</span></a>
+<span class="version">v1.0.0rc4<span class="version-dot" aria-hidden="true"></span></span>
+<button class="search-trigger" aria-haspopup="dialog"><span aria-hidden="true">⌕</span><span>Search documentation…</span><kbd>Ctrl K</kbd></button>
+<button class="theme-toggle icon-button" aria-label="Switch color theme" title="Switch color theme">◐</button><a class="header-start" href="getting-started.html">Get started</a></header>
+<div class="layout"><aside id="sidebar" class="sidebar" aria-label="Documentation navigation"><div class="sidebar-intro"><span class="eyebrow">THE PYTHON DESKTOP TOOLKIT</span><p>Ideas into interfaces.</p></div><nav><div class="nav-group"><p>Start here</p><a href="index.html">Overview</a><a href="getting-started.html">Installation &amp; first window</a><a href="concepts.html">Core concepts</a><a href="examples.html">Examples &amp; recipes</a></div><div class="nav-group"><p>Build interfaces</p><a href="api.html">Practical API guide</a><a href="design-accessibility.html">Design &amp; accessibility</a><a href="composition.html">Views &amp; navigation</a><a href="tabs.html">Document tabs</a><a href="motion.html">Animation &amp; motion</a><a href="settings-toolbars.html">Settings, icons &amp; toolbars</a></div><div class="nav-group"><p>Work with data</p><a href="data-windows.html">Models, tables &amp; trees</a><a href="paging.html">Background paging</a><a href="columns.html">Column layout &amp; CSV</a><a href="professional.html" class="active" aria-current="page">Cells, charts, docks &amp; undo</a></div><div class="nav-group"><p>Application workflows</p><a href="application-guide.html">Application structure</a><a href="tasks-errors.html">Tasks &amp; error handling</a><a href="commands.html">Commands &amp; shortcuts</a><a href="context-menus.html">Context menus</a><a href="closing.html">Unsaved work &amp; closing</a></div><div class="nav-group"><p>Reference &amp; delivery</p><a href="reference.html">Component reference</a><a href="production-readiness.html">Production readiness</a><a href="license.html">Author &amp; license</a><a href="gallery.html">Visual gallery</a><a href="distribution.html">Debian distribution</a><a href="documentation.html">Offline HTML &amp; downloads</a><a href="testing.html">Testing &amp; validation</a><a href="troubleshooting.html">Troubleshooting</a><a href="compatibility.html">Compatibility &amp; limits</a><a href="architecture.html">Internal architecture</a></div></nav><div class="sidebar-footer"><span class="status-dot"></span> Offline ready · Experimental API</div></aside>
+<div class="page-content"><main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html">Documentation</a><span aria-hidden="true">/</span><span>Work with data</span></div>
+<article><h1 id="advanced-tables-charts-docks-and-history">Advanced tables, charts, docks and history<a class="headerlink" href="#advanced-tables-charts-docks-and-history" title="Permanent link">¶</a></h1>
+<p>Available since experimental version <strong>0.13</strong>, with an English interface since 0.14. Examples use <code>import aurora_ui as ui</code>.</p>
+<div class="codehilite"><pre><span></span><code>/usr/bin/python3<span class="w"> </span>examples/workbench.py
+</code></pre></div>
+
+<p>The workbench combines these features and is also available through <strong>View → Professional workbench…</strong>, Resources and Ctrl+K. Direct execution saves layout to <code>artifacts/workbench-settings.json</code>; records, filters and history remain session-only.</p>
+<h2 id="specialized-cells">Specialized cells<a class="headerlink" href="#specialized-cells" title="Permanent link">¶</a></h2>
+<p><code>column_cells</code> configures each original model column. <code>[]</code> uses text everywhere; a nonempty list needs exactly one entry per column.</p>
+<div class="codehilite"><pre><span></span><code><span class="n">history</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">UndoStack</span><span class="p">(</span><span class="n">parent</span><span class="o">=</span><span class="n">app</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">TableModel</span><span class="p">(</span>
+    <span class="p">[</span><span class="s2">&quot;Product&quot;</span><span class="p">,</span> <span class="s2">&quot;Active&quot;</span><span class="p">,</span> <span class="s2">&quot;Status&quot;</span><span class="p">,</span> <span class="s2">&quot;Progress&quot;</span><span class="p">,</span> <span class="s2">&quot;Image&quot;</span><span class="p">,</span> <span class="s2">&quot;Action&quot;</span><span class="p">],</span>
+    <span class="p">[[</span><span class="s2">&quot;Monitor&quot;</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;Ready&quot;</span><span class="p">,</span> <span class="mi">75</span><span class="p">,</span> <span class="s2">&quot;/path/product.png&quot;</span><span class="p">,</span> <span class="s2">&quot;product-42&quot;</span><span class="p">]],</span>
+    <span class="n">types</span><span class="o">=</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bool</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="n">undo_stack</span><span class="o">=</span><span class="n">history</span><span class="p">,</span> <span class="n">parent</span><span class="o">=</span><span class="n">app</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">Column</span><span class="p">(</span><span class="n">parent</span><span class="o">=</span><span class="n">app</span><span class="p">,</span> <span class="n">fill_height</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+    <span class="n">table</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">DataTable</span><span class="p">(</span>
+        <span class="n">model</span><span class="o">=</span><span class="n">model</span><span class="p">,</span> <span class="n">editable</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">fill_height</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">column_cells</span><span class="o">=</span><span class="p">[</span><span class="n">ui</span><span class="o">.</span><span class="n">Cell</span><span class="o">.</span><span class="n">text</span><span class="p">(),</span> <span class="n">ui</span><span class="o">.</span><span class="n">Cell</span><span class="o">.</span><span class="n">checkbox</span><span class="p">(),</span>
+            <span class="n">ui</span><span class="o">.</span><span class="n">Cell</span><span class="o">.</span><span class="n">select</span><span class="p">([</span><span class="s2">&quot;Ready&quot;</span><span class="p">,</span> <span class="s2">&quot;In progress&quot;</span><span class="p">]),</span> <span class="n">ui</span><span class="o">.</span><span class="n">Cell</span><span class="o">.</span><span class="n">progress</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">),</span>
+            <span class="n">ui</span><span class="o">.</span><span class="n">Cell</span><span class="o">.</span><span class="n">image</span><span class="p">(),</span> <span class="n">ui</span><span class="o">.</span><span class="n">Cell</span><span class="o">.</span><span class="n">button</span><span class="p">(</span><span class="s2">&quot;Details&quot;</span><span class="p">)],</span>
+        <span class="n">on_cell_action</span><span class="o">=</span><span class="k">lambda</span> <span class="n">context</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">context</span><span class="p">[</span><span class="s2">&quot;row_data&quot;</span><span class="p">]),</span>
+    <span class="p">)</span>
+</code></pre></div>
+
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Configuration</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Cell.text()</code> or <code>{}</code></td>
+<td>Plain text and standard double-click/keyboard editor</td>
+</tr>
+<tr>
+<td><code>Cell.checkbox()</code></td>
+<td>Direct boolean editing</td>
+</tr>
+<tr>
+<td><code>Cell.select(items)</code></td>
+<td>Direct selection from unique string options</td>
+</tr>
+<tr>
+<td><code>Cell.progress(minimum=0, maximum=100)</code></td>
+<td>Display bar without a native editor</td>
+</tr>
+<tr>
+<td><code>Cell.image()</code></td>
+<td>Proportional local/Qt-supported URL image</td>
+</tr>
+<tr>
+<td><code>Cell.button(text="Open")</code></td>
+<td>Button delivering <code>on_cell_action</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Configurations are JSON dictionaries, not separate Python widget classes per cell. Equivalent dictionaries can be constructed manually. <code>set_column_cell(column, config)</code> updates one logical column at runtime.</p>
+<p>Checkbox/select editing respects <code>editable</code> and source-model flags. Changes go through TableModel conversion/validation; rejected values are restored. Options constrain selector interaction; add a source validator if the same domain must apply to every model write. Paged models remain read-only.</p>
+<p>Button context contains source <code>row</code>, <code>column</code>, <code>value</code> and <code>row_data</code>. Sorting, filters, movement and visibility do not change these coordinates. <code>activate_cell(row, column)</code> executes the same action programmatically. Disabled tables do not interact.</p>
+<p>Image/progress cells display source values; update them through the model or edit API. Progress is visually clamped to its range. Qt reports image-loading failures. Delegates remain virtualized and must not be treated as permanent record identities.</p>
+<h2 id="column-filters">Column filters<a class="headerlink" href="#column-filters" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="n">table</span><span class="o">.</span><span class="n">set_filters</span><span class="p">([</span>
+    <span class="p">{</span><span class="s2">&quot;column&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;operator&quot;</span><span class="p">:</span> <span class="s2">&quot;equals&quot;</span><span class="p">,</span> <span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">&quot;column&quot;</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">&quot;operator&quot;</span><span class="p">:</span> <span class="s2">&quot;between&quot;</span><span class="p">,</span> <span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">20</span><span class="p">,</span> <span class="mi">80</span><span class="p">]},</span>
+<span class="p">],</span> <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;all&quot;</span><span class="p">)</span>
+<span class="n">table</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="s2">&quot;monitor&quot;</span><span class="p">)</span>
+<span class="n">table</span><span class="o">.</span><span class="n">clear_filters</span><span class="p">()</span>  <span class="c1"># Clear conditions and global search</span>
+</code></pre></div>
+
+<p><code>column_filters</code> and <code>filter_mode</code> are normal state properties and can change atomically with <code>.set()</code>. Rules use original indices. <code>all</code> requires every condition; <code>any</code> requires one. Global search remains an additional condition. Empty rule lists exclude no rows in either mode.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>contains</code>, <code>starts_with</code>, <code>ends_with</code></td>
+<td>String</td>
+</tr>
+<tr>
+<td><code>equals</code>, <code>not_equals</code></td>
+<td>JSON scalar</td>
+</tr>
+<tr>
+<td><code>in</code></td>
+<td>Scalar list; an empty list matches nothing</td>
+</tr>
+<tr>
+<td><code>gt</code>, <code>gte</code>, <code>lt</code>, <code>lte</code></td>
+<td>Finite number</td>
+</tr>
+<tr>
+<td><code>between</code></td>
+<td>Inclusive <code>[minimum, maximum]</code></td>
+</tr>
+<tr>
+<td><code>date_between</code></td>
+<td>Inclusive ISO dates such as <code>["2026-11-01", "2026-11-30"]</code></td>
+</tr>
+<tr>
+<td><code>is_empty</code>, <code>not_empty</code></td>
+<td>No value required; empty means <code>None</code> or <code>""</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Text comparisons ignore case unless a rule sets <code>case_sensitive=True</code>. Numeric filters require model numbers and do not coerce strings or booleans. Date filters parse ISO text cells; invalid dates do not match. Invalid rules/ranges are rejected before changing the view.</p>
+<p>Filters follow edits and work on hidden columns. <code>export_csv(..., filtered=True, visible_only=True)</code> combines them with column layout. On paged sources, local filters affect loaded records only; global server/database criteria belong in the provider via <code>reload(query=...)</code>.</p>
+<h2 id="undo-and-redo">Undo and redo<a class="headerlink" href="#undo-and-redo" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="n">history</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">UndoStack</span><span class="p">(</span><span class="n">limit</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">parent</span><span class="o">=</span><span class="n">app</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">TableModel</span><span class="p">([</span><span class="s2">&quot;Stock&quot;</span><span class="p">],</span> <span class="p">[[</span><span class="mi">12</span><span class="p">]],</span> <span class="n">types</span><span class="o">=</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">undo_stack</span><span class="o">=</span><span class="n">history</span><span class="p">,</span> <span class="n">parent</span><span class="o">=</span><span class="n">app</span><span class="p">)</span>
+<span class="n">model</span><span class="o">.</span><span class="n">setData</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="mi">20</span><span class="p">)</span>
+<span class="n">history</span><span class="o">.</span><span class="n">undo</span><span class="p">()</span>  <span class="c1"># 12</span>
+<span class="n">history</span><span class="o">.</span><span class="n">redo</span><span class="p">()</span>  <span class="c1"># 20</span>
+<span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">MenuBar</span><span class="p">(</span><span class="n">parent</span><span class="o">=</span><span class="n">app</span><span class="p">):</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">Menu</span><span class="p">(</span><span class="s2">&quot;Edit&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">menu</span><span class="p">:</span>
+        <span class="n">undo_action</span><span class="p">,</span> <span class="n">redo_action</span> <span class="o">=</span> <span class="n">history</span><span class="o">.</span><span class="n">create_actions</span><span class="p">(</span><span class="n">menu</span><span class="p">)</span>
+</code></pre></div>
+
+<p>History belongs to the model and supports multiple views. Valid value changes create entries; rejected edits and no-ops do not. Restoring stored scalars bypasses conversion/revalidation. Structural row changes through append/remove/set/import clear associated history to avoid stale positional commands; an empty append does not. A shared stack is cleared as a whole by any associated structural change.</p>
+<p><code>create_actions()</code> supplies live titles/availability with Ctrl+Z/Ctrl+Shift+Z. Use one pair per host to avoid duplicate shortcuts. Automatic history covers TableModel edits, rather than all typing in arbitrary application fields.</p>
+<p>For other reversible operations:</p>
+<div class="codehilite"><pre><span></span><code><span class="n">before</span> <span class="o">=</span> <span class="n">title</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;text&quot;</span><span class="p">)</span>
+<span class="n">history</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">&quot;Rename title&quot;</span><span class="p">,</span>
+    <span class="n">redo</span><span class="o">=</span><span class="k">lambda</span><span class="p">:</span> <span class="n">title</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="s2">&quot;New title&quot;</span><span class="p">),</span>
+    <span class="n">undo</span><span class="o">=</span><span class="k">lambda</span><span class="p">:</span> <span class="n">title</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="n">before</span><span class="p">))</span>
+</code></pre></div>
+
+<p><code>execute()</code> runs redo before recording. Failure preserves cursor and redo branch; undo/redo move the cursor only after their callback succeeds. Callbacks must be atomic: history cannot reverse partial side effects of failing functions. Reentrant operations are rejected. Do not wrap an edit already using the same history in another execute call.</p>
+<p>Read <code>can_undo</code>, <code>can_redo</code>, <code>undo_text</code>, <code>redo_text</code>, <code>is_clean</code> or Qt <code>state</code>; connect <code>stateChanged</code> for controls. <code>mark_clean()</code> marks without saving, and <code>clear()</code> resets everything. The limit drops oldest commands; a new edit after undo drops the forward branch. Use the UI thread and keep command targets alive.</p>
+<h2 id="charts">Charts<a class="headerlink" href="#charts" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="n">chart</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">Chart</span><span class="p">(</span><span class="n">parent</span><span class="o">=</span><span class="n">layout</span><span class="p">,</span> <span class="n">chart_type</span><span class="o">=</span><span class="s2">&quot;bar&quot;</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">&quot;Stock&quot;</span><span class="p">,</span>
+    <span class="n">categories</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Monitor&quot;</span><span class="p">,</span> <span class="s2">&quot;Keyboard&quot;</span><span class="p">,</span> <span class="s2">&quot;Mouse&quot;</span><span class="p">],</span>
+    <span class="n">series</span><span class="o">=</span><span class="p">[{</span><span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;Available&quot;</span><span class="p">,</span> <span class="s2">&quot;values&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">12</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">24</span><span class="p">],</span> <span class="s2">&quot;color&quot;</span><span class="p">:</span> <span class="s2">&quot;#8b7cf8&quot;</span><span class="p">}],</span>
+    <span class="n">fill_height</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">on_point</span><span class="o">=</span><span class="k">lambda</span> <span class="n">point</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">point</span><span class="p">[</span><span class="s2">&quot;category&quot;</span><span class="p">],</span> <span class="n">point</span><span class="p">[</span><span class="s2">&quot;value&quot;</span><span class="p">]))</span>
+<span class="n">chart</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">chart_type</span><span class="o">=</span><span class="s2">&quot;line&quot;</span><span class="p">)</span>
+<span class="n">chart</span><span class="o">.</span><span class="n">export_png</span><span class="p">(</span><span class="s2">&quot;stock.png&quot;</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">560</span><span class="p">)</span>
+</code></pre></div>
+
+<p>Types are line/bar/pie. Series require <code>values</code> and optionally <code>name</code>/<code>color</code>; lengths match one another and supplied categories. Values are finite numbers with magnitude up to <code>1e100</code>. Lines/bars accept negatives; pie uses one nonnegative series. No points or zero pie total displays <strong>No data</strong>.</p>
+<p>Lines/bars include axes/grid; legend is optional through <code>show_legend=False</code>. Series colors and the App theme are reflected in the drawing. Pie categories get distinct automatic colors. Labels are reduced when space is limited; very long legends are clipped to available space.</p>
+<p><code>on_point</code> handles clicks; <code>on_hover</code> receives the hovered point or <code>None</code> on exit. Payload fields are <code>series</code>, <code>index</code>, <code>name</code>, <code>category</code>, <code>value</code>. <code>point(series, index)</code> queries the same context. Applications decide how to display details/tooltips or selections.</p>
+<p>Qt Quick/QPainter drawing requires no Qt Charts module. PNG export uses the same renderer, accepts <code>theme="dark"</code>/<code>"light"</code> and dimensions from 64 to 8192, and does not create parent directories. Applications connect model updates to <code>series</code>, as the workbench does. Axes are categorical; zoom, panning, logarithmic scales and vector export are not implemented.</p>
+<h2 id="dock-panels">Dock panels<a class="headerlink" href="#dock-panels" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">DockArea</span><span class="p">(</span><span class="n">parent</span><span class="o">=</span><span class="n">layout</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;workspace&quot;</span><span class="p">,</span> <span class="n">fill_height</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">as</span> <span class="n">workspace</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">DockPanel</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;tools&quot;</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">&quot;Tools&quot;</span><span class="p">,</span> <span class="n">area</span><span class="o">=</span><span class="s2">&quot;left&quot;</span><span class="p">,</span> <span class="n">dock_width</span><span class="o">=</span><span class="mi">250</span><span class="p">):</span>
+        <span class="n">ui</span><span class="o">.</span><span class="n">Input</span><span class="p">(</span><span class="n">placeholder</span><span class="o">=</span><span class="s2">&quot;Search tools…&quot;</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">DockPanel</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;editor&quot;</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">&quot;Editor&quot;</span><span class="p">,</span> <span class="n">area</span><span class="o">=</span><span class="s2">&quot;center&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">editor</span><span class="p">:</span>
+        <span class="n">ui</span><span class="o">.</span><span class="n">TextArea</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="s2">&quot;Content stays when detached&quot;</span><span class="p">,</span> <span class="n">fill_height</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">editor</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span>
+<span class="n">editor</span><span class="o">.</span><span class="n">dock</span><span class="p">(</span><span class="s2">&quot;right&quot;</span><span class="p">)</span>
+<span class="n">editor</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>  <span class="c1"># Hide, preserving content</span>
+<span class="n">editor</span><span class="o">.</span><span class="n">open</span><span class="p">()</span>
+<span class="n">snapshot</span> <span class="o">=</span> <span class="n">workspace</span><span class="o">.</span><span class="n">save_layout</span><span class="p">()</span>
+<span class="n">workspace</span><span class="o">.</span><span class="n">restore_layout</span><span class="p">(</span><span class="n">snapshot</span><span class="p">)</span>
+</code></pre></div>
+
+<p>DockArea accepts DockPanel children only. Regions are <code>left</code>, <code>center</code>, <code>right</code>, <code>top</code>, <code>bottom</code>; multiple panels in one region stack vertically. Dividers resize regions. <code>dock_width</code>/<code>dock_height</code> are preferred dimensions; floating dimensions/position use <code>floating_width</code>, <code>floating_height</code>, <code>float_x</code>, <code>float_y</code>.</p>
+<p>The title bar supports region selection, detach/dock and hiding. Dragging an internal title to an edge/center chooses a region; dropping outside detaches. Drag the internal floating title back into the workspace to dock; outer decoration moves the window through the window manager. List/button alternatives remain available.</p>
+<p>Detaching changes the content's <strong>visual</strong> parent while preserving Python components, native controls, fields and models. Closing a floating window docks it; the internal × hides it. Host closing hides floating panels. Protect unsaved changes with host App/Window guards; panels are not independent close-coordinator participants.</p>
+<p><code>on_dock</code> receives the region, <code>on_float</code> receives <code>None</code>, and <code>on_close</code> has no arguments. Programmatic <code>.set()</code>/restore do not simulate interaction events. <code>remove()</code> permanently removes a panel.</p>
+<p>Layout snapshots include named panels, regions, dimensions and visibility. Names must be unique in each workspace. Restore validates the entire layout and ignores unknown names. Named workspaces/host windows integrate with App persistence. Older snapshots without docks remain valid. Restoring floating panel visibility may reopen those windows when the host becomes visible.</p>
+<p>This is a five-region workspace without arbitrary nested splits, tabbed dock groups or cross-host transfer. Window positioning depends on the platform, particularly Wayland. Tests cover drop coordinates/native operations; physical dragging and window decorations require graphical-session validation.</p>
+<h2 id="debian-distribution">Debian distribution<a class="headerlink" href="#debian-distribution" title="Permanent link">¶</a></h2>
+<p>See <a href="distribution.html">distribution</a> for building/installing the package with the library, examples, icon and application-menu entry.</p></article><nav class="page-pager" aria-label="Adjacent pages"><a href="columns.html"><span>Previous</span><strong>Column layout &amp; CSV </strong></a><a href="application-guide.html"><span>Next</span><strong>Application structure →</strong></a></nav><footer class="article-footer"><span>© 2026 Manuel Rosa · Aurora UI 1.0.0rc4</span><a href="license.html">GPL-3.0-only</a><a href="_sources/professional.md" download>Markdown source</a></footer></main>
+<aside class="page-toc" aria-label="On this page"><p>ON THIS PAGE</p><div class="toc">
+<ul>
+<li><a href="#specialized-cells">Specialized cells</a></li>
+<li><a href="#column-filters">Column filters</a></li>
+<li><a href="#undo-and-redo">Undo and redo</a></li>
+<li><a href="#charts">Charts</a></li>
+<li><a href="#dock-panels">Dock panels</a></li>
+<li><a href="#debian-distribution">Debian distribution</a></li>
+</ul>
+</div>
+<div class="toc-note"><span class="status-dot"></span><strong>Built for your next idea.</strong><span>Python at the surface.<br>Qt Quick underneath.</span></div></aside></div></div>
+<dialog id="search-dialog" aria-labelledby="search-title"><div class="search-heading"><h2 id="search-title">Search the documentation</h2><button class="close-search icon-button" aria-label="Close search">×</button></div><label class="sr-only" for="search-input">Search by component, topic or method</label><input id="search-input" type="search" autocomplete="off" placeholder="Try DataTable, validation, background tasks…"><p id="search-status" role="status" aria-live="polite">Type to search guides, components and examples.</p><div id="search-results"></div><div class="search-footer">↑ ↓ Navigate <span>Enter Open</span><span>Esc Close</span></div></dialog>
+<script src="assets/search-index.js"></script><script src="assets/app.js" data-root="." defer></script></body></html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Debian distribution ¶ Packaging was introduced in experimental version 0.13. The current package includes the Python library, English examples/documentation, icon and an Aurora UI "><meta name="color-scheme" content="dark light">
+<title>Debian distribution · Aurora UI</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/highlight.css">
+<script src="assets/theme.js"></script></head>
+<body class="article-page"><a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar"><button class="menu-toggle icon-button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">A</span><span>Aurora<span class="brand-ui"> UI</span></span><span class="docs-label">Docs</span></a>
+<span class="version">v1.0.0rc4<span class="version-dot" aria-hidden="true"></span></span>
+<button class="search-trigger" aria-haspopup="dialog"><span aria-hidden="true">⌕</span><span>Search documentation…</span><kbd>Ctrl K</kbd></button>
+<button class="theme-toggle icon-button" aria-label="Switch color theme" title="Switch color theme">◐</button><a class="header-start" href="getting-started.html">Get started</a></header>
+<div class="layout"><aside id="sidebar" class="sidebar" aria-label="Documentation navigation"><div class="sidebar-intro"><span class="eyebrow">THE PYTHON DESKTOP TOOLKIT</span><p>Ideas into interfaces.</p></div><nav><div class="nav-group"><p>Start here</p><a href="index.html">Overview</a><a href="getting-started.html">Installation &amp; first window</a><a href="concepts.html">Core concepts</a><a href="examples.html">Examples &amp; recipes</a></div><div class="nav-group"><p>Build interfaces</p><a href="api.html">Practical API guide</a><a href="design-accessibility.html">Design &amp; accessibility</a><a href="composition.html">Views &amp; navigation</a><a href="tabs.html">Document tabs</a><a href="motion.html">Animation &amp; motion</a><a href="settings-toolbars.html">Settings, icons &amp; toolbars</a></div><div class="nav-group"><p>Work with data</p><a href="data-windows.html">Models, tables &amp; trees</a><a href="paging.html">Background paging</a><a href="columns.html">Column layout &amp; CSV</a><a href="professional.html">Cells, charts, docks &amp; undo</a></div><div class="nav-group"><p>Application workflows</p><a href="application-guide.html">Application structure</a><a href="tasks-errors.html">Tasks &amp; error handling</a><a href="commands.html">Commands &amp; shortcuts</a><a href="context-menus.html">Context menus</a><a href="closing.html">Unsaved work &amp; closing</a></div><div class="nav-group"><p>Reference &amp; delivery</p><a href="reference.html">Component reference</a><a href="production-readiness.html">Production readiness</a><a href="license.html">Author &amp; license</a><a href="gallery.html">Visual gallery</a><a href="distribution.html" class="active" aria-current="page">Debian distribution</a><a href="documentation.html">Offline HTML &amp; downloads</a><a href="testing.html">Testing &amp; validation</a><a href="troubleshooting.html">Troubleshooting</a><a href="compatibility.html">Compatibility &amp; limits</a><a href="architecture.html">Internal architecture</a></div></nav><div class="sidebar-footer"><span class="status-dot"></span> Offline ready · Experimental API</div></aside>
+<div class="page-content"><main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html">Documentation</a><span aria-hidden="true">/</span><span>Reference &amp; delivery</span></div>
+<article><h1 id="debian-distribution">Debian distribution<a class="headerlink" href="#debian-distribution" title="Permanent link">¶</a></h1>
+<p>Packaging was introduced in experimental version 0.13. The current package includes the Python library, English examples/documentation, icon and an <strong>Aurora UI Studio</strong> application-menu entry.</p>
+<p>The inventory reference application is optional and remains in the source repository only. Its modules, example script and application launcher are excluded from the <code>.deb</code>; it is not required to use the API. Python wheel packages also include only the <code>aurora_ui</code> library.</p>
+<h2 id="build">Build<a class="headerlink" href="#build" title="Permanent link">¶</a></h2>
+<p>From the project directory, with Python 3.11+, <code>dpkg-deb</code>, Aurora's dependencies and the documentation build requirements (<code>requirements-docs.txt</code>, or Debian <code>python3-markdown</code> and <code>python3-pygments</code>):</p>
+<div class="codehilite"><pre><span></span><code>/usr/bin/python3<span class="w"> </span>tools/build_deb.py
+</code></pre></div>
+
+<p>Current output:</p>
+<div class="codehilite"><pre><span></span><code>dist/aurora-ui-studio_1.0.0~rc4_all.deb
+</code></pre></div>
+
+<p>Choose another destination with:</p>
+<div class="codehilite"><pre><span></span><code>/usr/bin/python3<span class="w"> </span>tools/build_deb.py<span class="w"> </span>--output<span class="w"> </span>/tmp/aurora-ui-studio.deb
+</code></pre></div>
+
+<p>Building uses a temporary tree, requires neither root nor network access, excludes Python caches and does not modify the system installation. <code>Architecture: all</code> describes Python/resources; Debian supplies native Qt dependencies.</p>
+<p>The build generates the complete offline HTML documentation, including local search and downloadable recipes. Documentation-build tools are not runtime dependencies of the installed library.</p>
+<h2 id="install-and-run">Install and run<a class="headerlink" href="#install-and-run" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>./dist/aurora-ui-studio_1.0.0~rc4_all.deb
+aurora-ui-studio
+</code></pre></div>
+
+<p>The default launcher opens the professional workbench. For the complete showcase:</p>
+<div class="codehilite"><pre><span></span><code>aurora-ui-studio<span class="w"> </span>--demo<span class="w"> </span>showcase
+</code></pre></div>
+
+<p>The package requires Python 3.10+, PySide6/Qt 6.8+, QML Controls, Layouts, Window, Dialogs, Templates, WorkerScript and SVG support. The optional <code>qt6-wayland</code> platform plugin is recommended for Wayland desktops. Required dependencies are recorded in <code>Depends</code>; apt may download missing packages. Target Debian releases/repositories must provide these versions.</p>
+<p>The library installs to <code>/usr/lib/python3/dist-packages/aurora_ui</code>, examples to <code>/usr/share/aurora-ui/examples</code>, and documentation to <code>/usr/share/doc/aurora-ui-studio</code>. Preferences use <code>$XDG_CONFIG_HOME/aurora-ui/</code> or <code>~/.config/aurora-ui/</code>, with separate workbench/showcase files. Demo records are not persisted.</p>
+<p>Run <code>aurora-ui-studio --docs</code> or open <code>/usr/share/doc/aurora-ui-studio/html/index.html</code> for the HTML portal. Markdown guides remain in the <code>docs/</code> subdirectory; focused runnable recipes are under <code>/usr/share/aurora-ui/examples/recipes/</code>.</p>
+<h2 id="verify-without-installing">Verify without installing<a class="headerlink" href="#verify-without-installing" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code>dpkg-deb<span class="w"> </span>--info<span class="w"> </span>dist/aurora-ui-studio_1.0.0~rc4_all.deb
+dpkg-deb<span class="w"> </span>--contents<span class="w"> </span>dist/aurora-ui-studio_1.0.0~rc4_all.deb
+</code></pre></div>
+
+<p><code>tests/test_distribution.py</code> builds/extracts a real package into a temporary directory and runs both launchers with <code>--smoke-test</code>, offscreen Qt and system modules. Smoke mode builds/closes without writing preferences. This verifies extracted launchers rather than an apt installation or a machine without Qt. The package depends on system Qt; it is not a self-contained executable bundling Qt.</p>
+<p>Normal pip/uv installation of the library remains available through <code>pyproject.toml</code>. For your own application, adapt package metadata, launcher and resources in <code>packaging/</code> and <code>tools/build_deb.py</code>.</p></article><nav class="page-pager" aria-label="Adjacent pages"><a href="gallery.html"><span>Previous</span><strong>Visual gallery </strong></a><a href="documentation.html"><span>Next</span><strong>Offline HTML &amp; downloads →</strong></a></nav><footer class="article-footer"><span>© 2026 Manuel Rosa · Aurora UI 1.0.0rc4</span><a href="license.html">GPL-3.0-only</a><a href="_sources/distribution.md" download>Markdown source</a></footer></main>
+<aside class="page-toc" aria-label="On this page"><p>ON THIS PAGE</p><div class="toc">
+<ul>
+<li><a href="#build">Build</a></li>
+<li><a href="#install-and-run">Install and run</a></li>
+<li><a href="#verify-without-installing">Verify without installing</a></li>
+</ul>
+</div>
+<div class="toc-note"><span class="status-dot"></span><strong>Built for your next idea.</strong><span>Python at the surface.<br>Qt Quick underneath.</span></div></aside></div></div>
+<dialog id="search-dialog" aria-labelledby="search-title"><div class="search-heading"><h2 id="search-title">Search the documentation</h2><button class="close-search icon-button" aria-label="Close search">×</button></div><label class="sr-only" for="search-input">Search by component, topic or method</label><input id="search-input" type="search" autocomplete="off" placeholder="Try DataTable, validation, background tasks…"><p id="search-status" role="status" aria-live="polite">Type to search guides, components and examples.</p><div id="search-results"></div><div class="search-footer">↑ ↓ Navigate <span>Enter Open</span><span>Esc Close</span></div></dialog>
+<script src="assets/search-index.js"></script><script src="assets/app.js" data-root="." defer></script></body></html>

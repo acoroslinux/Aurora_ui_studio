@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Design and accessibility ¶ Use semantic colors and consistent dimensions, then validate the interface with keyboard navigation, larger text and the assistive technologies your user"><meta name="color-scheme" content="dark light">
+<title>Design &amp; accessibility · Aurora UI</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/highlight.css">
+<script src="assets/theme.js"></script></head>
+<body class="article-page"><a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar"><button class="menu-toggle icon-button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">A</span><span>Aurora<span class="brand-ui"> UI</span></span><span class="docs-label">Docs</span></a>
+<span class="version">v1.0.0rc4<span class="version-dot" aria-hidden="true"></span></span>
+<button class="search-trigger" aria-haspopup="dialog"><span aria-hidden="true">⌕</span><span>Search documentation…</span><kbd>Ctrl K</kbd></button>
+<button class="theme-toggle icon-button" aria-label="Switch color theme" title="Switch color theme">◐</button><a class="header-start" href="getting-started.html">Get started</a></header>
+<div class="layout"><aside id="sidebar" class="sidebar" aria-label="Documentation navigation"><div class="sidebar-intro"><span class="eyebrow">THE PYTHON DESKTOP TOOLKIT</span><p>Ideas into interfaces.</p></div><nav><div class="nav-group"><p>Start here</p><a href="index.html">Overview</a><a href="getting-started.html">Installation &amp; first window</a><a href="concepts.html">Core concepts</a><a href="examples.html">Examples &amp; recipes</a></div><div class="nav-group"><p>Build interfaces</p><a href="api.html">Practical API guide</a><a href="design-accessibility.html" class="active" aria-current="page">Design &amp; accessibility</a><a href="composition.html">Views &amp; navigation</a><a href="tabs.html">Document tabs</a><a href="motion.html">Animation &amp; motion</a><a href="settings-toolbars.html">Settings, icons &amp; toolbars</a></div><div class="nav-group"><p>Work with data</p><a href="data-windows.html">Models, tables &amp; trees</a><a href="paging.html">Background paging</a><a href="columns.html">Column layout &amp; CSV</a><a href="professional.html">Cells, charts, docks &amp; undo</a></div><div class="nav-group"><p>Application workflows</p><a href="application-guide.html">Application structure</a><a href="tasks-errors.html">Tasks &amp; error handling</a><a href="commands.html">Commands &amp; shortcuts</a><a href="context-menus.html">Context menus</a><a href="closing.html">Unsaved work &amp; closing</a></div><div class="nav-group"><p>Reference &amp; delivery</p><a href="reference.html">Component reference</a><a href="production-readiness.html">Production readiness</a><a href="license.html">Author &amp; license</a><a href="gallery.html">Visual gallery</a><a href="distribution.html">Debian distribution</a><a href="documentation.html">Offline HTML &amp; downloads</a><a href="testing.html">Testing &amp; validation</a><a href="troubleshooting.html">Troubleshooting</a><a href="compatibility.html">Compatibility &amp; limits</a><a href="architecture.html">Internal architecture</a></div></nav><div class="sidebar-footer"><span class="status-dot"></span> Offline ready · Experimental API</div></aside>
+<div class="page-content"><main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html">Documentation</a><span aria-hidden="true">/</span><span>Build interfaces</span></div>
+<article><h1 id="design-and-accessibility">Design and accessibility<a class="headerlink" href="#design-and-accessibility" title="Permanent link">¶</a></h1>
+<p>Use semantic colors and consistent dimensions, then validate the interface with keyboard navigation, larger text and the assistive technologies your users need. Aurora's built-in checks cover only part of that work.</p>
+<h2 id="theme-and-color-tokens">Theme and color tokens<a class="headerlink" href="#theme-and-color-tokens" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="n">app</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="n">theme</span><span class="o">=</span><span class="s2">&quot;dark&quot;</span><span class="p">,</span> <span class="n">accent</span><span class="o">=</span><span class="s2">&quot;#8b7cf8&quot;</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="s2">&quot;Sans Serif&quot;</span><span class="p">)</span>
+<span class="n">app</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">theme</span><span class="o">=</span><span class="s2">&quot;light&quot;</span><span class="p">)</span>
+<span class="n">app</span><span class="o">.</span><span class="n">configure_theme</span><span class="p">(</span><span class="n">surface</span><span class="o">=</span><span class="s2">&quot;#ffffff&quot;</span><span class="p">,</span> <span class="n">border</span><span class="o">=</span><span class="s2">&quot;#cbd2e2&quot;</span><span class="p">)</span>
+<span class="n">app</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">colors</span><span class="o">=</span><span class="p">{})</span>  <span class="c1"># Restore automatic palette colors.</span>
+</code></pre></div>
+
+<p>Themes are <code>dark</code> and <code>light</code>. Palette overrides apply to both themes until cleared.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Intended use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bg</code></td>
+<td>Window background</td>
+</tr>
+<tr>
+<td><code>surface</code></td>
+<td>Cards and panels</td>
+</tr>
+<tr>
+<td><code>raised</code></td>
+<td>Raised or highlighted surfaces</td>
+</tr>
+<tr>
+<td><code>field</code></td>
+<td>Editable field surfaces</td>
+</tr>
+<tr>
+<td><code>border</code></td>
+<td>Dividers and control outlines</td>
+</tr>
+<tr>
+<td><code>text</code>, <code>muted</code></td>
+<td>Primary and secondary text</td>
+</tr>
+<tr>
+<td><code>success</code>, <code>warning</code>, <code>danger</code></td>
+<td>Semantic status colors</td>
+</tr>
+</tbody>
+</table></div>
+<p>Read <code>app.themeColors</code> for the effective palette, including computed <code>accent</code>, <code>on_accent</code>, <code>on_danger</code>, <code>focus</code>, <code>link</code>, <code>info_text</code>, <code>success_text</code>, <code>warning_text</code> and <code>danger_text</code>. The computed tokens are not accepted by <code>configure_theme()</code>. Foreground colors are selected for the accent/danger backgrounds; the link token is adjusted towards a contrasting color. Badge/Alert text uses derived semantic foregrounds adjusted against the default surfaces and their 13% tinted backgrounds. Custom overrides can still create poor contrast elsewhere.</p>
+<h2 id="density-and-text-scaling">Density and text scaling<a class="headerlink" href="#density-and-text-scaling" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="n">app</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">density</span><span class="o">=</span><span class="s2">&quot;compact&quot;</span><span class="p">,</span> <span class="n">text_scale</span><span class="o">=</span><span class="mf">1.25</span><span class="p">,</span>
+        <span class="n">high_contrast</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">reduced_motion</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">app</span><span class="o">.</span><span class="n">configure_design</span><span class="p">(</span><span class="n">control_height</span><span class="o">=</span><span class="mi">48</span><span class="p">,</span> <span class="n">row_height</span><span class="o">=</span><span class="mi">48</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span>
+<span class="n">app</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">design_tokens</span><span class="o">=</span><span class="p">{})</span>  <span class="c1"># Remove explicit dimension overrides.</span>
+</code></pre></div>
+
+<p><code>density</code> is <code>comfortable</code> or <code>compact</code>. <code>text_scale</code> accepts finite numbers from <strong>0.75 to 2.5</strong>. <code>high_contrast</code> and <code>reduced_motion</code> are booleans. Design overrides accept finite numbers from <strong>1 to 256</strong>, with unknown token names rejected.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Design token</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>control_height</code>, <code>input_height</code>, <code>row_height</code></td>
+<td>44, 46, 42</td>
+</tr>
+<tr>
+<td><code>radius</code>, <code>small_radius</code>, <code>large_radius</code></td>
+<td>10, 6, 16</td>
+</tr>
+<tr>
+<td><code>font_size</code>, <code>small_font_size</code>, <code>caption_size</code></td>
+<td>14, 12, 11</td>
+</tr>
+<tr>
+<td><code>title_size</code>, <code>heading_size</code></td>
+<td>22, 28</td>
+</tr>
+<tr>
+<td><code>icon_size</code>, <code>gap</code>, <code>padding</code>, <code>focus_width</code></td>
+<td>18, 12, 24, 2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Compact density changes the base control/input/row heights to 36/38/36. Explicit overrides apply afterward; font tokens then receive <code>text_scale</code>. <code>app.design</code> returns the resulting metrics. Renderer coverage varies: not every component uses every shared metric, and explicit component properties such as <code>Card(radius=...)</code> or layout padding remain independent. Review actual controls at your target size instead of treating the token map as a complete CSS-style cascade.</p>
+<h2 id="accessible-names-and-descriptions">Accessible names and descriptions<a class="headerlink" href="#accessible-names-and-descriptions" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="n">search</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">Input</span><span class="p">(</span><span class="n">placeholder</span><span class="o">=</span><span class="s2">&quot;Search…&quot;</span><span class="p">,</span> <span class="n">accessible_name</span><span class="o">=</span><span class="s2">&quot;Search products&quot;</span><span class="p">,</span>
+                  <span class="n">accessible_description</span><span class="o">=</span><span class="s2">&quot;Searches the currently loaded records&quot;</span><span class="p">)</span>
+<span class="n">ui</span><span class="o">.</span><span class="n">IconButton</span><span class="p">(</span><span class="s2">&quot;save&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Save document&quot;</span><span class="p">,</span> <span class="n">on_click</span><span class="o">=</span><span class="n">save_document</span><span class="p">)</span>
+</code></pre></div>
+
+<p>Controls derive a fallback accessible name from available text/placeholder/title/name. Prefer explicit meaningful labels for icon-only and context-dependent controls. An input's current validation error is exposed as its accessible description. Avoid relying on color alone for status: add text or an icon with an appropriate label.</p>
+<h2 id="keyboard-operation">Keyboard operation<a class="headerlink" href="#keyboard-operation" title="Permanent link">¶</a></h2>
+<p>Supported interactive controls participate in Tab traversal by default. Use <code>tab_focus=False</code> to exclude one deliberately. <code>component.focus()</code> requests keyboard focus after mounting and returns whether it was obtained; hidden, disabled or unmounted content may not accept it. Calling it on a nonvisual component raises <code>TypeError</code>.</p>
+<p>Chart focus supports Left/Right point navigation and Enter/Space activation. DataTable headers support keyboard sorting; table cells expose column/value descriptions. Tabs and command search have dedicated keyboard controls described in their guides. Native focus order follows the visual structure; there is no general public API for an arbitrary tab-order graph.</p>
+<h2 id="built-in-checks">Built-in checks<a class="headerlink" href="#built-in-checks" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="k">for</span> <span class="n">issue</span> <span class="ow">in</span> <span class="n">app</span><span class="o">.</span><span class="n">audit_accessibility</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">issue</span><span class="p">)</span>
+</code></pre></div>
+
+<p>The audit reports missing authored names for a set of interactive components and text/muted/link palette contrast below 4.5 against bg/surface/field. It does <strong>not</strong> inspect every rendered state, icon, chart color, custom image, control geometry or screen-reader announcement, and it does not certify WCAG conformance.</p>
+<h2 id="a-practical-review">A practical review<a class="headerlink" href="#a-practical-review" title="Permanent link">¶</a></h2>
+<ol>
+<li>Complete the main workflow using the keyboard alone, with visible focus at every step.</li>
+<li>Check both themes, larger text and small windows for clipped labels and unreachable actions.</li>
+<li>Test error, disabled, hover, pressed and selected states; do not rely on the palette audit alone.</li>
+<li>Use the target platform's screen reader and confirm names, values, roles and error descriptions.</li>
+<li>Enable reduced motion and confirm that workflows do not depend on animation completing visibly.</li>
+</ol>
+<p><code>tools/platform_probe.py</code> can generate platform/scale screenshots and reports; it does not replace a real assistive-technology or physical multi-monitor session. See <a href="testing.html">testing</a> for commands and the distinction between automated and manual checks.</p></article><nav class="page-pager" aria-label="Adjacent pages"><a href="api.html"><span>Previous</span><strong>Practical API guide </strong></a><a href="composition.html"><span>Next</span><strong>Views &amp; navigation →</strong></a></nav><footer class="article-footer"><span>© 2026 Manuel Rosa · Aurora UI 1.0.0rc4</span><a href="license.html">GPL-3.0-only</a><a href="_sources/design-accessibility.md" download>Markdown source</a></footer></main>
+<aside class="page-toc" aria-label="On this page"><p>ON THIS PAGE</p><div class="toc">
+<ul>
+<li><a href="#theme-and-color-tokens">Theme and color tokens</a></li>
+<li><a href="#density-and-text-scaling">Density and text scaling</a></li>
+<li><a href="#accessible-names-and-descriptions">Accessible names and descriptions</a></li>
+<li><a href="#keyboard-operation">Keyboard operation</a></li>
+<li><a href="#built-in-checks">Built-in checks</a></li>
+<li><a href="#a-practical-review">A practical review</a></li>
+</ul>
+</div>
+<div class="toc-note"><span class="status-dot"></span><strong>Built for your next idea.</strong><span>Python at the surface.<br>Qt Quick underneath.</span></div></aside></div></div>
+<dialog id="search-dialog" aria-labelledby="search-title"><div class="search-heading"><h2 id="search-title">Search the documentation</h2><button class="close-search icon-button" aria-label="Close search">×</button></div><label class="sr-only" for="search-input">Search by component, topic or method</label><input id="search-input" type="search" autocomplete="off" placeholder="Try DataTable, validation, background tasks…"><p id="search-status" role="status" aria-live="polite">Type to search guides, components and examples.</p><div id="search-results"></div><div class="search-footer">↑ ↓ Navigate <span>Enter Open</span><span>Esc Close</span></div></dialog>
+<script src="assets/search-index.js"></script><script src="assets/app.js" data-root="." defer></script></body></html>

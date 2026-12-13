@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Animations and transitions ¶ Available since experimental version 0.6. Examples use import aurora_ui as ui . Animate a component ¶ After building, start an animation from a callbac"><meta name="color-scheme" content="dark light">
+<title>Animation &amp; motion · Aurora UI</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/highlight.css">
+<script src="assets/theme.js"></script></head>
+<body class="article-page"><a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar"><button class="menu-toggle icon-button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">A</span><span>Aurora<span class="brand-ui"> UI</span></span><span class="docs-label">Docs</span></a>
+<span class="version">v1.0.0rc4<span class="version-dot" aria-hidden="true"></span></span>
+<button class="search-trigger" aria-haspopup="dialog"><span aria-hidden="true">⌕</span><span>Search documentation…</span><kbd>Ctrl K</kbd></button>
+<button class="theme-toggle icon-button" aria-label="Switch color theme" title="Switch color theme">◐</button><a class="header-start" href="getting-started.html">Get started</a></header>
+<div class="layout"><aside id="sidebar" class="sidebar" aria-label="Documentation navigation"><div class="sidebar-intro"><span class="eyebrow">THE PYTHON DESKTOP TOOLKIT</span><p>Ideas into interfaces.</p></div><nav><div class="nav-group"><p>Start here</p><a href="index.html">Overview</a><a href="getting-started.html">Installation &amp; first window</a><a href="concepts.html">Core concepts</a><a href="examples.html">Examples &amp; recipes</a></div><div class="nav-group"><p>Build interfaces</p><a href="api.html">Practical API guide</a><a href="design-accessibility.html">Design &amp; accessibility</a><a href="composition.html">Views &amp; navigation</a><a href="tabs.html">Document tabs</a><a href="motion.html" class="active" aria-current="page">Animation &amp; motion</a><a href="settings-toolbars.html">Settings, icons &amp; toolbars</a></div><div class="nav-group"><p>Work with data</p><a href="data-windows.html">Models, tables &amp; trees</a><a href="paging.html">Background paging</a><a href="columns.html">Column layout &amp; CSV</a><a href="professional.html">Cells, charts, docks &amp; undo</a></div><div class="nav-group"><p>Application workflows</p><a href="application-guide.html">Application structure</a><a href="tasks-errors.html">Tasks &amp; error handling</a><a href="commands.html">Commands &amp; shortcuts</a><a href="context-menus.html">Context menus</a><a href="closing.html">Unsaved work &amp; closing</a></div><div class="nav-group"><p>Reference &amp; delivery</p><a href="reference.html">Component reference</a><a href="production-readiness.html">Production readiness</a><a href="license.html">Author &amp; license</a><a href="gallery.html">Visual gallery</a><a href="distribution.html">Debian distribution</a><a href="documentation.html">Offline HTML &amp; downloads</a><a href="testing.html">Testing &amp; validation</a><a href="troubleshooting.html">Troubleshooting</a><a href="compatibility.html">Compatibility &amp; limits</a><a href="architecture.html">Internal architecture</a></div></nav><div class="sidebar-footer"><span class="status-dot"></span> Offline ready · Experimental API</div></aside>
+<div class="page-content"><main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html">Documentation</a><span aria-hidden="true">/</span><span>Build interfaces</span></div>
+<article><h1 id="animations-and-transitions">Animations and transitions<a class="headerlink" href="#animations-and-transitions" title="Permanent link">¶</a></h1>
+<p>Available since experimental version 0.6. Examples use <code>import aurora_ui as ui</code>.</p>
+<h2 id="animate-a-component">Animate a component<a class="headerlink" href="#animate-a-component" title="Permanent link">¶</a></h2>
+<p>After building, start an animation from a callback:</p>
+<div class="codehilite"><pre><span></span><code><span class="n">animation</span> <span class="o">=</span> <span class="n">card</span><span class="o">.</span><span class="n">animate</span><span class="p">(</span>
+    <span class="n">opacity</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">offset_x</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mf">0.95</span><span class="p">,</span>
+    <span class="n">duration</span><span class="o">=</span><span class="mi">400</span><span class="p">,</span> <span class="n">easing</span><span class="o">=</span><span class="s2">&quot;out_cubic&quot;</span><span class="p">,</span>
+    <span class="n">on_finished</span><span class="o">=</span><span class="k">lambda</span><span class="p">:</span> <span class="n">app</span><span class="o">.</span><span class="n">notify</span><span class="p">(</span><span class="s2">&quot;Animation finished&quot;</span><span class="p">),</span>
+<span class="p">)</span>
+</code></pre></div>
+
+<p>The call starts and returns an <code>Animation</code>; <code>Tween(card, ...).play()</code> is equivalent. Targets must be mounted. After dynamic insertion, call <code>flush()</code> before animating.</p>
+<p>Opacity ranges from 0 to 1, scale is nonnegative, rotation uses degrees and offsets use Qt logical units. Transforms preserve reserved layout space. Width/height are preferences constrained by layouts.</p>
+<p>Supported properties are <code>opacity</code>, <code>scale</code>, <code>rotation</code>, <code>offset_x</code>, <code>offset_y</code>, <code>width</code>, <code>height</code>, <code>gap</code>, <code>padding</code>, <code>radius</code>, <code>size</code>, <code>value</code>, <code>icon_size</code>, <code>color</code> and <code>accent</code> where applicable. Colors use Qt strings. App supports only accent animation; SpinBox values need integer targets. Numeric targets must be finite, and target dimensions explicit/nonnegative.</p>
+<p>Duration is a nonnegative integer in milliseconds, defaulting to 250. Easing curves: <code>linear</code>, <code>in_quad</code>, <code>out_quad</code>, <code>in_out_quad</code>, <code>out_cubic</code> (default) and <code>in_out_cubic</code>.</p>
+<h2 id="sequences-and-parallel-groups">Sequences and parallel groups<a class="headerlink" href="#sequences-and-parallel-groups" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="n">plan</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">Sequence</span><span class="p">(</span>
+    <span class="n">ui</span><span class="o">.</span><span class="n">Parallel</span><span class="p">(</span>
+        <span class="n">ui</span><span class="o">.</span><span class="n">Tween</span><span class="p">(</span><span class="n">card</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="mi">200</span><span class="p">),</span>
+        <span class="n">ui</span><span class="o">.</span><span class="n">Tween</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;#70d5b0&quot;</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="mi">300</span><span class="p">),</span>
+    <span class="p">),</span>
+    <span class="n">ui</span><span class="o">.</span><span class="n">Tween</span><span class="p">(</span><span class="n">card</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">offset_x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="mi">250</span><span class="p">),</span>
+<span class="p">)</span>
+<span class="n">animation</span> <span class="o">=</span> <span class="n">plan</span><span class="o">.</span><span class="n">play</span><span class="p">(</span><span class="n">on_finished</span><span class="o">=</span><span class="k">lambda</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Finished&quot;</span><span class="p">))</span>
+</code></pre></div>
+
+<p>Plans are reusable. Each step reads its start value when it begins. Targets must belong to the same App. Parallel branches cannot animate the same component/property, including through nested sequences; sequential steps can reuse a property.</p>
+<h2 id="control-and-cancellation">Control and cancellation<a class="headerlink" href="#control-and-cancellation" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="n">animation</span><span class="o">.</span><span class="n">pause</span><span class="p">()</span>
+<span class="n">animation</span><span class="o">.</span><span class="n">seek</span><span class="p">(</span><span class="mi">150</span><span class="p">)</span>  <span class="c1"># Absolute time between zero and duration</span>
+<span class="n">animation</span><span class="o">.</span><span class="n">resume</span><span class="p">()</span>
+<span class="n">animation</span><span class="o">.</span><span class="n">finish</span><span class="p">()</span>  <span class="c1"># Apply final targets and complete</span>
+<span class="c1"># Or animation.cancel(): preserve current values</span>
+</code></pre></div>
+
+<p>Read <code>status</code> (<code>running</code>, <code>paused</code>, <code>finished</code>, <code>cancelled</code>), <code>running</code>, <code>current_time</code> and <code>duration</code>. Times are milliseconds. <code>seek()</code> requires an active animation and works while paused.</p>
+<p>A new animation on an occupied property cancels the previous whole composition. Manual <code>.set()</code> also cancels it. Bindings remain active; <code>.unbind()</code> if you need sole control. <code>stop_animations()</code> cancels groups using a component; <code>finish=True</code> completes them.</p>
+<p>Removing a target or disposing its App cancels related animations. Cancellation does not call <code>on_finished</code>. Natural completion/finish queues that callback for the next UI tick, suppressing it if a target is removed or App disposed first. Control methods belong on the UI thread.</p>
+<h2 id="routes-and-collapsible-panels">Routes and collapsible panels<a class="headerlink" href="#routes-and-collapsible-panels" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="n">router</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">Router</span><span class="p">(</span><span class="n">transition</span><span class="o">=</span><span class="s2">&quot;slide&quot;</span><span class="p">,</span> <span class="n">transition_duration</span><span class="o">=</span><span class="mi">180</span><span class="p">)</span>
+<span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">Collapsible</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">&quot;Advanced options&quot;</span><span class="p">,</span> <span class="n">expanded</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="mi">180</span><span class="p">)</span> <span class="k">as</span> <span class="n">options</span><span class="p">:</span>
+    <span class="n">ui</span><span class="o">.</span><span class="n">Input</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;note&quot;</span><span class="p">,</span> <span class="n">placeholder</span><span class="o">=</span><span class="s2">&quot;Text is preserved&quot;</span><span class="p">)</span>
+<span class="n">options</span><span class="o">.</span><span class="n">expand</span><span class="p">()</span>
+<span class="n">options</span><span class="o">.</span><span class="n">collapse</span><span class="p">()</span>
+<span class="n">options</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="s2">&quot;toggle&quot;</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">expanded</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">expanded</span><span class="p">))</span>
+</code></pre></div>
+
+<p>Router supports <code>none</code> (default), <code>fade</code> and <code>slide</code>, animating page entry after the first mount while preserving cache/history/state. Navigating mid-transition cancels the previous one.</p>
+<p><code>Collapsible</code> accepts Column children/properties plus title, expanded and duration. Collapsing clips content and disables interaction without unmounting it. Programmatic state changes do not simulate user toggle events.</p>
+<h2 id="reduced-motion">Reduced motion<a class="headerlink" href="#reduced-motion" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="n">app</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">reduced_motion</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</code></pre></div>
+
+<p>This completes active animations and applies future plans immediately; completion callbacks are still queued. Built-in button, switch, dialog, panel and Router transitions are disabled, as is busy-indicator motion.</p>
+<p>The preference is explicit rather than automatically read from the OS. Appearance snapshots include it. Turning it off enables future animations without resuming completed ones.</p>
+<h2 id="example-and-limits">Example and limits<a class="headerlink" href="#example-and-limits" title="Permanent link">¶</a></h2>
+<p>Run <code>/usr/bin/python3 examples/animations.py</code>, or use Resources and Settings in the showcase. Interpolation currently updates Python state each frame; measure performance before animating hundreds of components. Keyframes, motion paths, infinite loops and automatic layout-reordering transitions are not implemented. Dimension animation can trigger layout work; transforms are preferable for purely visual motion.</p></article><nav class="page-pager" aria-label="Adjacent pages"><a href="tabs.html"><span>Previous</span><strong>Document tabs </strong></a><a href="settings-toolbars.html"><span>Next</span><strong>Settings, icons &amp; toolbars →</strong></a></nav><footer class="article-footer"><span>© 2026 Manuel Rosa · Aurora UI 1.0.0rc4</span><a href="license.html">GPL-3.0-only</a><a href="_sources/motion.md" download>Markdown source</a></footer></main>
+<aside class="page-toc" aria-label="On this page"><p>ON THIS PAGE</p><div class="toc">
+<ul>
+<li><a href="#animate-a-component">Animate a component</a></li>
+<li><a href="#sequences-and-parallel-groups">Sequences and parallel groups</a></li>
+<li><a href="#control-and-cancellation">Control and cancellation</a></li>
+<li><a href="#routes-and-collapsible-panels">Routes and collapsible panels</a></li>
+<li><a href="#reduced-motion">Reduced motion</a></li>
+<li><a href="#example-and-limits">Example and limits</a></li>
+</ul>
+</div>
+<div class="toc-note"><span class="status-dot"></span><strong>Built for your next idea.</strong><span>Python at the surface.<br>Qt Quick underneath.</span></div></aside></div></div>
+<dialog id="search-dialog" aria-labelledby="search-title"><div class="search-heading"><h2 id="search-title">Search the documentation</h2><button class="close-search icon-button" aria-label="Close search">×</button></div><label class="sr-only" for="search-input">Search by component, topic or method</label><input id="search-input" type="search" autocomplete="off" placeholder="Try DataTable, validation, background tasks…"><p id="search-status" role="status" aria-live="polite">Type to search guides, components and examples.</p><div id="search-results"></div><div class="search-footer">↑ ↓ Navigate <span>Enter Open</span><span>Esc Close</span></div></dialog>
+<script src="assets/search-index.js"></script><script src="assets/app.js" data-root="." defer></script></body></html>

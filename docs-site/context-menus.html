@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Context menus and menu buttons ¶ Available since experimental version 0.11. Examples use import aurora_ui as ui . An area with actions ¶ app = ui . App ( title = &quot;Context actions&quot; "><meta name="color-scheme" content="dark light">
+<title>Context menus · Aurora UI</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/highlight.css">
+<script src="assets/theme.js"></script></head>
+<body class="article-page"><a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar"><button class="menu-toggle icon-button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">A</span><span>Aurora<span class="brand-ui"> UI</span></span><span class="docs-label">Docs</span></a>
+<span class="version">v1.0.0rc4<span class="version-dot" aria-hidden="true"></span></span>
+<button class="search-trigger" aria-haspopup="dialog"><span aria-hidden="true">⌕</span><span>Search documentation…</span><kbd>Ctrl K</kbd></button>
+<button class="theme-toggle icon-button" aria-label="Switch color theme" title="Switch color theme">◐</button><a class="header-start" href="getting-started.html">Get started</a></header>
+<div class="layout"><aside id="sidebar" class="sidebar" aria-label="Documentation navigation"><div class="sidebar-intro"><span class="eyebrow">THE PYTHON DESKTOP TOOLKIT</span><p>Ideas into interfaces.</p></div><nav><div class="nav-group"><p>Start here</p><a href="index.html">Overview</a><a href="getting-started.html">Installation &amp; first window</a><a href="concepts.html">Core concepts</a><a href="examples.html">Examples &amp; recipes</a></div><div class="nav-group"><p>Build interfaces</p><a href="api.html">Practical API guide</a><a href="design-accessibility.html">Design &amp; accessibility</a><a href="composition.html">Views &amp; navigation</a><a href="tabs.html">Document tabs</a><a href="motion.html">Animation &amp; motion</a><a href="settings-toolbars.html">Settings, icons &amp; toolbars</a></div><div class="nav-group"><p>Work with data</p><a href="data-windows.html">Models, tables &amp; trees</a><a href="paging.html">Background paging</a><a href="columns.html">Column layout &amp; CSV</a><a href="professional.html">Cells, charts, docks &amp; undo</a></div><div class="nav-group"><p>Application workflows</p><a href="application-guide.html">Application structure</a><a href="tasks-errors.html">Tasks &amp; error handling</a><a href="commands.html">Commands &amp; shortcuts</a><a href="context-menus.html" class="active" aria-current="page">Context menus</a><a href="closing.html">Unsaved work &amp; closing</a></div><div class="nav-group"><p>Reference &amp; delivery</p><a href="reference.html">Component reference</a><a href="production-readiness.html">Production readiness</a><a href="license.html">Author &amp; license</a><a href="gallery.html">Visual gallery</a><a href="distribution.html">Debian distribution</a><a href="documentation.html">Offline HTML &amp; downloads</a><a href="testing.html">Testing &amp; validation</a><a href="troubleshooting.html">Troubleshooting</a><a href="compatibility.html">Compatibility &amp; limits</a><a href="architecture.html">Internal architecture</a></div></nav><div class="sidebar-footer"><span class="status-dot"></span> Offline ready · Experimental API</div></aside>
+<div class="page-content"><main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html">Documentation</a><span aria-hidden="true">/</span><span>Application workflows</span></div>
+<article><h1 id="context-menus-and-menu-buttons">Context menus and menu buttons<a class="headerlink" href="#context-menus-and-menu-buttons" title="Permanent link">¶</a></h1>
+<p>Available since experimental version 0.11. Examples use <code>import aurora_ui as ui</code>.</p>
+<h2 id="an-area-with-actions">An area with actions<a class="headerlink" href="#an-area-with-actions" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="n">app</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">&quot;Context actions&quot;</span><span class="p">)</span>
+
+<span class="k">def</span> <span class="nf">execute</span><span class="p">():</span>
+    <span class="n">context</span> <span class="o">=</span> <span class="n">menu</span><span class="o">.</span><span class="n">context</span>
+    <span class="n">identifier</span> <span class="o">=</span> <span class="n">context</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;id&quot;</span><span class="p">]</span> <span class="k">if</span> <span class="n">context</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="n">app</span><span class="o">.</span><span class="n">notify</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Run item </span><span class="si">{</span><span class="n">identifier</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="k">with</span> <span class="n">app</span><span class="p">:</span>
+    <span class="n">action</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">Action</span><span class="p">(</span><span class="s2">&quot;Run&quot;</span><span class="p">,</span> <span class="n">shortcut</span><span class="o">=</span><span class="s2">&quot;Ctrl+E&quot;</span><span class="p">,</span> <span class="n">on_trigger</span><span class="o">=</span><span class="n">execute</span><span class="p">)</span>
+    <span class="n">option</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">Action</span><span class="p">(</span><span class="s2">&quot;Favorite&quot;</span><span class="p">,</span> <span class="n">checkable</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">menu</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">ContextMenu</span><span class="p">(</span><span class="n">actions</span><span class="o">=</span><span class="p">[</span><span class="n">action</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">option</span><span class="p">])</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">Column</span><span class="p">(</span><span class="n">padding</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span> <span class="n">fill_height</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+        <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">ContextArea</span><span class="p">(</span><span class="n">menu</span><span class="o">=</span><span class="n">menu</span><span class="p">,</span> <span class="n">context_data</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="mi">42</span><span class="p">},</span>
+                            <span class="n">accessible_name</span><span class="o">=</span><span class="s2">&quot;Card actions&quot;</span><span class="p">,</span> <span class="n">fill_height</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+            <span class="n">ui</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span><span class="s2">&quot;Right-click this area&quot;</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">22</span><span class="p">)</span>
+            <span class="n">ui</span><span class="o">.</span><span class="n">Input</span><span class="p">(</span><span class="n">placeholder</span><span class="o">=</span><span class="s2">&quot;Text and focus are preserved&quot;</span><span class="p">)</span>
+        <span class="n">ui</span><span class="o">.</span><span class="n">MenuButton</span><span class="p">(</span><span class="s2">&quot;Actions ▾&quot;</span><span class="p">,</span> <span class="n">menu</span><span class="o">=</span><span class="n">menu</span><span class="p">,</span> <span class="n">context_data</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="mi">42</span><span class="p">})</span>
+<span class="n">app</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</code></pre></div>
+
+<p>ContextArea is a Column-like layout supporting normal spacing/padding. Right-click opens the menu. Menu or Shift+F10 works when it or a descendant has focus. Nested areas route the request to the nearest relevant area.</p>
+<p>MenuButton reuses Button and opens near its lower edge, initially selecting an available action for keyboard use. Escape/click-outside closes; Qt handles arrows and Enter.</p>
+<h2 id="shared-actions">Shared actions<a class="headerlink" href="#shared-actions" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="n">menu</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">ContextMenu</span><span class="p">(</span><span class="n">parent</span><span class="o">=</span><span class="n">app</span><span class="p">,</span> <span class="n">actions</span><span class="o">=</span><span class="p">[</span><span class="n">open_action</span><span class="p">,</span> <span class="n">rename_action</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">favorite_action</span><span class="p">])</span>
+<span class="n">palette</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">CommandPalette</span><span class="p">(</span><span class="n">parent</span><span class="o">=</span><span class="n">app</span><span class="p">,</span> <span class="n">actions</span><span class="o">=</span><span class="p">[</span><span class="n">open_action</span><span class="p">,</span> <span class="n">rename_action</span><span class="p">,</span> <span class="n">favorite_action</span><span class="p">])</span>
+</code></pre></div>
+
+<p>Collections accept Action instances, with <code>None</code> as separator. Text, enabled/visible state, check state and displayed shortcuts are shared with original actions. Shortcuts are informational in the popup and are not registered a second time. Hidden actions are removed; disabled actions are displayed but skipped. Leading/trailing/consecutive separators are normalized. An empty menu does not open.</p>
+<p>ContextMenu is a direct App/Window child declared before building. Sources must share its host window. Actions must share the App/thread or be detached with <code>parent=None</code>. Detached actions work in the popup but do not install their own native shortcut/menu item.</p>
+<h2 id="opening-context">Opening context<a class="headerlink" href="#opening-context" title="Permanent link">¶</a></h2>
+<p><code>menu.context</code> is a <code>MenuContext</code>:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>source</code></td>
+<td>Source component, or <code>None</code> for coordinate-only popup</td>
+</tr>
+<tr>
+<td><code>data</code></td>
+<td>Copied JSON source data or explicit popup data</td>
+</tr>
+<tr>
+<td><code>x</code>, <code>y</code></td>
+<td>Requested point in the host menu layer's logical coordinates</td>
+</tr>
+<tr>
+<td><code>keyboard</code></td>
+<td>Whether opening requested keyboard selection</td>
+</tr>
+</tbody>
+</table></div>
+<p>Context exists while open and during selected-action delivery. It is cleared after cancelling or finishing the chosen callback. Later execution of a shared action does not reuse an old popup target.</p>
+<div class="codehilite"><pre><span></span><code><span class="k">def</span> <span class="nf">rename</span><span class="p">():</span>
+    <span class="n">context</span> <span class="o">=</span> <span class="n">menu</span><span class="o">.</span><span class="n">context</span>
+    <span class="n">identifier</span> <span class="o">=</span> <span class="n">context</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;id&quot;</span><span class="p">]</span> <span class="k">if</span> <span class="n">context</span> <span class="k">else</span> <span class="n">selected_id</span>
+    <span class="n">open_rename_dialog</span><span class="p">(</span><span class="n">identifier</span><span class="p">)</span>
+</code></pre></div>
+
+<p>Capture values before returning if a later dialog/task needs them. Context is a snapshot rather than an editable source. <code>context_data</code> accepts finite JSON, typically an ID. Updating source data closes the popup and invalidates the previous selection.</p>
+<h2 id="dynamic-preparation">Dynamic preparation<a class="headerlink" href="#dynamic-preparation" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="k">def</span> <span class="nf">prepare</span><span class="p">(</span><span class="n">context</span><span class="p">):</span>
+    <span class="n">record</span> <span class="o">=</span> <span class="n">records</span><span class="p">[</span><span class="n">context</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;id&quot;</span><span class="p">]]</span>
+    <span class="n">rename_action</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">enabled</span><span class="o">=</span><span class="ow">not</span> <span class="n">record</span><span class="p">[</span><span class="s2">&quot;locked&quot;</span><span class="p">])</span>
+    <span class="n">favorite_action</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">checked</span><span class="o">=</span><span class="n">record</span><span class="p">[</span><span class="s2">&quot;favorite&quot;</span><span class="p">])</span>
+
+<span class="n">menu</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="s2">&quot;open&quot;</span><span class="p">,</span> <span class="n">prepare</span><span class="p">)</span>
+<span class="n">menu</span><span class="o">.</span><span class="n">set_actions</span><span class="p">([</span><span class="n">open_action</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">rename_action</span><span class="p">,</span> <span class="n">favorite_action</span><span class="p">])</span>
+</code></pre></div>
+
+<p><code>on_open</code> receives the new context before display. It can update actions/collections or cancel with <code>menu.close()</code>. Exceptions cancel opening and reach normal callback error handling.</p>
+<p><code>set_actions()</code> validates before replacing. It rejects duplicates, removed objects and wrong-App/thread actions. Runtime changes preserve selection by action identity when possible. <code>on_close</code> has no arguments and runs once for a menu that opened, before selected-action execution; context is still available then.</p>
+<h2 id="programmatic-opening">Programmatic opening<a class="headerlink" href="#programmatic-opening" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="n">menu</span><span class="o">.</span><span class="n">open_for</span><span class="p">(</span><span class="n">area</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span>
+<span class="n">menu</span><span class="o">.</span><span class="n">open_for</span><span class="p">(</span><span class="n">area</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">keyboard</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">menu</span><span class="o">.</span><span class="n">popup</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="mi">42</span><span class="p">})</span>
+<span class="n">menu</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</code></pre></div>
+
+<p><code>open_for()</code> maps local source coordinates into the host menu layer, respecting visual transforms. <code>popup()</code> uses layer coordinates without a source. Points must be finite; final placement is constrained to fit. Accepted openings return <code>True</code>; unavailable/empty/cancelled openings return <code>False</code>. Unbuilt or wrong-window sources produce explicit errors.</p>
+<p>Read <code>get("opened")</code>. <code>entries</code> returns copied displayed metadata, including separators. <code>activate(index)</code> chooses an available entry, primarily for integration/testing.</p>
+<h2 id="focus-and-lifecycle">Focus and lifecycle<a class="headerlink" href="#focus-and-lifecycle" title="Permanent link">¶</a></h2>
+<p>Selection closes the popup and queues the original action for the next UI tick. Delivery is cancelled if the source is removed/unavailable, its data or the collection changes, or the menu reopens first. Action availability is rechecked. Hiding/closing the host or disposing the App suppresses stale delivery.</p>
+<p>Opening another context menu closes the previous one in that window. Opening its command palette also closes the popup. Sources can be added dynamically while the menu remains a declared host child. Internal QQmlContext lifetime is separate from public MenuContext data.</p>
+<h2 id="example-and-limits">Example and limits<a class="headerlink" href="#example-and-limits" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code>/usr/bin/python3<span class="w"> </span>examples/context_menus.py
+/usr/bin/python3<span class="w"> </span>examples/showcase.py
+</code></pre></div>
+
+<p>Use <strong>View → Context menus…</strong>, Ctrl+K or Resources. Cards share actions with the Item menu and action button. A protected card disables rename/removal; duplication creates an editable card.</p>
+<p>ContextMenu does not yet support nested submenus or automatic cell/node hit identification in DataTable/Tree. Supply context_data or target the application's current selection. Normal menu bars retain their declared structure. A full screen-reader audit remains pending; provide descriptive accessible names.</p></article><nav class="page-pager" aria-label="Adjacent pages"><a href="commands.html"><span>Previous</span><strong>Commands &amp; shortcuts </strong></a><a href="closing.html"><span>Next</span><strong>Unsaved work &amp; closing →</strong></a></nav><footer class="article-footer"><span>© 2026 Manuel Rosa · Aurora UI 1.0.0rc4</span><a href="license.html">GPL-3.0-only</a><a href="_sources/context-menus.md" download>Markdown source</a></footer></main>
+<aside class="page-toc" aria-label="On this page"><p>ON THIS PAGE</p><div class="toc">
+<ul>
+<li><a href="#an-area-with-actions">An area with actions</a></li>
+<li><a href="#shared-actions">Shared actions</a></li>
+<li><a href="#opening-context">Opening context</a></li>
+<li><a href="#dynamic-preparation">Dynamic preparation</a></li>
+<li><a href="#programmatic-opening">Programmatic opening</a></li>
+<li><a href="#focus-and-lifecycle">Focus and lifecycle</a></li>
+<li><a href="#example-and-limits">Example and limits</a></li>
+</ul>
+</div>
+<div class="toc-note"><span class="status-dot"></span><strong>Built for your next idea.</strong><span>Python at the surface.<br>Qt Quick underneath.</span></div></aside></div></div>
+<dialog id="search-dialog" aria-labelledby="search-title"><div class="search-heading"><h2 id="search-title">Search the documentation</h2><button class="close-search icon-button" aria-label="Close search">×</button></div><label class="sr-only" for="search-input">Search by component, topic or method</label><input id="search-input" type="search" autocomplete="off" placeholder="Try DataTable, validation, background tasks…"><p id="search-status" role="status" aria-live="polite">Type to search guides, components and examples.</p><div id="search-results"></div><div class="search-footer">↑ ↓ Navigate <span>Enter Open</span><span>Esc Close</span></div></dialog>
+<script src="assets/search-index.js"></script><script src="assets/app.js" data-root="." defer></script></body></html>

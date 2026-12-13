@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Core concepts ¶ Aurora keeps a Python component tree and compiles its visual representation to Qt Quick. Component state stays live after the window has been built. Ownership and v"><meta name="color-scheme" content="dark light">
+<title>Core concepts · Aurora UI</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/highlight.css">
+<script src="assets/theme.js"></script></head>
+<body class="article-page"><a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar"><button class="menu-toggle icon-button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">A</span><span>Aurora<span class="brand-ui"> UI</span></span><span class="docs-label">Docs</span></a>
+<span class="version">v1.0.0rc4<span class="version-dot" aria-hidden="true"></span></span>
+<button class="search-trigger" aria-haspopup="dialog"><span aria-hidden="true">⌕</span><span>Search documentation…</span><kbd>Ctrl K</kbd></button>
+<button class="theme-toggle icon-button" aria-label="Switch color theme" title="Switch color theme">◐</button><a class="header-start" href="getting-started.html">Get started</a></header>
+<div class="layout"><aside id="sidebar" class="sidebar" aria-label="Documentation navigation"><div class="sidebar-intro"><span class="eyebrow">THE PYTHON DESKTOP TOOLKIT</span><p>Ideas into interfaces.</p></div><nav><div class="nav-group"><p>Start here</p><a href="index.html">Overview</a><a href="getting-started.html">Installation &amp; first window</a><a href="concepts.html" class="active" aria-current="page">Core concepts</a><a href="examples.html">Examples &amp; recipes</a></div><div class="nav-group"><p>Build interfaces</p><a href="api.html">Practical API guide</a><a href="design-accessibility.html">Design &amp; accessibility</a><a href="composition.html">Views &amp; navigation</a><a href="tabs.html">Document tabs</a><a href="motion.html">Animation &amp; motion</a><a href="settings-toolbars.html">Settings, icons &amp; toolbars</a></div><div class="nav-group"><p>Work with data</p><a href="data-windows.html">Models, tables &amp; trees</a><a href="paging.html">Background paging</a><a href="columns.html">Column layout &amp; CSV</a><a href="professional.html">Cells, charts, docks &amp; undo</a></div><div class="nav-group"><p>Application workflows</p><a href="application-guide.html">Application structure</a><a href="tasks-errors.html">Tasks &amp; error handling</a><a href="commands.html">Commands &amp; shortcuts</a><a href="context-menus.html">Context menus</a><a href="closing.html">Unsaved work &amp; closing</a></div><div class="nav-group"><p>Reference &amp; delivery</p><a href="reference.html">Component reference</a><a href="production-readiness.html">Production readiness</a><a href="license.html">Author &amp; license</a><a href="gallery.html">Visual gallery</a><a href="distribution.html">Debian distribution</a><a href="documentation.html">Offline HTML &amp; downloads</a><a href="testing.html">Testing &amp; validation</a><a href="troubleshooting.html">Troubleshooting</a><a href="compatibility.html">Compatibility &amp; limits</a><a href="architecture.html">Internal architecture</a></div></nav><div class="sidebar-footer"><span class="status-dot"></span> Offline ready · Experimental API</div></aside>
+<div class="page-content"><main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html">Documentation</a><span aria-hidden="true">/</span><span>Start here</span></div>
+<article><h1 id="core-concepts">Core concepts<a class="headerlink" href="#core-concepts" title="Permanent link">¶</a></h1>
+<p>Aurora keeps a Python component tree and compiles its visual representation to Qt Quick. Component state stays live after the window has been built.</p>
+<h2 id="ownership-and-visual-structure">Ownership and visual structure<a class="headerlink" href="#ownership-and-visual-structure" title="Permanent link">¶</a></h2>
+<p>Use one <code>App</code> with exactly one main visual content root. Menus, actions, dialogs and managed secondary windows can be additional direct children of the application. A container's <code>with</code> block supplies the parent automatically; <code>parent=container</code> makes it explicit.</p>
+<div class="codehilite"><pre><span></span><code><span class="n">app</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">&quot;Workspace&quot;</span><span class="p">)</span>
+<span class="k">with</span> <span class="n">app</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">Column</span><span class="p">(</span><span class="n">fill_width</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">fill_height</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">as</span> <span class="n">content</span><span class="p">:</span>
+        <span class="n">ui</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span><span class="s2">&quot;Dashboard&quot;</span><span class="p">)</span>
+<span class="n">ui</span><span class="o">.</span><span class="n">Button</span><span class="p">(</span><span class="s2">&quot;Reload&quot;</span><span class="p">,</span> <span class="n">parent</span><span class="o">=</span><span class="n">content</span><span class="p">,</span> <span class="n">on_click</span><span class="o">=</span><span class="n">reload_data</span><span class="p">)</span>
+</code></pre></div>
+
+<p>Here <code>ui</code> means <code>import aurora_ui as ui</code>; <code>reload_data</code> is an application callback. Use <code>parent=None</code> when constructing a detached component inside another component's <code>with</code> block. Ordinary mounted components cannot be freely reparented. Dock panels provide their own supported relocation operations.</p>
+<h2 id="state-is-explicit">State is explicit<a class="headerlink" href="#state-is-explicit" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="n">field</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">Input</span><span class="p">(</span><span class="n">parent</span><span class="o">=</span><span class="n">content</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="s2">&quot;Initial value&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;text&quot;</span><span class="p">))</span>
+<span class="n">field</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="s2">&quot;Updated&quot;</span><span class="p">,</span> <span class="n">enabled</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</code></pre></div>
+
+<p><code>.set()</code> validates the supplied change before applying it. Unknown properties and invalid values raise exceptions. State values must be finite JSON-compatible data; Python callables belong in callbacks or designated constructor arguments, not arbitrary state.</p>
+<p><code>.get()</code> returns defensive copies of mutable values. Editing a returned list or dictionary will not update the UI. Replace the value through <code>.set()</code> or a model's mutation methods. Use the <a href="reference.html">reference</a> to find supported properties and defaults rather than guessing Qt property names.</p>
+<h2 id="events-and-live-bindings">Events and live bindings<a class="headerlink" href="#events-and-live-bindings" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="n">button</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="s2">&quot;click&quot;</span><span class="p">,</span> <span class="n">save</span><span class="p">)</span>
+<span class="n">field</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="s2">&quot;input&quot;</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">text</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="p">))</span>
+<span class="n">label</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="s2">&quot;text&quot;</span><span class="p">,</span> <span class="n">field</span><span class="p">,</span> <span class="s2">&quot;text&quot;</span><span class="p">,</span> <span class="n">transform</span><span class="o">=</span><span class="nb">str</span><span class="o">.</span><span class="n">upper</span><span class="p">)</span>
+<span class="n">label</span><span class="o">.</span><span class="n">unbind</span><span class="p">(</span><span class="s2">&quot;text&quot;</span><span class="p">)</span>
+</code></pre></div>
+
+<p>Constructor callbacks use <code>on_click=save</code>; <code>.on("click", save)</code> registers or replaces one later. State changes caused by user input occur before its callback. Programmatic <code>.set()</code> changes state without simulating user events.</p>
+<p>Bindings are one-way. They apply immediately and then follow the source. <code>.set()</code> does not remove an existing binding; <code>.unbind()</code> stops it while keeping the last value. Keep transforms valid for every expected source value and avoid cycles. Removing a source disconnects its bindings.</p>
+<h2 id="logical-dimensions-and-layouts">Logical dimensions and layouts<a class="headerlink" href="#logical-dimensions-and-layouts" title="Permanent link">¶</a></h2>
+<p>Dimensions use Qt logical pixels, with device scaling handled by Qt. Layouts determine the actual control dimensions from preferences and available space.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>width</code>, <code>height</code></td>
+<td>Preferred dimensions</td>
+</tr>
+<tr>
+<td><code>min_width</code>, <code>min_height</code></td>
+<td>Lower bounds</td>
+</tr>
+<tr>
+<td><code>max_width</code>, <code>max_height</code></td>
+<td>Upper bounds</td>
+</tr>
+<tr>
+<td><code>fill_width</code>, <code>fill_height</code></td>
+<td>Grow into available space</td>
+</tr>
+<tr>
+<td><code>stretch</code></td>
+<td>Relative growth where supported by the layout</td>
+</tr>
+<tr>
+<td><code>visible</code>, <code>enabled</code></td>
+<td>Visibility and interaction</td>
+</tr>
+<tr>
+<td><code>tooltip</code></td>
+<td>Pointer help text</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>Stable application/persistence identifier</td>
+</tr>
+<tr>
+<td><code>accessible_name</code>, <code>accessible_description</code></td>
+<td>Assistive-technology labels</td>
+</tr>
+<tr>
+<td><code>tab_focus</code></td>
+<td>Whether supported interactive controls join keyboard traversal</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use <code>Row</code>/<code>Column</code> for simple arrangements, <code>Grid</code> for adaptive cards, <code>Scroll</code> for content larger than the window and <code>Split</code> for user-resizable panels. Enable fill flags on the main root and on content intended to grow. A <code>Spacer</code> consumes available space; it is not a fixed margin.</p>
+<h2 id="component-state-and-model-data">Component state and model data<a class="headerlink" href="#component-state-and-model-data" title="Permanent link">¶</a></h2>
+<p>Use component state for UI presentation. Use <code>TableModel</code> or a custom Qt model for structured records. Use a database or application service for durable business data. Layout <code>Settings</code> do not automatically save form values or table records.</p>
+<p><code>TableModel</code> and paged model rows are not child components. Mutate them using the model APIs, which perform validation and emit the Qt notifications the view needs.</p>
+<h2 id="dynamic-composition">Dynamic composition<a class="headerlink" href="#dynamic-composition" title="Permanent link">¶</a></h2>
+<p>Layouts support incremental additions after building. The Python tree updates immediately; native fragments mount on the next UI tick. Call <code>app.flush()</code> only when you need native access immediately.</p>
+<div class="codehilite"><pre><span></span><code><span class="n">new_label</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span><span class="n">parent</span><span class="o">=</span><span class="n">content</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="s2">&quot;Added later&quot;</span><span class="p">)</span>
+<span class="n">app</span><span class="o">.</span><span class="n">flush</span><span class="p">()</span>
+<span class="n">new_label</span><span class="o">.</span><span class="n">remove</span><span class="p">()</span>
+</code></pre></div>
+
+<p>Removal releases resources and disconnects callbacks/bindings. Removed objects cannot be reattached. Use <a href="composition.html">View and Router</a> for reusable parts and navigation, and <a href="tabs.html">Tabs</a> for changing document workspaces.</p>
+<h2 id="threads-and-lifecycle">Threads and lifecycle<a class="headerlink" href="#threads-and-lifecycle" title="Permanent link">¶</a></h2>
+<p>Construct and mutate components/models on the UI thread. Run blocking work using <code>app.run_task()</code> and apply results in its success/error callbacks. For another worker thread, schedule an update with <code>app.call_soon()</code>.</p>
+<p><code>build()</code> creates Qt objects without starting the main event loop. <code>.native</code> is available after successful mounting. <code>run()</code> owns the ordinary event-loop/disposal cycle. For an externally managed Qt event loop, call <code>dispose()</code> explicitly on the UI thread. Disposal is permanent; create a new App rather than rebuilding a disposed instance.</p>
+<p>Callback exceptions reach <code>sys.excepthook</code> and <code>callbackFailed</code>. Applications should handle expected errors close to the operation and present a useful recovery action. See <a href="tasks-errors.html">tasks and failures</a>.</p></article><nav class="page-pager" aria-label="Adjacent pages"><a href="getting-started.html"><span>Previous</span><strong>Installation &amp; first window </strong></a><a href="examples.html"><span>Next</span><strong>Examples &amp; recipes →</strong></a></nav><footer class="article-footer"><span>© 2026 Manuel Rosa · Aurora UI 1.0.0rc4</span><a href="license.html">GPL-3.0-only</a><a href="_sources/concepts.md" download>Markdown source</a></footer></main>
+<aside class="page-toc" aria-label="On this page"><p>ON THIS PAGE</p><div class="toc">
+<ul>
+<li><a href="#ownership-and-visual-structure">Ownership and visual structure</a></li>
+<li><a href="#state-is-explicit">State is explicit</a></li>
+<li><a href="#events-and-live-bindings">Events and live bindings</a></li>
+<li><a href="#logical-dimensions-and-layouts">Logical dimensions and layouts</a></li>
+<li><a href="#component-state-and-model-data">Component state and model data</a></li>
+<li><a href="#dynamic-composition">Dynamic composition</a></li>
+<li><a href="#threads-and-lifecycle">Threads and lifecycle</a></li>
+</ul>
+</div>
+<div class="toc-note"><span class="status-dot"></span><strong>Built for your next idea.</strong><span>Python at the surface.<br>Qt Quick underneath.</span></div></aside></div></div>
+<dialog id="search-dialog" aria-labelledby="search-title"><div class="search-heading"><h2 id="search-title">Search the documentation</h2><button class="close-search icon-button" aria-label="Close search">×</button></div><label class="sr-only" for="search-input">Search by component, topic or method</label><input id="search-input" type="search" autocomplete="off" placeholder="Try DataTable, validation, background tasks…"><p id="search-status" role="status" aria-live="polite">Type to search guides, components and examples.</p><div id="search-results"></div><div class="search-footer">↑ ↓ Navigate <span>Enter Open</span><span>Esc Close</span></div></dialog>
+<script src="assets/search-index.js"></script><script src="assets/app.js" data-root="." defer></script></body></html>

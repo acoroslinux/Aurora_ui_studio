@@ -64,6 +64,6 @@ Rebuild after API or documentation changes. The generated HTML/ZIP live in `dist
 
 ## Publish on GitHub Pages
 
-The repository includes a GitHub Actions workflow that rebuilds, checks and publishes the portal when documentation or API sources change on `main`. Enable it once in the repository's **Settings → Pages → Build and deployment → Source → GitHub Actions**. The project site is then available at `https://acoroslinux.github.io/Aurora_ui_studio/`. Use **Actions → Publish documentation → Run workflow** to republish manually.
+The repository includes a GitHub Actions workflow that deploys the checked-in portal snapshot from `docs-site/`. Enable it once in the repository's **Settings → Pages → Build and deployment → Source → GitHub Actions**. The project site is then available at `https://acoroslinux.github.io/Aurora_ui_studio/`. Use **Actions → Publish documentation → Run workflow** to republish manually.
 
-The workflow installs the library and documentation requirements, generates `dist/docs`, validates all local links and Python examples, then deploys that directory as a Pages artifact. The published portal is public according to the GitHub repository's visibility and Pages settings.
+To update the published snapshot, build and check the portal locally with `python tools/build_docs.py` and `python tools/check_docs.py`, then copy `dist/docs/` into `docs-site/` and commit the result. A change to `docs-site/` automatically starts the deployment workflow. The published portal is public according to the GitHub repository's visibility and Pages settings.

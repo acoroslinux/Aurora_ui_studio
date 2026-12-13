@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Build your next desktop application. ¶ A clear Python API. A modern Qt Quick interface. One place to learn both. Start building Explore the examples GET STARTED From an empty folde"><meta name="color-scheme" content="dark light">
+<title>Overview · Aurora UI</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/highlight.css">
+<script src="assets/theme.js"></script></head>
+<body class="home-page"><a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar"><button class="menu-toggle icon-button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">A</span><span>Aurora<span class="brand-ui"> UI</span></span><span class="docs-label">Docs</span></a>
+<span class="version">v1.0.0rc4<span class="version-dot" aria-hidden="true"></span></span>
+<button class="search-trigger" aria-haspopup="dialog"><span aria-hidden="true">⌕</span><span>Search documentation…</span><kbd>Ctrl K</kbd></button>
+<button class="theme-toggle icon-button" aria-label="Switch color theme" title="Switch color theme">◐</button><a class="header-start" href="getting-started.html">Get started</a></header>
+<div class="layout"><aside id="sidebar" class="sidebar" aria-label="Documentation navigation"><div class="sidebar-intro"><span class="eyebrow">THE PYTHON DESKTOP TOOLKIT</span><p>Ideas into interfaces.</p></div><nav><div class="nav-group"><p>Start here</p><a href="index.html" class="active" aria-current="page">Overview</a><a href="getting-started.html">Installation &amp; first window</a><a href="concepts.html">Core concepts</a><a href="examples.html">Examples &amp; recipes</a></div><div class="nav-group"><p>Build interfaces</p><a href="api.html">Practical API guide</a><a href="design-accessibility.html">Design &amp; accessibility</a><a href="composition.html">Views &amp; navigation</a><a href="tabs.html">Document tabs</a><a href="motion.html">Animation &amp; motion</a><a href="settings-toolbars.html">Settings, icons &amp; toolbars</a></div><div class="nav-group"><p>Work with data</p><a href="data-windows.html">Models, tables &amp; trees</a><a href="paging.html">Background paging</a><a href="columns.html">Column layout &amp; CSV</a><a href="professional.html">Cells, charts, docks &amp; undo</a></div><div class="nav-group"><p>Application workflows</p><a href="application-guide.html">Application structure</a><a href="tasks-errors.html">Tasks &amp; error handling</a><a href="commands.html">Commands &amp; shortcuts</a><a href="context-menus.html">Context menus</a><a href="closing.html">Unsaved work &amp; closing</a></div><div class="nav-group"><p>Reference &amp; delivery</p><a href="reference.html">Component reference</a><a href="production-readiness.html">Production readiness</a><a href="license.html">Author &amp; license</a><a href="gallery.html">Visual gallery</a><a href="distribution.html">Debian distribution</a><a href="documentation.html">Offline HTML &amp; downloads</a><a href="testing.html">Testing &amp; validation</a><a href="troubleshooting.html">Troubleshooting</a><a href="compatibility.html">Compatibility &amp; limits</a><a href="architecture.html">Internal architecture</a></div></nav><div class="sidebar-footer"><span class="status-dot"></span> Offline ready · Experimental API</div></aside>
+<div class="page-content"><main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html">Documentation</a><span aria-hidden="true">/</span><span>Start here</span></div>
+<article><h1 id="build-your-next-desktop-application">Build your next desktop application.<a class="headerlink" href="#build-your-next-desktop-application" title="Permanent link">¶</a></h1>
+<p>A clear Python API. A modern Qt Quick interface. One place to learn both.</p>
+<div class="hero-actions"><a class="primary-link" href="getting-started.html">Start building</a><a class="secondary-link" href="examples.html">Explore the examples</a></div>
+
+<div class="feature-grid"><a class="feature-card" href="getting-started.html"><span class="card-number">GET STARTED</span><strong>From an empty folder to a window.</strong><span>Install Aurora, create your first controls and understand the application lifecycle.</span></a><a class="feature-card" href="reference.html"><span class="card-number">THE API</span><strong>Every public building block.</strong><span>Explore components, constructor signatures, state defaults, methods and events.</span></a><a class="feature-card" href="examples.html"><span class="card-number">LEARN BY DOING</span><strong>Working code you can make your own.</strong><span>Run recipes for forms, tables, background tasks, navigation, appearance and charts.</span></a><a class="feature-card" href="application-guide.html"><span class="card-number">GO FURTHER</span><strong>Give your application a solid foundation.</strong><span>Separate data from views, handle failures and package a standalone project.</span></a></div>
+
+<h2 id="a-small-api-a-real-desktop-interface">A small API. A real desktop interface.<a class="headerlink" href="#a-small-api-a-real-desktop-interface" title="Permanent link">¶</a></h2>
+<p>Aurora UI is a Python library independent of Tkinter. Qt Quick renders the interface; Aurora builds the QML internally. You write Python components and callbacks, without needing HTML, CSS or QML for your application.</p>
+<div class="codehilite"><pre><span></span><code><span class="kn">import</span> <span class="nn">aurora_ui</span> <span class="k">as</span> <span class="nn">ui</span>
+
+<span class="n">app</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">&quot;My workspace&quot;</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">900</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">600</span><span class="p">)</span>
+<span class="k">with</span> <span class="n">app</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">Column</span><span class="p">(</span><span class="n">padding</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">fill_width</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">fill_height</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+        <span class="n">ui</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span><span class="s2">&quot;Welcome to your workspace&quot;</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">&quot;bold&quot;</span><span class="p">)</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">Input</span><span class="p">(</span><span class="n">placeholder</span><span class="o">=</span><span class="s2">&quot;Your name&quot;</span><span class="p">,</span> <span class="n">accessible_name</span><span class="o">=</span><span class="s2">&quot;Your name&quot;</span><span class="p">)</span>
+        <span class="n">ui</span><span class="o">.</span><span class="n">Text</span><span class="p">()</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="s2">&quot;text&quot;</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="s2">&quot;text&quot;</span><span class="p">,</span>
+                       <span class="n">transform</span><span class="o">=</span><span class="k">lambda</span> <span class="n">value</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;Hello, </span><span class="si">{</span><span class="n">value</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s1">&#39;visitor&#39;</span><span class="si">}</span><span class="s2">!&quot;</span><span class="p">)</span>
+        <span class="n">ui</span><span class="o">.</span><span class="n">Button</span><span class="p">(</span><span class="s2">&quot;Get started&quot;</span><span class="p">,</span> <span class="n">on_click</span><span class="o">=</span><span class="k">lambda</span><span class="p">:</span> <span class="n">app</span><span class="o">.</span><span class="n">notify</span><span class="p">(</span><span class="s2">&quot;Ready!&quot;</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">&quot;success&quot;</span><span class="p">))</span>
+        <span class="n">ui</span><span class="o">.</span><span class="n">Spacer</span><span class="p">()</span>
+<span class="n">app</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</code></pre></div>
+
+<h2 id="find-your-path">Find your path<a class="headerlink" href="#find-your-path" title="Permanent link">¶</a></h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>You want to…</th>
+<th>Start here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Install on Debian or in a virtual environment</td>
+<td><a href="getting-started.html">Getting started</a></td>
+</tr>
+<tr>
+<td>Understand state, events and layout</td>
+<td><a href="concepts.html">Core concepts</a></td>
+</tr>
+<tr>
+<td>Find a control or its exact defaults</td>
+<td><a href="reference.html">Component reference</a></td>
+</tr>
+<tr>
+<td>Build a form with validation</td>
+<td><a href="recipes/forms.html">Forms recipe</a></td>
+</tr>
+<tr>
+<td>Display or edit structured data</td>
+<td><a href="data-windows.html">Models and tables</a></td>
+</tr>
+<tr>
+<td>Query a larger data source</td>
+<td><a href="paging.html">Paging</a></td>
+</tr>
+<tr>
+<td>Change appearance and improve accessibility</td>
+<td><a href="design-accessibility.html">Design and accessibility</a></td>
+</tr>
+<tr>
+<td>Create a separate application project</td>
+<td><a href="application-guide.html">Application guide</a></td>
+</tr>
+<tr>
+<td>Fix an import or rendering issue</td>
+<td><a href="troubleshooting.html">Troubleshooting</a></td>
+</tr>
+<tr>
+<td>Distribute the library or read offline</td>
+<td><a href="distribution.html">Distribution</a> and <a href="documentation.html">HTML documentation</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-is-included">What is included<a class="headerlink" href="#what-is-included" title="Permanent link">¶</a></h2>
+<p>Layouts and forms; tables, trees and paging; routes and dynamic tabs; actions, menus and command search; dialogs and notifications; background tasks; settings; animation; undo/redo; charts; and five-region dock workspaces.</p>
+<p>Browse the <a href="gallery.html">visual gallery</a> for the showcase and workbench. The inventory reference application is a separate, optional source example. It is excluded from the library's Debian and Python wheel packages.</p>
+<h2 id="status-and-scope">Status and scope<a class="headerlink" href="#status-and-scope" title="Permanent link">¶</a></h2>
+<p>These documents describe <strong>Aurora UI 1.0.0rc4</strong>, an experimental API. Examples and built-in interface text use English. Qt/PySide6 6.8 or later is required; Debian is the locally validated platform. See <a href="compatibility.html">compatibility and limits</a> before committing to platform-specific behavior or long-term API assumptions.</p>
+<p>The HTML portal runs from local files, works without a network connection and has no third-party scripts or fonts. Use the search button or <strong>Ctrl+K / ⌘K</strong> to search the documentation.</p></article><nav class="page-pager" aria-label="Adjacent pages"><a href="getting-started.html"><span>Next</span><strong>Installation &amp; first window →</strong></a></nav><footer class="article-footer"><span>© 2026 Manuel Rosa · Aurora UI 1.0.0rc4</span><a href="license.html">GPL-3.0-only</a><a href="_sources/index.md" download>Markdown source</a></footer></main>
+<aside class="page-toc" aria-label="On this page"><p>ON THIS PAGE</p><div class="toc">
+<ul>
+<li><a href="#a-small-api-a-real-desktop-interface">A small API. A real desktop interface.</a></li>
+<li><a href="#find-your-path">Find your path</a></li>
+<li><a href="#what-is-included">What is included</a></li>
+<li><a href="#status-and-scope">Status and scope</a></li>
+</ul>
+</div>
+<div class="toc-note"><span class="status-dot"></span><strong>Built for your next idea.</strong><span>Python at the surface.<br>Qt Quick underneath.</span></div></aside></div></div>
+<dialog id="search-dialog" aria-labelledby="search-title"><div class="search-heading"><h2 id="search-title">Search the documentation</h2><button class="close-search icon-button" aria-label="Close search">×</button></div><label class="sr-only" for="search-input">Search by component, topic or method</label><input id="search-input" type="search" autocomplete="off" placeholder="Try DataTable, validation, background tasks…"><p id="search-status" role="status" aria-live="polite">Type to search guides, components and examples.</p><div id="search-results"></div><div class="search-footer">↑ ↓ Navigate <span>Enter Open</span><span>Esc Close</span></div></dialog>
+<script src="assets/search-index.js"></script><script src="assets/app.js" data-root="." defer></script></body></html>

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="UndoStack ¶ Record bounded atomic redo/undo commands and create synchronized menu actions. Import: from aurora_ui import UndoStack Feature guide: Read the guide Constructor ¶ UndoS"><meta name="color-scheme" content="dark light">
+<title>UndoStack · Aurora UI</title><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/highlight.css">
+<script src="../assets/theme.js"></script></head>
+<body class="article-page"><a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar"><button class="menu-toggle icon-button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">A</span><span>Aurora<span class="brand-ui"> UI</span></span><span class="docs-label">Docs</span></a>
+<span class="version">v1.0.0rc4<span class="version-dot" aria-hidden="true"></span></span>
+<button class="search-trigger" aria-haspopup="dialog"><span aria-hidden="true">⌕</span><span>Search documentation…</span><kbd>Ctrl K</kbd></button>
+<button class="theme-toggle icon-button" aria-label="Switch color theme" title="Switch color theme">◐</button><a class="header-start" href="../getting-started.html">Get started</a></header>
+<div class="layout"><aside id="sidebar" class="sidebar" aria-label="Documentation navigation"><div class="sidebar-intro"><span class="eyebrow">THE PYTHON DESKTOP TOOLKIT</span><p>Ideas into interfaces.</p></div><nav><div class="nav-group"><p>Start here</p><a href="../index.html">Overview</a><a href="../getting-started.html">Installation &amp; first window</a><a href="../concepts.html">Core concepts</a><a href="../examples.html">Examples &amp; recipes</a></div><div class="nav-group"><p>Build interfaces</p><a href="../api.html">Practical API guide</a><a href="../design-accessibility.html">Design &amp; accessibility</a><a href="../composition.html">Views &amp; navigation</a><a href="../tabs.html">Document tabs</a><a href="../motion.html">Animation &amp; motion</a><a href="../settings-toolbars.html">Settings, icons &amp; toolbars</a></div><div class="nav-group"><p>Work with data</p><a href="../data-windows.html">Models, tables &amp; trees</a><a href="../paging.html">Background paging</a><a href="../columns.html">Column layout &amp; CSV</a><a href="../professional.html">Cells, charts, docks &amp; undo</a></div><div class="nav-group"><p>Application workflows</p><a href="../application-guide.html">Application structure</a><a href="../tasks-errors.html">Tasks &amp; error handling</a><a href="../commands.html">Commands &amp; shortcuts</a><a href="../context-menus.html">Context menus</a><a href="../closing.html">Unsaved work &amp; closing</a></div><div class="nav-group"><p>Reference &amp; delivery</p><a href="../reference.html" class="active" aria-current="page">Component reference</a><a href="../production-readiness.html">Production readiness</a><a href="../license.html">Author &amp; license</a><a href="../gallery.html">Visual gallery</a><a href="../distribution.html">Debian distribution</a><a href="../documentation.html">Offline HTML &amp; downloads</a><a href="../testing.html">Testing &amp; validation</a><a href="../troubleshooting.html">Troubleshooting</a><a href="../compatibility.html">Compatibility &amp; limits</a><a href="../architecture.html">Internal architecture</a></div></nav><div class="sidebar-footer"><span class="status-dot"></span> Offline ready · Experimental API</div></aside>
+<div class="page-content"><main id="main" tabindex="-1"><div class="breadcrumb"><a href="../index.html">Documentation</a><span aria-hidden="true">/</span><span>Data and workspaces</span></div>
+<article><h1 id="undostack">UndoStack<a class="headerlink" href="#undostack" title="Permanent link">¶</a></h1>
+<p>Record bounded atomic redo/undo commands and create synchronized menu actions.</p>
+<p><strong>Import:</strong> <code>from aurora_ui import UndoStack</code><br />
+<strong>Feature guide:</strong> <a href="../professional.html">Read the guide</a></p>
+<h2 id="constructor">Constructor<a class="headerlink" href="#constructor" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code>UndoStack(*, limit=100, parent=None)
+</code></pre></div>
+
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>limit</code></td>
+<td>Maximum number of retained history entries; must be a positive integer.</td>
+</tr>
+<tr>
+<td><code>parent</code></td>
+<td>Owning component/QObject. Component construction can use the enclosing with context; parent=None explicitly detaches.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="usage-example">Usage example<a class="headerlink" href="#usage-example" title="Permanent link">¶</a></h2>
+<p>Examples use <code>import aurora_ui as ui</code>. Names such as <code>app</code>, <code>layout</code>, <code>model</code> and workflow callbacks are supplied by your application; see the complete runnable recipes for a full program.</p>
+<div class="codehilite"><pre><span></span><code><span class="n">history</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">UndoStack</span><span class="p">(</span><span class="n">limit</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">parent</span><span class="o">=</span><span class="n">app</span><span class="p">)</span>
+<span class="n">before</span> <span class="o">=</span> <span class="n">title</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;text&quot;</span><span class="p">)</span>
+<span class="n">history</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">&quot;Rename&quot;</span><span class="p">,</span> <span class="n">redo</span><span class="o">=</span><span class="k">lambda</span><span class="p">:</span> <span class="n">title</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="s2">&quot;New title&quot;</span><span class="p">),</span>
+                <span class="n">undo</span><span class="o">=</span><span class="k">lambda</span><span class="p">:</span> <span class="n">title</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="n">before</span><span class="p">))</span>
+<span class="n">history</span><span class="o">.</span><span class="n">undo</span><span class="p">()</span>
+</code></pre></div>
+
+<h2 id="methods">Methods<a class="headerlink" href="#methods" title="Permanent link">¶</a></h2>
+<h3 id="clear">clear<a class="headerlink" href="#clear" title="Permanent link">¶</a></h3>
+<div class="codehilite"><pre><span></span><code>clear(self)
+</code></pre></div>
+
+<p>Remove child components, or reset the owning collection according to its feature guide. Removed visuals cannot be reattached.</p>
+<h3 id="create_actions">create_actions<a class="headerlink" href="#create_actions" title="Permanent link">¶</a></h3>
+<div class="codehilite"><pre><span></span><code>create_actions(self, parent)
+</code></pre></div>
+
+<p>See the linked feature guide for this operation's contract.</p>
+<h3 id="execute">execute<a class="headerlink" href="#execute" title="Permanent link">¶</a></h3>
+<div class="codehilite"><pre><span></span><code>execute(self, text, redo, undo)
+</code></pre></div>
+
+<p>See the linked feature guide for this operation's contract.</p>
+<h3 id="mark_clean">mark_clean<a class="headerlink" href="#mark_clean" title="Permanent link">¶</a></h3>
+<div class="codehilite"><pre><span></span><code>mark_clean(self)
+</code></pre></div>
+
+<p>Mark the current history cursor as saved without performing any storage operation.</p>
+<h3 id="redo">redo<a class="headerlink" href="#redo" title="Permanent link">¶</a></h3>
+<div class="codehilite"><pre><span></span><code>redo(self)
+</code></pre></div>
+
+<p>Execute the next atomic command and move history only after successful completion.</p>
+<h3 id="undo">undo<a class="headerlink" href="#undo" title="Permanent link">¶</a></h3>
+<div class="codehilite"><pre><span></span><code>undo(self)
+</code></pre></div>
+
+<p>Execute the previous atomic command and move history only after successful completion.</p>
+<h2 id="readable-properties">Readable properties<a class="headerlink" href="#readable-properties" title="Permanent link">¶</a></h2>
+<p>Read these as Python attributes rather than through <code>.get()</code>. Component state keys in the earlier table still use <code>.get("key")</code>.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>can_redo</code></td>
+<td>See the feature guide for this attribute's semantics.</td>
+</tr>
+<tr>
+<td><code>can_undo</code></td>
+<td>See the feature guide for this attribute's semantics.</td>
+</tr>
+<tr>
+<td><code>is_clean</code></td>
+<td>See the feature guide for this attribute's semantics.</td>
+</tr>
+<tr>
+<td><code>redo_text</code></td>
+<td>See the feature guide for this attribute's semantics.</td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td>Qt-observable property.</td>
+</tr>
+<tr>
+<td><code>undo_text</code></td>
+<td>See the feature guide for this attribute's semantics.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="qt-signals">Qt signals<a class="headerlink" href="#qt-signals" title="Permanent link">¶</a></h2>
+<p>Connect through <code>instance.signal_name.connect(callback)</code>. Signals provide Qt observation and differ from the constructor's on_event callbacks. Most components inherit <code>stateChanged</code>, <code>motionChanged</code> and <code>callbackFailed</code>.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>Declaration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>stateChanged</code></td>
+<td><code>stateChanged()</code></td>
+</tr>
+</tbody>
+</table></div></article><nav class="page-pager" aria-label="Adjacent pages"><a href="../reference.html"><span>Explore more</span><strong>Back to reference</strong></a></nav><footer class="article-footer"><span>© 2026 Manuel Rosa · Aurora UI 1.0.0rc4</span><a href="../license.html">GPL-3.0-only</a><a href="../_sources/reference/undostack.md" download>Markdown source</a></footer></main>
+<aside class="page-toc" aria-label="On this page"><p>ON THIS PAGE</p><div class="toc">
+<ul>
+<li><a href="#constructor">Constructor</a></li>
+<li><a href="#usage-example">Usage example</a></li>
+<li><a href="#methods">Methods</a><ul>
+<li><a href="#clear">clear</a></li>
+<li><a href="#create_actions">create_actions</a></li>
+<li><a href="#execute">execute</a></li>
+<li><a href="#mark_clean">mark_clean</a></li>
+<li><a href="#redo">redo</a></li>
+<li><a href="#undo">undo</a></li>
+</ul>
+</li>
+<li><a href="#readable-properties">Readable properties</a></li>
+<li><a href="#qt-signals">Qt signals</a></li>
+</ul>
+</div>
+<div class="toc-note"><span class="status-dot"></span><strong>Built for your next idea.</strong><span>Python at the surface.<br>Qt Quick underneath.</span></div></aside></div></div>
+<dialog id="search-dialog" aria-labelledby="search-title"><div class="search-heading"><h2 id="search-title">Search the documentation</h2><button class="close-search icon-button" aria-label="Close search">×</button></div><label class="sr-only" for="search-input">Search by component, topic or method</label><input id="search-input" type="search" autocomplete="off" placeholder="Try DataTable, validation, background tasks…"><p id="search-status" role="status" aria-live="polite">Type to search guides, components and examples.</p><div id="search-results"></div><div class="search-footer">↑ ↓ Navigate <span>Enter Open</span><span>Esc Close</span></div></dialog>
+<script src="../assets/search-index.js"></script><script src="../assets/app.js" data-root=".." defer></script></body></html>

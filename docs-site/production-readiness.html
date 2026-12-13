@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Production readiness and release gates ¶ Aurora UI 1.0.0rc4 is a release candidate, not an approved stable release. The candidate makes release checks reproducible and records limi"><meta name="color-scheme" content="dark light">
+<title>Production readiness · Aurora UI</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/highlight.css">
+<script src="assets/theme.js"></script></head>
+<body class="article-page"><a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar"><button class="menu-toggle icon-button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">A</span><span>Aurora<span class="brand-ui"> UI</span></span><span class="docs-label">Docs</span></a>
+<span class="version">v1.0.0rc4<span class="version-dot" aria-hidden="true"></span></span>
+<button class="search-trigger" aria-haspopup="dialog"><span aria-hidden="true">⌕</span><span>Search documentation…</span><kbd>Ctrl K</kbd></button>
+<button class="theme-toggle icon-button" aria-label="Switch color theme" title="Switch color theme">◐</button><a class="header-start" href="getting-started.html">Get started</a></header>
+<div class="layout"><aside id="sidebar" class="sidebar" aria-label="Documentation navigation"><div class="sidebar-intro"><span class="eyebrow">THE PYTHON DESKTOP TOOLKIT</span><p>Ideas into interfaces.</p></div><nav><div class="nav-group"><p>Start here</p><a href="index.html">Overview</a><a href="getting-started.html">Installation &amp; first window</a><a href="concepts.html">Core concepts</a><a href="examples.html">Examples &amp; recipes</a></div><div class="nav-group"><p>Build interfaces</p><a href="api.html">Practical API guide</a><a href="design-accessibility.html">Design &amp; accessibility</a><a href="composition.html">Views &amp; navigation</a><a href="tabs.html">Document tabs</a><a href="motion.html">Animation &amp; motion</a><a href="settings-toolbars.html">Settings, icons &amp; toolbars</a></div><div class="nav-group"><p>Work with data</p><a href="data-windows.html">Models, tables &amp; trees</a><a href="paging.html">Background paging</a><a href="columns.html">Column layout &amp; CSV</a><a href="professional.html">Cells, charts, docks &amp; undo</a></div><div class="nav-group"><p>Application workflows</p><a href="application-guide.html">Application structure</a><a href="tasks-errors.html">Tasks &amp; error handling</a><a href="commands.html">Commands &amp; shortcuts</a><a href="context-menus.html">Context menus</a><a href="closing.html">Unsaved work &amp; closing</a></div><div class="nav-group"><p>Reference &amp; delivery</p><a href="reference.html">Component reference</a><a href="production-readiness.html" class="active" aria-current="page">Production readiness</a><a href="license.html">Author &amp; license</a><a href="gallery.html">Visual gallery</a><a href="distribution.html">Debian distribution</a><a href="documentation.html">Offline HTML &amp; downloads</a><a href="testing.html">Testing &amp; validation</a><a href="troubleshooting.html">Troubleshooting</a><a href="compatibility.html">Compatibility &amp; limits</a><a href="architecture.html">Internal architecture</a></div></nav><div class="sidebar-footer"><span class="status-dot"></span> Offline ready · Experimental API</div></aside>
+<div class="page-content"><main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html">Documentation</a><span aria-hidden="true">/</span><span>Reference &amp; delivery</span></div>
+<article><h1 id="production-readiness-and-release-gates">Production readiness and release gates<a class="headerlink" href="#production-readiness-and-release-gates" title="Permanent link">¶</a></h1>
+<p>Aurora UI <strong>1.0.0rc4</strong> is a release candidate, not an approved stable release. The candidate makes release checks reproducible and records limits explicitly. A configured workflow or a generated report is not proof that an external platform check ran.</p>
+<h2 id="ownership-and-licensing">Ownership and licensing<a class="headerlink" href="#ownership-and-licensing" title="Permanent link">¶</a></h2>
+<p>Author and maintainer: <strong>Manuel Rosa</strong>, <strong>manuelsilvarosa@gmail.com</strong>. Project code, examples and documentation are licensed under <strong>GPL-3.0-only</strong>; see the complete LICENSE and COPYRIGHT files in the repository/distribution. Third-party dependencies retain their own licenses.</p>
+<h2 id="target-matrix">Target matrix<a class="headerlink" href="#target-matrix" title="Permanent link">¶</a></h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Target</th>
+<th>Local evidence</th>
+<th>Required before stable support</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Debian, Python 3.13, Qt 6.8.2, offscreen/software</td>
+<td>Automated suite and scale/keyboard probes</td>
+<td>Maintain a green repeatable gate</td>
+</tr>
+<tr>
+<td>X11/xcb and display scales 1–2</td>
+<td>Probe implemented; local Xvfb cannot bind sockets in this session</td>
+<td>Run the probe in a permitted X11/Xvfb environment</td>
+</tr>
+<tr>
+<td>Wayland</td>
+<td>Headless Weston runner implemented; Weston unavailable locally</td>
+<td>Install the qt6-wayland platform plugin and run on Weston and an actual target desktop compositor</td>
+</tr>
+<tr>
+<td>Python 3.10/3.13, Qt 6.8.3 and current compatible Qt</td>
+<td>CI matrix prepared</td>
+<td>Execute on a configured CI runner and resolve failures</td>
+</tr>
+<tr>
+<td>Windows/macOS</td>
+<td>No supported-release evidence</td>
+<td>Outside the first stable support declaration</td>
+</tr>
+</tbody>
+</table></div>
+<p>The local offscreen probe covers both themes at 1, 1.25, 1.5 and 2 device scale factors. It checks text input, Tab/Space activation, a native accessible input name and chart keyboard activation. It does not establish physical multi-monitor or screen-reader behavior.</p>
+<h2 id="required-stable-release-gates">Required stable-release gates<a class="headerlink" href="#required-stable-release-gates" title="Permanent link">¶</a></h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Evidence or command</th>
+<th>Status at preparation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Functional behavior</td>
+<td><code>python -m pytest -q</code></td>
+<td>Executed locally; retain the final report</td>
+</tr>
+<tr>
+<td>Lint/format</td>
+<td>Ruff check and format check</td>
+<td>Executed locally</td>
+</tr>
+<tr>
+<td>Python security patterns</td>
+<td>Bandit over <code>src/</code></td>
+<td>Executed locally, including the optional source-only reference</td>
+</tr>
+<tr>
+<td>Secret patterns</td>
+<td><code>python tools/check_secrets.py</code></td>
+<td>Repository scan; not a credential-safety certification</td>
+</tr>
+<tr>
+<td>Dependency vulnerabilities</td>
+<td>pip-audit with reachable advisory service</td>
+<td>Blocked locally: tool unavailable/network restricted</td>
+</tr>
+<tr>
+<td>API compatibility</td>
+<td>Deterministic <code>tools/api_contract.py</code> snapshot</td>
+<td>Cross-process stability regression test</td>
+</tr>
+<tr>
+<td>Consumer typing</td>
+<td>Valid and intentionally invalid Pyright examples</td>
+<td>Executed with the system interpreter; Qt typing coverage depends on installed stubs</td>
+</tr>
+<tr>
+<td>Offline documentation</td>
+<td>Build, link/fragment checks, downloadable recipe smoke checks</td>
+<td>Executed locally</td>
+</tr>
+<tr>
+<td>Visual regression</td>
+<td>Environment-matched reviewed light/dark baselines</td>
+<td>Compare with <code>tools/visual_regression.py</code>; mismatches require review</td>
+</tr>
+<tr>
+<td>Repeated native lifetimes</td>
+<td><code>tools/stress.py</code></td>
+<td>Bounded test, not prolonged real-user usage</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td><code>tools/benchmark.py</code></td>
+<td>Measurements recorded; no universal throughput guarantee</td>
+</tr>
+<tr>
+<td>Package install/reinstall/purge</td>
+<td><code>tools/deb_lifecycle.py</code> in disposable Debian container</td>
+<td>RC1 installation, upgrade, removal and reinstallation confirmed by the maintainer on the existing Debian host; clean-ISO validation deferred until the AçorOS builder is ready</td>
+</tr>
+<tr>
+<td>Real prior-release upgrade</td>
+<td>Same tool with <code>--previous previous-release.deb</code></td>
+<td>Requires the actual previous artifact and disposable target</td>
+</tr>
+<tr>
+<td>Keyboard/assistive technology</td>
+<td>Target desktop and screen reader</td>
+<td>Manual sign-off required</td>
+</tr>
+<tr>
+<td>CI execution</td>
+<td>Repository CI workflow</td>
+<td>Requires enabled Actions and a trusted registered runner</td>
+</tr>
+<tr>
+<td>Remote source and documentation deployment</td>
+<td>GitHub Actions Pages deployment</td>
+<td>Verify the workflow succeeds and the online portal matches the current API</td>
+</tr>
+</tbody>
+</table></div>
+<p>Statuses must be updated from actual evidence. Do not mark the release stable while a required gate is unavailable or failing. Prefer a narrower explicit supported matrix to an untested broad claim.</p>
+<h2 id="run-quality-checks">Run quality checks<a class="headerlink" href="#run-quality-checks" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements-docs.txt<span class="w"> </span>-r<span class="w"> </span>requirements-quality.txt
+python<span class="w"> </span>tools/quality.py<span class="w"> </span>--tests
+</code></pre></div>
+
+<p>The runner writes <code>artifacts/quality/checks.json</code> and per-check logs. Missing tools/advisory access are blockers, not green checks. For a nonstandard Ruff location, set <code>AURORA_RUFF_BIN</code> to its executable. <code>release_approved</code> remains false because manual/platform gates require separate recorded sign-off.</p>
+<h2 id="performance-and-memory">Performance and memory<a class="headerlink" href="#performance-and-memory" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code>python<span class="w"> </span>tools/benchmark.py<span class="w"> </span>--rows<span class="w"> </span><span class="m">100000</span><span class="w"> </span>--iterations<span class="w"> </span><span class="m">3</span>
+python<span class="w"> </span>tools/benchmark.py<span class="w"> </span>--rows<span class="w"> </span><span class="m">100000</span><span class="w"> </span>--iterations<span class="w"> </span><span class="m">1</span><span class="w"> </span>--trace-memory<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output<span class="w"> </span>artifacts/quality/benchmarks-instrumented.json
+python<span class="w"> </span>tools/stress.py<span class="w"> </span>--iterations<span class="w"> </span><span class="m">100</span><span class="w"> </span>--rows<span class="w"> </span><span class="m">10000</span>
+</code></pre></div>
+
+<p>Allocation tracing changes timing significantly. Compare only matching workloads, instrumentation modes, platforms and hardware. Plain timing runs record process peak RSS; tracing runs additionally record Python allocation peaks. Native Qt allocations are not fully represented by tracemalloc.</p>
+<p>The bounded stress tool repeatedly creates/disposes applications, filters/sorts/edits models and adds/removes native fragments. A post-warmup RSS budget is configurable; success does not prove the absence of leaks in every workflow. Keep real-user soak testing as a separate gate.</p>
+<p>For large or remote datasets, perform global filtering/sorting in the data provider and page the results. Local model operations remain synchronous and can block the UI on large datasets.</p>
+<h2 id="clean-debian-lifecycle">Clean Debian lifecycle<a class="headerlink" href="#clean-debian-lifecycle" title="Permanent link">¶</a></h2>
+<p>Use an isolated disposable Docker container, never your workstation:</p>
+<div class="codehilite"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-e<span class="w"> </span><span class="nv">AURORA_DISPOSABLE_CONTAINER</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-v<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$PWD</span><span class="s2">:/source:ro&quot;</span><span class="w"> </span>-w<span class="w"> </span>/source<span class="w"> </span>debian:13<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">&#39;apt-get update &amp;&amp; apt-get install -y python3 &amp;&amp; python3 tools/deb_lifecycle.py --package /source/dist/aurora-ui-studio_1.0.0~rc4_all.deb --previous /source/dist/aurora-ui-studio_0.15.0_all.deb&#39;</span>
+</code></pre></div>
+
+<p>Provide real artifact paths. Without <code>--previous</code>, the tool tests install/reinstall/purge and explicitly reports upgrade as not run. The environment flag/root/container checks are safeguards, not permission to use a valuable existing container. Docker must be available and the host must allow the daemon connection; it is not usable in this session.</p>
+<h2 id="api-and-maintenance-policy">API and maintenance policy<a class="headerlink" href="#api-and-maintenance-policy" title="Permanent link">¶</a></h2>
+<p>The release candidate can still receive reviewed breaking fixes. Before 1.0 stable, finalize the exported surface and record any migration requirements. After stable approval, target semantic versioning: backward-compatible fixes in patch releases, compatible additions in minor releases, and incompatible changes in a major release with migration notes. Internal modules, <code>_</code> names and direct native Qt integration are not covered by the same portability promise.</p>
+<p>There is no current contractual support period or response-time SLA. Report vulnerabilities privately using SECURITY.md and ordinary defects through the Codeberg issue tracker.</p>
+<h2 id="online-documentation">Online documentation<a class="headerlink" href="#online-documentation" title="Permanent link">¶</a></h2>
+<p>GitHub Pages deployment is handled by <code>.github/workflows/docs-pages.yml</code>. The repository must have <strong>Settings → Pages → Build and deployment → Source</strong> set to <strong>GitHub Actions</strong>. The workflow build and deployment result, rather than a local artifact or a successful push, is the evidence that the site is live.</p></article><nav class="page-pager" aria-label="Adjacent pages"><a href="reference.html"><span>Previous</span><strong>Component reference </strong></a><a href="license.html"><span>Next</span><strong>Author &amp; license →</strong></a></nav><footer class="article-footer"><span>© 2026 Manuel Rosa · Aurora UI 1.0.0rc4</span><a href="license.html">GPL-3.0-only</a><a href="_sources/production-readiness.md" download>Markdown source</a></footer></main>
+<aside class="page-toc" aria-label="On this page"><p>ON THIS PAGE</p><div class="toc">
+<ul>
+<li><a href="#ownership-and-licensing">Ownership and licensing</a></li>
+<li><a href="#target-matrix">Target matrix</a></li>
+<li><a href="#required-stable-release-gates">Required stable-release gates</a></li>
+<li><a href="#run-quality-checks">Run quality checks</a></li>
+<li><a href="#performance-and-memory">Performance and memory</a></li>
+<li><a href="#clean-debian-lifecycle">Clean Debian lifecycle</a></li>
+<li><a href="#api-and-maintenance-policy">API and maintenance policy</a></li>
+<li><a href="#online-documentation">Online documentation</a></li>
+</ul>
+</div>
+<div class="toc-note"><span class="status-dot"></span><strong>Built for your next idea.</strong><span>Python at the surface.<br>Qt Quick underneath.</span></div></aside></div></div>
+<dialog id="search-dialog" aria-labelledby="search-title"><div class="search-heading"><h2 id="search-title">Search the documentation</h2><button class="close-search icon-button" aria-label="Close search">×</button></div><label class="sr-only" for="search-input">Search by component, topic or method</label><input id="search-input" type="search" autocomplete="off" placeholder="Try DataTable, validation, background tasks…"><p id="search-status" role="status" aria-live="polite">Type to search guides, components and examples.</p><div id="search-results"></div><div class="search-footer">↑ ↓ Navigate <span>Enter Open</span><span>Esc Close</span></div></dialog>
+<script src="assets/search-index.js"></script><script src="assets/app.js" data-root="." defer></script></body></html>
