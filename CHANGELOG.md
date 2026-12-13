@@ -26,7 +26,7 @@
 - Shared contrast-aware button states, larger-text table layout and chart text scaling.
 - Faster built-in numeric model sorting/filtering, retaining custom Qt model behavior.
 - Container lifecycle and platform probes, bounded stress tests and benchmark instrumentation modes.
-- Forgejo CI workflow, security/contribution policies and documentation publication preparation.
+- CI workflow, security/contribution policies and documentation publication preparation.
 - This is a prerelease; unexecuted platform, vulnerability and deployment gates remain explicit blockers.
 
 ## 0.15.0

@@ -13,7 +13,7 @@ Author and maintainer: **Manuel Rosa**, **manuelsilvarosa@gmail.com**. Project c
 | Debian, Python 3.13, Qt 6.8.2, offscreen/software | Automated suite and scale/keyboard probes | Maintain a green repeatable gate |
 | X11/xcb and display scales 1–2 | Probe implemented; local Xvfb cannot bind sockets in this session | Run the probe in a permitted X11/Xvfb environment |
 | Wayland | Headless Weston runner implemented; Weston unavailable locally | Install the qt6-wayland platform plugin and run on Weston and an actual target desktop compositor |
-| Python 3.10/3.13, Qt 6.8.3 and current compatible Qt | Forgejo matrix prepared | Execute on a configured CI runner and resolve failures |
+| Python 3.10/3.13, Qt 6.8.3 and current compatible Qt | CI matrix prepared | Execute on a configured CI runner and resolve failures |
 | Windows/macOS | No supported-release evidence | Outside the first stable support declaration |
 
 The local offscreen probe covers both themes at 1, 1.25, 1.5 and 2 device scale factors. It checks text input, Tab/Space activation, a native accessible input name and chart keyboard activation. It does not establish physical multi-monitor or screen-reader behavior.
@@ -36,7 +36,7 @@ The local offscreen probe covers both themes at 1, 1.25, 1.5 and 2 device scale 
 | Package install/reinstall/purge | `tools/deb_lifecycle.py` in disposable Debian container | RC1 installation, upgrade, removal and reinstallation confirmed by the maintainer on the existing Debian host; clean-ISO validation deferred until the AçorOS builder is ready |
 | Real prior-release upgrade | Same tool with `--previous previous-release.deb` | Requires the actual previous artifact and disposable target |
 | Keyboard/assistive technology | Target desktop and screen reader | Manual sign-off required |
-| CI execution | `.forgejo/workflows/quality.yml` | Requires repository Actions and a trusted registered runner |
+| CI execution | Repository CI workflow | Requires enabled Actions and a trusted registered runner |
 | Remote source and documentation deployment | Verified push/deployment result | Main and pages branches pushed; online documentation confirmed by the maintainer |
 
 Statuses must be updated from actual evidence. Do not mark the release stable while a required gate is unavailable or failing. Prefer a narrower explicit supported matrix to an untested broad claim.
