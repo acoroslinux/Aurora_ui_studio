@@ -61,7 +61,7 @@ Defaults below include inherited component state. Values are read from the curre
 | `scale` | `1.0` | Nonnegative visual scale; it does not change layout allocation. |
 | `text_scale` | `1.0` | Global text scale from 0.75 through 2.5. |
 | `theme` | `"dark"` | dark or light. |
-| `title` | `"Aurora UI"` | Window, page, panel or chart title. |
+| `title` | `"Aurora UI Studio"` | Window, page, panel or chart title. |
 | `width` | `1200` | Preferred width in Qt logical pixels. |
 
 ## Events

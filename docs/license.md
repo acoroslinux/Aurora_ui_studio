@@ -1,6 +1,6 @@
 # Author and license
 
-**Aurora UI** is authored and maintained by **Manuel Rosa**.
+**Aurora UI Studio for Qt Quick** is authored and maintained by **Manuel Rosa**.
 
 Contact: **manuelsilvarosa@gmail.com**.
 

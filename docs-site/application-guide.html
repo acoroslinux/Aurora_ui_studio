@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Build a standalone application ¶ An Aurora application should depend on the installed library, own its data and configuration, and remain understandable without the Aurora developm"><meta name="color-scheme" content="dark light">
-<title>Application structure · Aurora UI</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<title>Application structure · Aurora UI Studio</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/highlight.css">
 <script src="assets/theme.js"></script></head>
 <body class="article-page"><a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar"><button class="menu-toggle icon-button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">☰</button>
-<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">A</span><span>Aurora<span class="brand-ui"> UI</span></span><span class="docs-label">Docs</span></a>
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">A</span><span>Aurora<span class="brand-ui"> UI Studio</span></span><span class="docs-label">Docs</span></a>
 <span class="version">v1.0.0rc4<span class="version-dot" aria-hidden="true"></span></span>
 <button class="search-trigger" aria-haspopup="dialog"><span aria-hidden="true">⌕</span><span>Search documentation…</span><kbd>Ctrl K</kbd></button>
 <button class="theme-toggle icon-button" aria-label="Switch color theme" title="Switch color theme">◐</button><a class="header-start" href="getting-started.html">Get started</a></header>
@@ -93,10 +93,10 @@
 <p>Do not bypass guards with direct <code>QGuiApplication.quit()</code>. <code>App.dispose()</code> is permanent cleanup, not a user-facing close request.</p>
 <h2 id="keep-dependencies-explicit">Keep dependencies explicit<a class="headerlink" href="#keep-dependencies-explicit" title="Permanent link">¶</a></h2>
 <p>Record the Python version, Aurora version and any additional packages in the application's README/package metadata. For system-installed Aurora, <code>/usr/bin/python3</code> normally imports from <code>/usr/lib/python3/dist-packages</code>. If a virtual environment must reuse these packages, create it with <code>--system-site-packages</code>.</p>
-<p>The source project is currently named <code>aurora-ui-prototype</code> in Python metadata; the import is <code>aurora_ui</code>, and the Debian package is <code>aurora-ui-studio</code>. These names are different intentionally in the current experimental release.</p>
+<p>Install the Python distribution as <code>aurora-ui-studio</code>; import its API as <code>aurora_ui</code>. The product is <strong>Aurora UI Studio for Qt Quick</strong>, distinguishing it from other projects that use the shorter Aurora UI name.</p>
 <h2 id="shipping-your-application">Shipping your application<a class="headerlink" href="#shipping-your-application" title="Permanent link">¶</a></h2>
 <p>Aurora's <code>.deb</code> installs the library and its demonstration tools. Your application needs its own name, executable, desktop entry, dependencies and resources. Adapt the packaging pattern rather than distributing the Aurora showcase as your product. The optional inventory reference application is not a runtime dependency and is excluded from the Aurora packages.</p>
-<p>Review the generated package contents, run it from outside the source directory and test install/upgrade behavior in a disposable target system. See <a href="distribution.html">distribution</a>, <a href="testing.html">testing</a> and <a href="compatibility.html">compatibility</a>.</p></article><nav class="page-pager" aria-label="Adjacent pages"><a href="professional.html"><span>Previous</span><strong>Cells, charts, docks &amp; undo </strong></a><a href="tasks-errors.html"><span>Next</span><strong>Tasks &amp; error handling →</strong></a></nav><footer class="article-footer"><span>© 2026 Manuel Rosa · Aurora UI 1.0.0rc4</span><a href="license.html">GPL-3.0-only</a><a href="_sources/application-guide.md" download>Markdown source</a></footer></main>
+<p>Review the generated package contents, run it from outside the source directory and test install/upgrade behavior in a disposable target system. See <a href="distribution.html">distribution</a>, <a href="testing.html">testing</a> and <a href="compatibility.html">compatibility</a>.</p></article><nav class="page-pager" aria-label="Adjacent pages"><a href="professional.html"><span>Previous</span><strong>Cells, charts, docks &amp; undo </strong></a><a href="tasks-errors.html"><span>Next</span><strong>Tasks &amp; error handling →</strong></a></nav><footer class="article-footer"><span>© 2026 Manuel Rosa · Aurora UI Studio 1.0.0rc4</span><a href="license.html">GPL-3.0-only</a><a href="_sources/application-guide.md" download>Markdown source</a></footer></main>
 <aside class="page-toc" aria-label="On this page"><p>ON THIS PAGE</p><div class="toc">
 <ul>
 <li><a href="#suggested-structure">Suggested structure</a></li>

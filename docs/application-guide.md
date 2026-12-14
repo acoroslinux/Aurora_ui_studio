@@ -79,7 +79,7 @@ Do not bypass guards with direct `QGuiApplication.quit()`. `App.dispose()` is pe
 
 Record the Python version, Aurora version and any additional packages in the application's README/package metadata. For system-installed Aurora, `/usr/bin/python3` normally imports from `/usr/lib/python3/dist-packages`. If a virtual environment must reuse these packages, create it with `--system-site-packages`.
 
-The source project is currently named `aurora-ui-prototype` in Python metadata; the import is `aurora_ui`, and the Debian package is `aurora-ui-studio`. These names are different intentionally in the current experimental release.
+Install the Python distribution as `aurora-ui-studio`; import its API as `aurora_ui`. The product is **Aurora UI Studio for Qt Quick**, distinguishing it from other projects that use the shorter Aurora UI name.
 
 ## Shipping your application
 

@@ -37,7 +37,7 @@ python -m pip install -e .
 python -c "import aurora_ui as ui; print(ui.__version__)"
 ```
 
-This installs Python dependencies declared in `pyproject.toml`. Linux still needs suitable Qt platform/system libraries and a graphical session. This project does not currently document a published PyPI release: `pip install aurora-ui` is not a supported installation instruction.
+This installs Python dependencies declared in `pyproject.toml`. Linux still needs suitable Qt platform/system libraries and a graphical session. The intended PyPI distribution name is `aurora-ui-studio`, but this release candidate has not been published there yet. Do not use `pip install aurora-ui`: that name belongs to a different project.
 
 A normal virtual environment cannot see apt-installed PySide6 or Aurora. To reuse the Debian packages:
 

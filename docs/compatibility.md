@@ -1,6 +1,6 @@
 # Compatibility and current limits
 
-Aurora UI **1.0.0rc4** is experimental. This guide states implemented boundaries so that applications can choose appropriate designs.
+Aurora UI Studio **1.0.0rc4** is experimental. This guide states implemented boundaries so that applications can choose appropriate designs.
 
 ## Runtime and platforms
 

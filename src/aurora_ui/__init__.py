@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # Copyright (C) 2026 Manuel Rosa <manuelsilvarosa@gmail.com>
-"""Aurora UI — Python API, Qt Quick rendering, no Tkinter dependency."""
+"""Aurora UI Studio — Python API for Qt Quick, with generated QML."""
 
 from .core import App, Component
 from .composition import View

@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Getting started ¶ Build your first Aurora window, then run it from its own project directory. Aurora applications are Python programs; the documentation website is only a reference"><meta name="color-scheme" content="dark light">
-<title>Installation &amp; first window · Aurora UI</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<title>Installation &amp; first window · Aurora UI Studio</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/highlight.css">
 <script src="assets/theme.js"></script></head>
 <body class="article-page"><a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar"><button class="menu-toggle icon-button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">☰</button>
-<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">A</span><span>Aurora<span class="brand-ui"> UI</span></span><span class="docs-label">Docs</span></a>
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">A</span><span>Aurora<span class="brand-ui"> UI Studio</span></span><span class="docs-label">Docs</span></a>
 <span class="version">v1.0.0rc4<span class="version-dot" aria-hidden="true"></span></span>
 <button class="search-trigger" aria-haspopup="dialog"><span aria-hidden="true">⌕</span><span>Search documentation…</span><kbd>Ctrl K</kbd></button>
 <button class="theme-toggle icon-button" aria-label="Switch color theme" title="Switch color theme">◐</button><a class="header-start" href="getting-started.html">Get started</a></header>
@@ -59,7 +59,7 @@ python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </sp
 python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;import aurora_ui as ui; print(ui.__version__)&quot;</span>
 </code></pre></div>
 
-<p>This installs Python dependencies declared in <code>pyproject.toml</code>. Linux still needs suitable Qt platform/system libraries and a graphical session. This project does not currently document a published PyPI release: <code>pip install aurora-ui</code> is not a supported installation instruction.</p>
+<p>This installs Python dependencies declared in <code>pyproject.toml</code>. Linux still needs suitable Qt platform/system libraries and a graphical session. The intended PyPI distribution name is <code>aurora-ui-studio</code>, but this release candidate has not been published there yet. Do not use <code>pip install aurora-ui</code>: that name belongs to a different project.</p>
 <p>A normal virtual environment cannot see apt-installed PySide6 or Aurora. To reuse the Debian packages:</p>
 <div class="codehilite"><pre><span></span><code>/usr/bin/python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>--system-site-packages<span class="w"> </span>.venv
 .<span class="w"> </span>.venv/bin/activate
@@ -115,7 +115,7 @@ python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;i
 
 <p>Smoke mode verifies construction and rendering, and does not replace interacting with the controls. Appearance preferences are disabled in recipe smoke mode.</p>
 <h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">¶</a></h2>
-<p>Learn <a href="concepts.html">core concepts</a>, work through the <a href="examples.html">recipes</a>, or copy the existing starter in <code>templates/aurora-app/</code> for a project with its own context and reference documents. Check the starter's declared API version against your installed library before using newer features.</p></article><nav class="page-pager" aria-label="Adjacent pages"><a href="index.html"><span>Previous</span><strong>Overview </strong></a><a href="concepts.html"><span>Next</span><strong>Core concepts →</strong></a></nav><footer class="article-footer"><span>© 2026 Manuel Rosa · Aurora UI 1.0.0rc4</span><a href="license.html">GPL-3.0-only</a><a href="_sources/getting-started.md" download>Markdown source</a></footer></main>
+<p>Learn <a href="concepts.html">core concepts</a>, work through the <a href="examples.html">recipes</a>, or copy the existing starter in <code>templates/aurora-app/</code> for a project with its own context and reference documents. Check the starter's declared API version against your installed library before using newer features.</p></article><nav class="page-pager" aria-label="Adjacent pages"><a href="index.html"><span>Previous</span><strong>Overview </strong></a><a href="concepts.html"><span>Next</span><strong>Core concepts →</strong></a></nav><footer class="article-footer"><span>© 2026 Manuel Rosa · Aurora UI Studio 1.0.0rc4</span><a href="license.html">GPL-3.0-only</a><a href="_sources/getting-started.md" download>Markdown source</a></footer></main>
 <aside class="page-toc" aria-label="On this page"><p>ON THIS PAGE</p><div class="toc">
 <ul>
 <li><a href="#choose-an-installation">Choose an installation</a><ul>

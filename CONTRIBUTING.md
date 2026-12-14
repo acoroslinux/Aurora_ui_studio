@@ -1,6 +1,6 @@
 # Contributing
 
-Aurora UI is authored by Manuel Rosa and licensed under GPL-3.0-only. Contributions must be compatible with that license. Keep code, interface text, errors and documentation in English.
+Aurora UI Studio for Qt Quick is authored by Manuel Rosa and licensed under GPL-3.0-only. Contributions must be compatible with that license. Keep code, interface text, errors and documentation in English.
 
 ## Development setup
 

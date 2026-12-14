@@ -490,7 +490,7 @@ class App(Component):
     kind = "app"
     events = ("close_request",)
     defaults = {
-        "title": "Aurora UI",
+        "title": "Aurora UI Studio",
         "width": 1200,
         "height": 820,
         "min_width": 760,

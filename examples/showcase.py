@@ -1204,7 +1204,7 @@ def create_app(settings_path=None):
             project_error = ui.Text("", color="#ed718b", size=12)
             ui.Button("Create project", on_click=lambda: create_named_project())
         about_dialog = ui.Dialog(
-            title="Aurora UI",
+            title="Aurora UI Studio",
             message=f"Python API independent of Tkinter.\nQt Quick renders the interface.\nRelease candidate {ui.__version__}.",
             accept_text="Close",
             cancel_text="",

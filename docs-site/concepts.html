@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Core concepts ¶ Aurora keeps a Python component tree and compiles its visual representation to Qt Quick. Component state stays live after the window has been built. Ownership and v"><meta name="color-scheme" content="dark light">
-<title>Core concepts · Aurora UI</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<title>Core concepts · Aurora UI Studio</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/highlight.css">
 <script src="assets/theme.js"></script></head>
 <body class="article-page"><a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar"><button class="menu-toggle icon-button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">☰</button>
-<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">A</span><span>Aurora<span class="brand-ui"> UI</span></span><span class="docs-label">Docs</span></a>
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">A</span><span>Aurora<span class="brand-ui"> UI Studio</span></span><span class="docs-label">Docs</span></a>
 <span class="version">v1.0.0rc4<span class="version-dot" aria-hidden="true"></span></span>
 <button class="search-trigger" aria-haspopup="dialog"><span aria-hidden="true">⌕</span><span>Search documentation…</span><kbd>Ctrl K</kbd></button>
 <button class="theme-toggle icon-button" aria-label="Switch color theme" title="Switch color theme">◐</button><a class="header-start" href="getting-started.html">Get started</a></header>
@@ -108,7 +108,7 @@
 <h2 id="threads-and-lifecycle">Threads and lifecycle<a class="headerlink" href="#threads-and-lifecycle" title="Permanent link">¶</a></h2>
 <p>Construct and mutate components/models on the UI thread. Run blocking work using <code>app.run_task()</code> and apply results in its success/error callbacks. For another worker thread, schedule an update with <code>app.call_soon()</code>.</p>
 <p><code>build()</code> creates Qt objects without starting the main event loop. <code>.native</code> is available after successful mounting. <code>run()</code> owns the ordinary event-loop/disposal cycle. For an externally managed Qt event loop, call <code>dispose()</code> explicitly on the UI thread. Disposal is permanent; create a new App rather than rebuilding a disposed instance.</p>
-<p>Callback exceptions reach <code>sys.excepthook</code> and <code>callbackFailed</code>. Applications should handle expected errors close to the operation and present a useful recovery action. See <a href="tasks-errors.html">tasks and failures</a>.</p></article><nav class="page-pager" aria-label="Adjacent pages"><a href="getting-started.html"><span>Previous</span><strong>Installation &amp; first window </strong></a><a href="examples.html"><span>Next</span><strong>Examples &amp; recipes →</strong></a></nav><footer class="article-footer"><span>© 2026 Manuel Rosa · Aurora UI 1.0.0rc4</span><a href="license.html">GPL-3.0-only</a><a href="_sources/concepts.md" download>Markdown source</a></footer></main>
+<p>Callback exceptions reach <code>sys.excepthook</code> and <code>callbackFailed</code>. Applications should handle expected errors close to the operation and present a useful recovery action. See <a href="tasks-errors.html">tasks and failures</a>.</p></article><nav class="page-pager" aria-label="Adjacent pages"><a href="getting-started.html"><span>Previous</span><strong>Installation &amp; first window </strong></a><a href="examples.html"><span>Next</span><strong>Examples &amp; recipes →</strong></a></nav><footer class="article-footer"><span>© 2026 Manuel Rosa · Aurora UI Studio 1.0.0rc4</span><a href="license.html">GPL-3.0-only</a><a href="_sources/concepts.md" download>Markdown source</a></footer></main>
 <aside class="page-toc" aria-label="On this page"><p>ON THIS PAGE</p><div class="toc">
 <ul>
 <li><a href="#ownership-and-visual-structure">Ownership and visual structure</a></li>

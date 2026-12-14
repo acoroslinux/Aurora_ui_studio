@@ -343,18 +343,18 @@ def shell(page, body, toc, version, pages):
     return f'''<!doctype html>
 <html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{escape(description, quote=True)}"><meta name="color-scheme" content="dark light">
-<title>{escape(page.title)} · Aurora UI</title><link rel="icon" href="{link("assets/favicon.svg")}" type="image/svg+xml">
+<title>{escape(page.title)} · Aurora UI Studio</title><link rel="icon" href="{link("assets/favicon.svg")}" type="image/svg+xml">
 <link rel="stylesheet" href="{link("assets/style.css")}"><link rel="stylesheet" href="{link("assets/highlight.css")}">
 <script src="{link("assets/theme.js")}"></script></head>
 <body class="{"home-page" if page.path == "index" else "article-page"}"><a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar"><button class="menu-toggle icon-button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">☰</button>
-<a class="brand" href="{link("index.html")}"><span class="brand-mark" aria-hidden="true">A</span><span>Aurora<span class="brand-ui"> UI</span></span><span class="docs-label">Docs</span></a>
+<a class="brand" href="{link("index.html")}"><span class="brand-mark" aria-hidden="true">A</span><span>Aurora<span class="brand-ui"> UI Studio</span></span><span class="docs-label">Docs</span></a>
 <span class="version">v{version}<span class="version-dot" aria-hidden="true"></span></span>
 <button class="search-trigger" aria-haspopup="dialog"><span aria-hidden="true">⌕</span><span>Search documentation…</span><kbd>Ctrl K</kbd></button>
 <button class="theme-toggle icon-button" aria-label="Switch color theme" title="Switch color theme">◐</button><a class="header-start" href="{link("getting-started.html")}">Get started</a></header>
 <div class="layout"><aside id="sidebar" class="sidebar" aria-label="Documentation navigation"><div class="sidebar-intro"><span class="eyebrow">THE PYTHON DESKTOP TOOLKIT</span><p>Ideas into interfaces.</p></div><nav>{"".join(sidebar)}</nav><div class="sidebar-footer"><span class="status-dot"></span> Offline ready · Experimental API</div></aside>
 <div class="page-content"><main id="main" tabindex="-1"><div class="breadcrumb"><a href="{link("index.html")}">Documentation</a><span aria-hidden="true">/</span><span>{escape(page.section)}</span></div>
-<article>{body}</article><nav class="page-pager" aria-label="Adjacent pages">{pager}</nav><footer class="article-footer"><span>© 2026 Manuel Rosa · Aurora UI {version}</span><a href="{link("license.html")}">GPL-3.0-only</a><a href="{link("_sources/" + page.path + ".md")}" download>Markdown source</a></footer></main>
+<article>{body}</article><nav class="page-pager" aria-label="Adjacent pages">{pager}</nav><footer class="article-footer"><span>© 2026 Manuel Rosa · Aurora UI Studio {version}</span><a href="{link("license.html")}">GPL-3.0-only</a><a href="{link("_sources/" + page.path + ".md")}" download>Markdown source</a></footer></main>
 <aside class="page-toc" aria-label="On this page"><p>ON THIS PAGE</p>{toc}<div class="toc-note"><span class="status-dot"></span><strong>Built for your next idea.</strong><span>Python at the surface.<br>Qt Quick underneath.</span></div></aside></div></div>
 <dialog id="search-dialog" aria-labelledby="search-title"><div class="search-heading"><h2 id="search-title">Search the documentation</h2><button class="close-search icon-button" aria-label="Close search">×</button></div><label class="sr-only" for="search-input">Search by component, topic or method</label><input id="search-input" type="search" autocomplete="off" placeholder="Try DataTable, validation, background tasks…"><p id="search-status" role="status" aria-live="polite">Type to search guides, components and examples.</p><div id="search-results"></div><div class="search-footer">↑ ↓ Navigate <span>Enter Open</span><span>Esc Close</span></div></dialog>
 <script src="{link("assets/search-index.js")}"></script><script src="{link("assets/app.js")}" data-root="{link(".")}" defer></script></body></html>'''

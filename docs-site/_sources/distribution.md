@@ -56,4 +56,4 @@ dpkg-deb --contents dist/aurora-ui-studio_1.0.0~rc4_all.deb
 
 `tests/test_distribution.py` builds/extracts a real package into a temporary directory and runs both launchers with `--smoke-test`, offscreen Qt and system modules. Smoke mode builds/closes without writing preferences. This verifies extracted launchers rather than an apt installation or a machine without Qt. The package depends on system Qt; it is not a self-contained executable bundling Qt.
 
-Normal pip/uv installation of the library remains available through `pyproject.toml`. For your own application, adapt package metadata, launcher and resources in `packaging/` and `tools/build_deb.py`.
+The Python project distribution is named `aurora-ui-studio`; its import package remains `aurora_ui`. The current release candidate is not yet published on PyPI. For your own application, adapt package metadata, launcher and resources in `packaging/` and `tools/build_deb.py`.

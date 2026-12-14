@@ -1,6 +1,6 @@
 # Production readiness and release gates
 
-Aurora UI **1.0.0rc4** is a release candidate, not an approved stable release. The candidate makes release checks reproducible and records limits explicitly. A configured workflow or a generated report is not proof that an external platform check ran.
+Aurora UI Studio **1.0.0rc4** is a release candidate, not an approved stable release. The candidate makes release checks reproducible and records limits explicitly. A configured workflow or a generated report is not proof that an external platform check ran.
 
 ## Ownership and licensing
 

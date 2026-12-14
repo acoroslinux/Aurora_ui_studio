@@ -3,9 +3,9 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "aurora-ui-prototype"
+name = "aurora-ui-studio"
 version = "1.0.0rc4"
-description = "A Python API for Qt Quick interfaces, independent of Tkinter"
+description = "Aurora UI Studio: a Python API for Qt Quick desktop interfaces"
 readme = "README.md"
 license = "GPL-3.0-only"
 license-files = ["LICENSE", "COPYRIGHT"]
@@ -32,6 +32,7 @@ aurora_ui = ["py.typed", "*.pyi"]
 [project.urls]
 Source = "https://github.com/acoroslinux/Aurora_ui_studio"
 Issues = "https://github.com/acoroslinux/Aurora_ui_studio/issues"
+Documentation = "https://acoroslinux.github.io/Aurora_ui_studio/"
 
 [tool.ruff]
 target-version = "py310"

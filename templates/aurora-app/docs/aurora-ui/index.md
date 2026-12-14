@@ -1,6 +1,6 @@
-# Build your next desktop application.
+# Aurora UI Studio for Qt Quick
 
-A clear Python API. A modern Qt Quick interface. One place to learn both.
+A Python-first API for modern Qt Quick desktop interfaces. Aurora generates the QML; you build your application in Python.
 
 <div class="hero-actions"><a class="primary-link" href="getting-started.md">Start building</a><a class="secondary-link" href="examples.md">Explore the examples</a></div>
 
@@ -8,7 +8,7 @@ A clear Python API. A modern Qt Quick interface. One place to learn both.
 
 ## A small API. A real desktop interface.
 
-Aurora UI is a Python library independent of Tkinter. Qt Quick renders the interface; Aurora builds the QML internally. You write Python components and callbacks, without needing HTML, CSS or QML for your application.
+Aurora UI Studio is a Python library for Qt Quick, independent of Tkinter. It generates QML internally, so you compose desktop interfaces with Python components and callbacks, without writing HTML, CSS or QML in your application.
 
 ```python
 import aurora_ui as ui

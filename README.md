@@ -1,6 +1,6 @@
-# Aurora UI · release candidate 1.0.0rc4
+# Aurora UI Studio for Qt Quick · release candidate 1.0.0rc4
 
-A Python library independent of Tkinter, with its own API and Qt Quick as its graphics engine. **Aurora is a provisional name.** Applications are written in Python; the library generates QML internally. The interface, built-in messages, examples and documentation are in English.
+Aurora UI Studio for Qt Quick is an experimental Python toolkit for modern desktop interfaces. You build with Python components and callbacks; the library generates QML internally. It is independent of Tkinter, and its built-in interface, examples and documentation are in English.
 
 ## Run on Debian
 
