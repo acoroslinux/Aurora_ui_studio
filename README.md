@@ -36,6 +36,16 @@ python examples/showcase.py
 
 A normal virtual environment does not see Python packages installed by apt. Install `python3-venv` on Debian if the `venv` module is unavailable.
 
+## Install from PyPI
+
+The published package is named `aurora-ui-studio`; the Python import remains `aurora_ui`. This `1.0.0rc4` release is a pre-release, so pip needs the `--pre` option:
+
+```bash
+python -m pip install --pre aurora-ui-studio
+```
+
+Then import `aurora_ui` in your application. On Linux, run it from a graphical desktop session with Qt Quick support.
+
 ## Example
 
 ```python

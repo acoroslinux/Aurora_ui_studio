@@ -9,7 +9,7 @@ Use one of these paths. Keep the Python interpreter consistent between installin
 | Installation | Best for | Run with |
 | --- | --- | --- |
 | Debian `.deb` | System Qt packages and a ready-to-use library | `/usr/bin/python3` |
-| pip in a virtual environment | An isolated Python project | The activated environment's `python` |
+| PyPI in a virtual environment | An isolated Python project | The activated environment's `python` |
 | Editable source checkout | Developing Aurora itself | The environment where Aurora is installed |
 
 ### Debian package
@@ -26,7 +26,20 @@ Run the install command from the Aurora repository or adjust the path to your do
 
 The API does not require the inventory application. It is excluded from the package.
 
-### Python virtual environment
+### Install from PyPI
+
+Create and activate an environment, then install the pre-release package:
+
+```bash
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install --pre aurora-ui-studio
+python -c "import aurora_ui as ui; print(ui.__version__)"
+```
+
+The distribution name is `aurora-ui-studio`; the import name is `aurora_ui`. The `--pre` option is required while the published version is a release candidate. On Linux, run the application in a graphical session with Qt Quick support. Do not use `pip install aurora-ui`: that name belongs to a different project.
+
+### Install from a source checkout
 
 From the Aurora source checkout:
 
@@ -37,7 +50,7 @@ python -m pip install -e .
 python -c "import aurora_ui as ui; print(ui.__version__)"
 ```
 
-This installs Python dependencies declared in `pyproject.toml`. Linux still needs suitable Qt platform/system libraries and a graphical session. The intended PyPI distribution name is `aurora-ui-studio`, but this release candidate has not been published there yet. Do not use `pip install aurora-ui`: that name belongs to a different project.
+This installs Python dependencies declared in `pyproject.toml`. Linux still needs suitable Qt platform/system libraries and a graphical session.
 
 A normal virtual environment cannot see apt-installed PySide6 or Aurora. To reuse the Debian packages:
 

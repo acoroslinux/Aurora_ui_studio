@@ -31,7 +31,7 @@
 <td><code>/usr/bin/python3</code></td>
 </tr>
 <tr>
-<td>pip in a virtual environment</td>
+<td>PyPI in a virtual environment</td>
 <td>An isolated Python project</td>
 <td>The activated environment's <code>python</code></td>
 </tr>
@@ -51,7 +51,16 @@ aurora-ui-studio
 
 <p>Run the install command from the Aurora repository or adjust the path to your downloaded <code>.deb</code>. Your repositories must provide PySide6/Qt 6.8 or later. See <a href="distribution.html">distribution</a> for the dependency list, package contents and build requirements.</p>
 <p>The API does not require the inventory application. It is excluded from the package.</p>
-<h3 id="python-virtual-environment">Python virtual environment<a class="headerlink" href="#python-virtual-environment" title="Permanent link">¶</a></h3>
+<h3 id="install-from-pypi">Install from PyPI<a class="headerlink" href="#install-from-pypi" title="Permanent link">¶</a></h3>
+<p>Create and activate an environment, then install the pre-release package:</p>
+<div class="codehilite"><pre><span></span><code>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+.<span class="w"> </span>.venv/bin/activate
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--pre<span class="w"> </span>aurora-ui-studio
+python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;import aurora_ui as ui; print(ui.__version__)&quot;</span>
+</code></pre></div>
+
+<p>The distribution name is <code>aurora-ui-studio</code>; the import name is <code>aurora_ui</code>. The <code>--pre</code> option is required while the published version is a release candidate. On Linux, run the application in a graphical session with Qt Quick support. Do not use <code>pip install aurora-ui</code>: that name belongs to a different project.</p>
+<h3 id="install-from-a-source-checkout">Install from a source checkout<a class="headerlink" href="#install-from-a-source-checkout" title="Permanent link">¶</a></h3>
 <p>From the Aurora source checkout:</p>
 <div class="codehilite"><pre><span></span><code>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
 .<span class="w"> </span>.venv/bin/activate
@@ -59,7 +68,7 @@ python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </sp
 python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;import aurora_ui as ui; print(ui.__version__)&quot;</span>
 </code></pre></div>
 
-<p>This installs Python dependencies declared in <code>pyproject.toml</code>. Linux still needs suitable Qt platform/system libraries and a graphical session. The intended PyPI distribution name is <code>aurora-ui-studio</code>, but this release candidate has not been published there yet. Do not use <code>pip install aurora-ui</code>: that name belongs to a different project.</p>
+<p>This installs Python dependencies declared in <code>pyproject.toml</code>. Linux still needs suitable Qt platform/system libraries and a graphical session.</p>
 <p>A normal virtual environment cannot see apt-installed PySide6 or Aurora. To reuse the Debian packages:</p>
 <div class="codehilite"><pre><span></span><code>/usr/bin/python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>--system-site-packages<span class="w"> </span>.venv
 .<span class="w"> </span>.venv/bin/activate
@@ -120,7 +129,8 @@ python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;i
 <ul>
 <li><a href="#choose-an-installation">Choose an installation</a><ul>
 <li><a href="#debian-package">Debian package</a></li>
-<li><a href="#python-virtual-environment">Python virtual environment</a></li>
+<li><a href="#install-from-pypi">Install from PyPI</a></li>
+<li><a href="#install-from-a-source-checkout">Install from a source checkout</a></li>
 </ul>
 </li>
 <li><a href="#create-a-separate-project">Create a separate project</a></li>
