@@ -81,7 +81,7 @@ Provide real artifact paths. Without `--previous`, the tool tests install/reinst
 
 The release candidate can still receive reviewed breaking fixes. Before 1.0 stable, finalize the exported surface and record any migration requirements. After stable approval, target semantic versioning: backward-compatible fixes in patch releases, compatible additions in minor releases, and incompatible changes in a major release with migration notes. Internal modules, `_` names and direct native Qt integration are not covered by the same portability promise.
 
-There is no current contractual support period or response-time SLA. Report vulnerabilities privately using SECURITY.md and ordinary defects through the Codeberg issue tracker.
+There is no current contractual support period or response-time SLA. Report vulnerabilities privately using SECURITY.md and ordinary defects through the [GitHub issue tracker](https://github.com/acoroslinux/Aurora_ui_studio/issues).
 
 ## Online documentation
 

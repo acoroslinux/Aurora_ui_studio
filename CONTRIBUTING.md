@@ -24,7 +24,7 @@ For Debian's system Python, use an environment with `--system-site-packages` if 
 
 After editing the public API, regenerate stubs with `tools/generate_stubs.py` and validate consumer examples. Do not invent return types: align annotations with actual behavior. Maintain `.get()` defensive copies, atomic validation, source-coordinate table behavior and UI-thread ownership.
 
-The Codeberg project already contains a placeholder Initial commit. The first implementation commit should preserve that history and include the reviewed project files, not reset or force-push it.
+The project history is established on GitHub. Submit changes through a pull request against `main`; do not reset or force-push the shared branch.
 
 ## Releases
 

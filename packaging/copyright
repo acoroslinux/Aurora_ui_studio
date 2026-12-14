@@ -1,7 +1,7 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: Aurora UI
 Upstream-Contact: Manuel Rosa <manuelsilvarosa@gmail.com>
-Source: https://codeberg.org/manuelr1/aurora-ui-studio
+Source: https://github.com/acoroslinux/Aurora_ui_studio
 
 Files: *
 Copyright: 2026 Manuel Rosa <manuelsilvarosa@gmail.com>

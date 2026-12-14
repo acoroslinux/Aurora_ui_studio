@@ -30,8 +30,8 @@ markers = ["debian: verifies Debian package build and system-Python launchers"]
 aurora_ui = ["py.typed", "*.pyi"]
 
 [project.urls]
-Source = "https://codeberg.org/manuelr1/aurora-ui-studio"
-Issues = "https://codeberg.org/manuelr1/aurora-ui-studio/issues"
+Source = "https://github.com/acoroslinux/Aurora_ui_studio"
+Issues = "https://github.com/acoroslinux/Aurora_ui_studio/issues"
 
 [tool.ruff]
 target-version = "py310"
