@@ -7,8 +7,8 @@ SOURCE_DIR=$(pwd)
 case "$(uname -s)" in
     FreeBSD)
         sudo pkg update -f
-        sudo pkg install -y python311 py311-pip py311-setuptools py311-pyside6
-        PYTHON=python3.11
+        sudo pkg install -y python312 py312-pip py312-setuptools py312-pyside6
+        PYTHON=python3.12
         ;;
     OpenBSD)
         sudo pkg_add -I python%3.14 py3-pip py3-setuptools pyside6
