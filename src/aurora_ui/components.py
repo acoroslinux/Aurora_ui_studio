@@ -250,7 +250,7 @@ class Input(Component):
     defaults = {
         "text": "",
         "placeholder": "",
-        "password": False,
+        "password": False,  # nosec B105 -- a boolean UI property default, not a credential.
         "read_only": False,
         "required": False,
         "pattern": "",

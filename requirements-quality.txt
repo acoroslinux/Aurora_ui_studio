@@ -6,3 +6,4 @@ pylint>=3.3,<4
 pyright>=1.1.405,<2
 pip-audit>=2.9,<3
 build>=1.2,<2
+setuptools>=77,<90

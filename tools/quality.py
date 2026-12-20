@@ -15,6 +15,15 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def executable(name):
+    """Find tools in the active interpreter's environment even if it is not activated."""
+    scripts = "Scripts" if os.name == "nt" else "bin"
+    candidate = Path(sys.prefix) / scripts / name
+    if candidate.is_file():
+        return str(candidate)
+    return shutil.which(name)
+
+
 def run_checks(*, tests=False, output=None):
     output = Path(output or ROOT / "artifacts/quality")
     output.mkdir(parents=True, exist_ok=True)
@@ -47,7 +56,7 @@ def run_checks(*, tests=False, output=None):
         checks.append(dict(name=name, status="blocked", reason=reason))
         print(f"{name}: blocked ({reason})", flush=True)
 
-    ruff = os.environ.get("AURORA_RUFF_BIN") or shutil.which("ruff")
+    ruff = os.environ.get("AURORA_RUFF_BIN") or executable("ruff")
     if ruff:
         execute("lint", [ruff, "check", "src", "tools", "examples", "tests"])
         execute("format", [ruff, "format", "--check", "--exclude", "*.pyi", "src", "tools", "examples", "tests"])
@@ -77,7 +86,7 @@ def run_checks(*, tests=False, output=None):
         blocked("pylint", "Install Pylint from requirements-quality.txt")
     execute("secrets", [sys.executable, "tools/check_secrets.py"])
     execute("api-contract", [sys.executable, "tools/api_contract.py"])
-    pyright = shutil.which("pyright")
+    pyright = executable("pyright")
     if pyright:
         execute("typing-valid", [pyright, "--pythonpath", sys.executable, "--outputjson"])
         invalid = execute(
@@ -101,8 +110,9 @@ def run_checks(*, tests=False, output=None):
                 checks[-1]["status"] = "failed"
     else:
         blocked("typing", "Install Pyright from requirements-quality.txt")
-    execute("docs-build", [sys.executable, "tools/build_docs.py"])
-    execute("docs-links", [sys.executable, "tools/check_docs.py"])
+    docs_output = output / "docs"
+    execute("docs-build", [sys.executable, "tools/build_docs.py", "--output", str(docs_output)])
+    execute("docs-links", [sys.executable, "tools/check_docs.py", "--output", str(docs_output)])
     if tests:
         execute("tests", [sys.executable, "-m", "pytest", "-q"], timeout=900)
     else:

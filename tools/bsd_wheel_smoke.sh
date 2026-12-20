@@ -11,8 +11,8 @@ case "$(uname -s)" in
         PYTHON=python3.11
         ;;
     OpenBSD)
-        sudo pkg_add -I python%3.13 py3-pip py3-setuptools pyside6
-        PYTHON=python3.13
+        sudo pkg_add -I python%3.14 py3-pip py3-setuptools pyside6
+        PYTHON=python3.14
         ;;
     *)
         echo "Unsupported BSD smoke-test system: $(uname -s)" >&2
