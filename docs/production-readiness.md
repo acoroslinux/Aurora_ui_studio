@@ -1,88 +1,69 @@
 # Production readiness and release gates
 
-Aurora UI Studio **1.0.0rc4** is a release candidate, not an approved stable release. The candidate makes release checks reproducible and records limits explicitly. A configured workflow or a generated report is not proof that an external platform check ran.
+Aurora UI Studio **1.0.0** is the stable release. This page records the checks completed for the release and the boundaries that remain. A report produced locally does not prove that a remote GitHub Actions run or PyPI upload succeeded; those are verified separately after publishing.
 
 ## Ownership and licensing
 
-Author and maintainer: **Manuel Rosa**, **manuelsilvarosa@gmail.com**. Project code, examples and documentation are licensed under **GPL-3.0-only**; see the complete LICENSE and COPYRIGHT files in the repository/distribution. Third-party dependencies retain their own licenses.
+Author and maintainer: **Manuel Rosa**, **manuelsilvarosa@gmail.com**. Project code, examples and documentation are licensed under **GPL-3.0-only**; see LICENSE and COPYRIGHT. Third-party dependencies retain their own licenses.
 
-## Target matrix
+## Validated Linux targets
 
-| Target | Local evidence | Required before stable support |
-| --- | --- | --- |
-| Debian, Python 3.13, Qt 6.8.2, offscreen/software | Automated suite and scale/keyboard probes | Maintain a green repeatable gate |
-| X11/xcb and display scales 1–2 | Probe implemented; local Xvfb cannot bind sockets in this session | Run the probe in a permitted X11/Xvfb environment |
-| Wayland | Headless Weston runner implemented; Weston unavailable locally | Install the qt6-wayland platform plugin and run on Weston and an actual target desktop compositor |
-| Python 3.10/3.13, Qt 6.8.3 and current compatible Qt | CI matrix prepared | Execute on a configured CI runner and resolve failures |
-| Windows/macOS | No supported-release evidence | Outside the first stable support declaration |
+| Target | Evidence |
+| --- | --- |
+| Debian 13, Python 3.13, Qt/PySide6 6.8.2 | Full functional suite, visual regression, scale/keyboard probes, X11/XCB under Xvfb, and Wayland with headless Weston |
+| Debian 12 and Ubuntu 24.04 | Installed PyPI wheel and created/closed a Qt Quick window in disposable containers |
+| Arch Linux and Fedora | Installed PyPI wheel and created/closed a Qt Quick window in disposable containers |
+| openSUSE Tumbleweed and Void Linux glibc | Installed PyPI wheel and created/closed a Qt Quick window in disposable containers |
 
-The local offscreen probe covers both themes at 1, 1.25, 1.5 and 2 device scale factors. It checks text input, Tab/Space activation, a native accessible input name and chart keyboard activation. It does not establish physical multi-monitor or screen-reader behavior.
+Cross-distribution checks are headless smoke tests, not complete desktop qualification. Native runtime package names for each tested distribution are listed in [Linux distribution and installation](distribution.md). Void musl, physical Wayland/X11 desktops, Windows and macOS are outside the validated scope. The PyPI PySide6 binary wheels tested here target glibc.
 
-## Required stable-release gates
+FreeBSD and OpenBSD probes are configured in a separate workflow using each operating system's native PySide6 package. They are experimental until that workflow has completed successfully. These BSD jobs do not gate PyPI publication because they do not use the published Linux PySide6 wheel.
 
-| Gate | Evidence or command | Status at preparation |
-| --- | --- | --- |
-| Functional behavior | `python -m pytest -q` | Executed locally; retain the final report |
-| Lint/format | Ruff check and format check | Executed locally |
-| Python security patterns | Bandit over `src/` | Executed locally, including the optional source-only reference |
-| Secret patterns | `python tools/check_secrets.py` | Repository scan; not a credential-safety certification |
-| Dependency vulnerabilities | pip-audit with reachable advisory service | Blocked locally: tool unavailable/network restricted |
-| API compatibility | Deterministic `tools/api_contract.py` snapshot | Cross-process stability regression test |
-| Consumer typing | Valid and intentionally invalid Pyright examples | Executed with the system interpreter; Qt typing coverage depends on installed stubs |
-| Offline documentation | Build, link/fragment checks, downloadable recipe smoke checks | Executed locally |
-| Visual regression | Environment-matched reviewed light/dark baselines | Compare with `tools/visual_regression.py`; mismatches require review |
-| Repeated native lifetimes | `tools/stress.py` | Bounded test, not prolonged real-user usage |
-| Performance | `tools/benchmark.py` | Measurements recorded; no universal throughput guarantee |
-| Package install/reinstall/purge | `tools/deb_lifecycle.py` in disposable Debian container | RC1 installation, upgrade, removal and reinstallation confirmed by the maintainer on the existing Debian host; clean-ISO validation deferred until the AçorOS builder is ready |
-| Real prior-release upgrade | Same tool with `--previous previous-release.deb` | Requires the actual previous artifact and disposable target |
-| Keyboard/assistive technology | Target desktop and screen reader | Manual sign-off required |
-| CI execution | Repository CI workflow | Requires enabled Actions and a trusted registered runner |
-| Remote source and documentation deployment | GitHub Actions Pages deployment | Verify the workflow succeeds and the online portal matches the current API |
+The Debian 13 UI probe covers both themes at scales 1, 1.25, 1.5 and 2. It checks text input, Tab/Space activation, a native accessible input name and chart keyboard activation. It does not certify screen-reader conformance, physical multi-monitor behavior or every compositor.
 
-Statuses must be updated from actual evidence. Do not mark the release stable while a required gate is unavailable or failing. Prefer a narrower explicit supported matrix to an untested broad claim.
+## Completed release checks
 
-## Run quality checks
+The release preparation ran the following checks against this source tree:
+
+| Gate | Result |
+| --- | --- |
+| Functional suite | 197 tests passed |
+| Ruff lint and formatting | Passed with the project-pinned Ruff version |
+| Pylint | Passed with errors-only checks and Qt stub false positives disabled |
+| Bandit | Passed; no findings in the source scan |
+| Dependency audit | `pip-audit` found no known vulnerabilities in project dependencies |
+| API contract and typing examples | Passed |
+| Offline documentation build and link checks | Passed |
+| Light/dark visual regression | Passed, zero changed pixels against reviewed baselines |
+| Bounded native lifetime stress | Passed 100 iterations with 10,000 rows |
+| Performance benchmark | Completed for 100,000 rows; results are environment-specific |
+| X11/XCB and Wayland probes | Passed in the Debian 13 headless environments described above |
+| PyPI wheel smoke tests | Passed in Debian 12, Ubuntu 24.04, Arch, Fedora, openSUSE Tumbleweed and Void glibc |
+| Debian package lifecycle | Passed install, 0.15.0 → 1.0.0 upgrade, reinstall and purge in disposable Debian 13 |
+
+These are bounded checks, not a guarantee of zero defects or universal performance. Dependency audits do not cover the host distribution's native libraries; install their security updates through the distribution.
+
+## Reproduce quality checks
 
 ```bash
 python -m pip install -r requirements-docs.txt -r requirements-quality.txt
 python tools/quality.py --tests
 ```
 
-The runner writes `artifacts/quality/checks.json` and per-check logs. Missing tools/advisory access are blockers, not green checks. For a nonstandard Ruff location, set `AURORA_RUFF_BIN` to its executable. `release_approved` remains false because manual/platform gates require separate recorded sign-off.
+The runner writes `artifacts/quality/checks.json` and per-check logs. Its `release_approved` field remains false because remote publication and manual assistive-technology/platform checks are separate. A missing tool or advisory service is not a pass.
 
-## Performance and memory
+## Package lifecycle
 
-```bash
-python tools/benchmark.py --rows 100000 --iterations 3
-python tools/benchmark.py --rows 100000 --iterations 1 --trace-memory \
-  --output artifacts/quality/benchmarks-instrumented.json
-python tools/stress.py --iterations 100 --rows 10000
-```
+The Debian package is a system integration package for Debian's Python and Qt packaging. It is not a self-contained executable. The PyPI wheel installs Python dependencies, including PySide6, but still depends on compatible system graphics/font libraries. See [distribution instructions](distribution.md) for native package names and the cross-distro smoke test scope.
 
-Allocation tracing changes timing significantly. Compare only matching workloads, instrumentation modes, platforms and hardware. Plain timing runs record process peak RSS; tracing runs additionally record Python allocation peaks. Native Qt allocations are not fully represented by tracemalloc.
-
-The bounded stress tool repeatedly creates/disposes applications, filters/sorts/edits models and adds/removes native fragments. A post-warmup RSS budget is configurable; success does not prove the absence of leaks in every workflow. Keep real-user soak testing as a separate gate.
-
-For large or remote datasets, perform global filtering/sorting in the data provider and page the results. Local model operations remain synchronous and can block the UI on large datasets.
-
-## Clean Debian lifecycle
-
-Use an isolated disposable Docker container, never your workstation:
-
-```bash
-docker run --rm -e AURORA_DISPOSABLE_CONTAINER=1 \
-  -v "$PWD:/source:ro" -w /source debian:13 \
-  sh -c 'apt-get update && apt-get install -y python3 && python3 tools/deb_lifecycle.py --package /source/dist/aurora-ui-studio_1.0.0~rc4_all.deb --previous /source/dist/aurora-ui-studio_0.15.0_all.deb'
-```
-
-Provide real artifact paths. Without `--previous`, the tool tests install/reinstall/purge and explicitly reports upgrade as not run. The environment flag/root/container checks are safeguards, not permission to use a valuable existing container. Docker must be available and the host must allow the daemon connection; it is not usable in this session.
+Before deploying an application, test installation and removal on a disposable clean target, then test on the actual desktop/compositor and assistive technology used by its audience. Keep backups for application data and define your application's own database migrations.
 
 ## API and maintenance policy
 
-The release candidate can still receive reviewed breaking fixes. Before 1.0 stable, finalize the exported surface and record any migration requirements. After stable approval, target semantic versioning: backward-compatible fixes in patch releases, compatible additions in minor releases, and incompatible changes in a major release with migration notes. Internal modules, `_` names and direct native Qt integration are not covered by the same portability promise.
+Public names in `aurora_ui.__all__` and their documented signatures are the supported API. In the 1.x series, compatible additions and fixes are expected; breaking changes require a major version and migration notes. Internal modules, `_` names, undocumented members and direct Qt objects accessed through `.native` are implementation- or platform-specific.
 
-There is no current contractual support period or response-time SLA. Report vulnerabilities privately using SECURITY.md and ordinary defects through the [GitHub issue tracker](https://github.com/acoroslinux/Aurora_ui_studio/issues).
+There is no contractual support period or response-time SLA. Report security issues privately using SECURITY.md and ordinary defects through the [GitHub issue tracker](https://github.com/acoroslinux/Aurora_ui_studio/issues).
 
 ## Online documentation
 
-GitHub Pages deployment is handled by `.github/workflows/docs-pages.yml`. The repository must have **Settings → Pages → Build and deployment → Source** set to **GitHub Actions**. The workflow build and deployment result, rather than a local artifact or a successful push, is the evidence that the site is live.
+GitHub Pages deployment is handled by `.github/workflows/docs-pages.yml`. The repository must have **Settings → Pages → Build and deployment → Source** set to **GitHub Actions**. Confirm that deployment workflow after publishing; a local build or successful Git push alone does not establish that the site is live.

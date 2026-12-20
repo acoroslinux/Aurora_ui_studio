@@ -1,0 +1,43 @@
+name: BSD compatibility smoke tests
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bsd-wheel-smoke:
+    name: PySide6 smoke (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: FreeBSD 15.0
+            operating_system: freebsd
+            version: "15.0"
+          - name: OpenBSD 8.0
+            operating_system: openbsd
+            version: "8.0"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Start BSD virtual machine
+        uses: cross-platform-actions/action@v1
+        with:
+          operating_system: ${{ matrix.operating_system }}
+          version: ${{ matrix.version }}
+          architecture: x86-64
+          shell: sh
+          environment_variables: QT_QPA_PLATFORM
+      - name: Install native PySide6 and smoke test Aurora
+        shell: cpa.sh {0}
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: sh tools/bsd_wheel_smoke.sh

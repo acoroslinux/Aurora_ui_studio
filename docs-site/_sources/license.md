@@ -18,4 +18,4 @@ Python, Qt, PySide6 and other third-party tools retain their own licenses. Auror
 
 ## Release status and support
 
-The current release is a candidate for validation. It does not include a contractual support SLA or a claim of production certification. See [production readiness](production-readiness.md) and the repository's SECURITY.md for verification gates and vulnerability reporting.
+The current release is stable 1.0.0. It does not include a contractual support SLA or certification across every operating system and desktop. See [production readiness](production-readiness.md) and the repository's SECURITY.md for validated scope and vulnerability reporting.

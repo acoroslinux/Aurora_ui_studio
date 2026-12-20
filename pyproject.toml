@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aurora-ui-studio"
-version = "1.0.0rc4"
+version = "1.0.0"
 description = "Aurora UI Studio: a Python API for Qt Quick desktop interfaces"
 readme = "README.md"
 license = "GPL-3.0-only"
 license-files = ["LICENSE", "COPYRIGHT"]
 authors = [{name = "Manuel Rosa", email = "manuelsilvarosa@gmail.com"}]
-classifiers = ["Development Status :: 4 - Beta", "Programming Language :: Python :: 3", "Operating System :: POSIX :: Linux"]
+classifiers = ["Development Status :: 5 - Production/Stable", "Programming Language :: Python :: 3", "Operating System :: POSIX :: Linux"]
 requires-python = ">=3.10"
 dependencies = ["PySide6>=6.8,<7", "typing-extensions>=4.8"]
 

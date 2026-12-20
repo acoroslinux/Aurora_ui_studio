@@ -1,6 +1,6 @@
 # Aurora application starter
 
-A standalone project for the system-installed Aurora UI 1.0.0rc4 API. It does not depend on the original library checkout or its conversation history.
+A standalone project for the system-installed Aurora UI 1.0.0 API. It does not depend on the original library checkout or its conversation history.
 
 ## Run
 
@@ -26,4 +26,4 @@ Use English for the application interface, messages and documentation. No applic
 
 The bundled [API reference](docs/aurora-ui/api.md) and [professional features guide](docs/aurora-ui/professional.md) cover the available controls and their contracts. Other guides in that directory cover data, paging, navigation, settings, closing and distribution. The system installation also provides documentation under `/usr/share/doc/aurora-ui-studio/` and examples under `/usr/share/aurora-ui/examples/`.
 
-The exported starter archive also includes the offline HTML portal under `docs/aurora-ui/html/index.html`. The installed portal opens with `aurora-ui-studio --docs`. The candidate remains a prerelease; consult the production readiness guide.
+The exported starter archive also includes the offline HTML portal under `docs/aurora-ui/html/index.html`. The installed portal opens with `aurora-ui-studio --docs`. Consult the production readiness guide for the validated platform scope.

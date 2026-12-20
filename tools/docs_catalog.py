@@ -49,7 +49,7 @@ NAVIGATION = [
             ("production-readiness", "Production readiness"),
             ("license", "Author & license"),
             ("gallery", "Visual gallery"),
-            ("distribution", "Debian distribution"),
+            ("distribution", "Linux and BSD distribution"),
             ("documentation", "Offline HTML & downloads"),
             ("testing", "Testing & validation"),
             ("troubleshooting", "Troubleshooting"),

@@ -59,6 +59,22 @@ def run_checks(*, tests=False, output=None):
         )
     else:
         blocked("bandit", "Install Bandit from requirements-quality.txt")
+    if importlib.util.find_spec("pylint"):
+        execute(
+            "pylint",
+            [
+                sys.executable,
+                "-m",
+                "pylint",
+                "--errors-only",
+                "--ignore-patterns",
+                r".*\.pyi$",
+                "--disable=no-name-in-module,no-member,not-an-iterable",
+                "src/aurora_ui",
+            ],
+        )
+    else:
+        blocked("pylint", "Install Pylint from requirements-quality.txt")
     execute("secrets", [sys.executable, "tools/check_secrets.py"])
     execute("api-contract", [sys.executable, "tools/api_contract.py"])
     pyright = shutil.which("pyright")
@@ -92,11 +108,21 @@ def run_checks(*, tests=False, output=None):
     else:
         checks.append(dict(name="tests", status="not_run", reason="Use --tests for the complete release check"))
     if importlib.util.find_spec("pip_audit"):
-        # Audit the environment's Python distributions; CI uses a fresh environment.
-        # Native Debian Qt libraries additionally require distribution security updates.
+        # Audit project-resolved Python dependencies; native OS libraries require distro updates.
         execute(
             "dependency-audit",
-            [sys.executable, "-m", "pip_audit", "--format", "json", "--output", str(output / "dependencies.json")],
+            [
+                sys.executable,
+                "-m",
+                "pip_audit",
+                str(ROOT),
+                "--cache-dir",
+                str(output / "pip-audit-cache"),
+                "--format",
+                "json",
+                "--output",
+                str(output / "dependencies.json"),
+            ],
             timeout=180,
         )
     else:

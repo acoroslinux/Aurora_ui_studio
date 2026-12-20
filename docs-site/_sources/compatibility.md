@@ -1,18 +1,20 @@
 # Compatibility and current limits
 
-Aurora UI Studio **1.0.0rc4** is experimental. This guide states implemented boundaries so that applications can choose appropriate designs.
+Aurora UI Studio **1.0.0** is the first stable release. The full desktop validation target is Debian 13 x86-64 with Python 3.13 and Qt/PySide6 6.8.2. PyPI wheel smoke tests also passed in disposable containers for Debian 12, Ubuntu 24.04, Arch Linux, Fedora, openSUSE Tumbleweed and Void Linux glibc. Those checks install the wheel and create/close a headless Qt Quick window; they do not have the same coverage as Debian 13.
 
 ## Runtime and platforms
 
 Python 3.10 or later and PySide6/Qt 6.8 or later are required. Python metadata currently allows PySide6 below version 7. The Debian package requires distributions/repositories that provide the listed Qt/PySide modules.
 
-The local validation host uses Debian, Python 3.13 and Qt/PySide6 6.8.2. Offscreen/software rendering is useful for automated checks. Windows/macOS installers, every possible Qt version, physical gestures, real screen readers and all Wayland/window-manager behavior are not established by these tests. Build the platform matrix needed by your own application.
+Full UI validation covers Debian 13 x86-64 with Python 3.13 and Qt/PySide6 6.8.2 using offscreen/software rendering, X11/XCB under Xvfb, and the Wayland plugin with headless Weston. Both themes, keyboard behavior, authored accessibility names, chart keyboard use and scales 1, 1.25, 1.5 and 2 are checked. Cross-distribution smoke results and native package names are recorded in [Linux distribution and installation](distribution.md). This does not certify screen-reader conformance, physical multi-monitor behavior or every desktop compositor. Windows and macOS are outside the project scope.
+
+FreeBSD and OpenBSD probes are configured in the BSD compatibility workflow using each system's native PySide6 package. They remain unvalidated until that remote workflow completes successfully. The Linux PyPI binary wheel is not the package tested on BSD.
 
 ## API expectations
 
 Use names exported by `aurora_ui`. Internal renderer/runtime modules and `_` members are implementation details. `.native` intentionally exposes a platform/Qt-specific escape hatch; code using it needs its own compatibility testing.
 
-The repository includes `api/public.json` and `tools/api_contract.py` to detect intentional signature/default/event changes. A matching snapshot is a review aid, not a guarantee of semantic or binary compatibility. The experimental release does not promise a frozen 1.0 API.
+The repository includes `api/public.json` and `tools/api_contract.py` to detect signature/default/event changes. Names in `aurora_ui.__all__` and their documented signatures are the supported public API. Within the 1.x series, compatible additions and fixes are expected; breaking changes require a major version and migration notes. Internal modules, `_` names, undocumented members and direct Qt objects reached through `.native` are implementation- or platform-specific.
 
 ## Feature boundaries
 

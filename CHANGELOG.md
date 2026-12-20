@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.0 — stable release
+
+- First stable release of the public Python API and Qt Quick desktop toolkit.
+- Support is validated on Debian 13 x86-64 with Python 3.13 and Qt/PySide6 6.8.2.
+- PyPI wheel smoke tests also pass on Debian 12, Ubuntu 24.04, Arch, Fedora 45, openSUSE Tumbleweed and Void glibc.
+- The release checks cover offscreen, X11/XCB and headless Weston, both themes, four display scales, 197 tests, package security checks, typing, Debian install/upgrade/reinstall/purge and documentation.
+- Added experimental FreeBSD and OpenBSD native-PySide6 probes; their support status awaits successful remote workflow runs.
+- See the compatibility and production-readiness guides for platform scope and documented limits.
+
 ## 1.0.0rc4 — category icon set
 
 - Added themed outline icons for packages, internet, images, multimedia, games, development, office and utilities.

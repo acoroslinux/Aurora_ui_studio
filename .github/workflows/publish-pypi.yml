@@ -2,14 +2,82 @@ name: Publish Python package to PyPI
 
 on:
   push:
-    tags:
-      - "v*"
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
 
 permissions:
   contents: read
 
 jobs:
+  quality:
+    runs-on: ubuntu-latest
+    container: debian:13
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install Debian Qt runtime and probes
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y \
+            python3 python3-venv python3-pytest python3-markdown python3-pygments \
+            python3-pyside6.qtcore python3-pyside6.qtgui python3-pyside6.qtqml \
+            python3-pyside6.qtquick python3-pyside6.qtquickcontrols2 \
+            qml6-module-qtquick qml6-module-qtquick-controls qml6-module-qtquick-layouts \
+            qml6-module-qtquick-window qml6-module-qtquick-dialogs \
+            qml6-module-qtquick-templates qml6-module-qtqml-workerscript \
+            xvfb weston qt6-wayland
+      - name: Install release check tools
+        run: |
+          python3 -m venv --system-site-packages /tmp/aurora-quality
+          /tmp/aurora-quality/bin/python -m pip install --upgrade pip
+          /tmp/aurora-quality/bin/python -m pip install -r requirements-quality.txt -r requirements-docs.txt
+      - name: Run tests, lint, security, typing and documentation checks
+        run: /tmp/aurora-quality/bin/python tools/quality.py --tests
+      - name: Exercise X11/XCB in Xvfb
+        run: xvfb-run -a /usr/bin/python3 tools/platform_probe.py --backend xcb
+      - name: Exercise Wayland in headless Weston
+        run: /usr/bin/python3 tools/wayland_probe.py
+      - name: Compare visual baselines
+        run: /usr/bin/python3 tools/visual_regression.py
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: quality-evidence
+          path: artifacts/quality/
+          if-no-files-found: ignore
+
+  linux-wheel-smoke:
+    name: Wheel smoke (${{ matrix.distribution }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - distribution: Debian 12
+            image: debian:12
+          - distribution: Ubuntu 24.04
+            image: ubuntu:24.04
+          - distribution: Arch Linux
+            image: archlinux:latest
+          - distribution: Fedora 45
+            image: fedora:45
+          - distribution: openSUSE Tumbleweed
+            image: opensuse/tumbleweed:latest
+          - distribution: Void Linux glibc
+            image: ghcr.io/void-linux/void-glibc-full:latest
+    container:
+      image: ${{ matrix.image }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install project and create a Qt Quick window
+        run: sh tools/cross_distro_wheel_smoke.sh
+
   build:
+    if: startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -32,7 +100,8 @@ jobs:
           path: dist/*
 
   publish:
-    needs: build
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: [quality, linux-wheel-smoke, build]
     runs-on: ubuntu-latest
     environment:
       name: pypi

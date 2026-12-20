@@ -2,7 +2,7 @@
 
 ## Supported release scope
 
-Aurora UI is preparing its first stable release. The current development release is not a security-certified or generally production-approved toolkit. Supported targets and outstanding validation are recorded in `docs/production-readiness.md`.
+Aurora UI Studio 1.0.0 is a stable release validated for Debian 13 x86-64 with Python 3.13 and Qt/PySide6 6.8.2. This does not constitute a security certification. The supported target and remaining security boundaries are recorded in `docs/production-readiness.md`.
 
 ## Reporting a vulnerability
 

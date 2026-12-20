@@ -1,6 +1,6 @@
-# Aurora UI Studio for Qt Quick · release candidate 1.0.0rc4
+# Aurora UI Studio for Qt Quick · 1.0.0
 
-Aurora UI Studio for Qt Quick is an experimental Python toolkit for modern desktop interfaces. You build with Python components and callbacks; the library generates QML internally. It is independent of Tkinter, and its built-in interface, examples and documentation are in English.
+Aurora UI Studio for Qt Quick is a Python toolkit for modern desktop interfaces. You build with Python components and callbacks; the library generates QML internally. It is independent of Tkinter, and its built-in interface, examples and documentation are in English. Version 1.0.0 is validated on Debian 13 x86-64 with Python 3.13 and Qt/PySide6 6.8.2.
 
 ## Run on Debian
 
@@ -38,10 +38,10 @@ A normal virtual environment does not see Python packages installed by apt. Inst
 
 ## Install from PyPI
 
-The published package is named `aurora-ui-studio`; the Python import remains `aurora_ui`. This `1.0.0rc4` release is a pre-release, so pip needs the `--pre` option:
+The published package is named `aurora-ui-studio`; the Python import remains `aurora_ui`:
 
 ```bash
-python -m pip install --pre aurora-ui-studio
+python -m pip install aurora-ui-studio
 ```
 
 Then import `aurora_ui` in your application. On Linux, run it from a graphical desktop session with Qt Quick support.
@@ -111,7 +111,7 @@ python -m pip install -r requirements-docs.txt
 /usr/bin/python3 tools/check_docs.py
 ```
 
-Open `dist/docs/index.html`, visit the [online documentation](https://acoroslinux.github.io/Aurora_ui_studio/), or extract `dist/aurora-ui-docs-1.0.0rc4.zip`. Debian packages include the same portal at `/usr/share/doc/aurora-ui-studio/html/index.html`. No server or internet access is needed to read the local copy. See the [documentation build guide](docs/documentation.md) for complete instructions.
+Open `dist/docs/index.html`, visit the [online documentation](https://acoroslinux.github.io/Aurora_ui_studio/), or extract `dist/aurora-ui-docs-1.0.0.zip`. Debian packages include the same portal at `/usr/share/doc/aurora-ui-studio/html/index.html`. No server or internet access is needed to read the local copy. See the [documentation build guide](docs/documentation.md) for complete instructions.
 
 Nine complete programs in `examples/recipes/` cover greeting/state, validation, editable tables, background work, reusable views/routes, appearance, charts/export and paged loading. Each supports `--smoke-test` and `--screenshot`. The inventory application remains source-only and is excluded from Debian/wheel packages.
 
@@ -126,18 +126,18 @@ Nine complete programs in `examples/recipes/` cover greeting/state, validation, 
 
 With uv: `uv run pytest -q`. Previews use software rendering and do not need a monitor. Compiler-only checks also run without Qt: `python3 -m unittest discover -s tests -p test_compiler.py`.
 
-Validation uses Python 3.13 and Qt/PySide6 6.8.2 on Debian. Tests cover incremental composition, navigation, commands, menus, dialogs, coordinated closing, preferences, tasks, paging, typed/virtualized tables, filters, history, charts and docks. The distribution test builds and extracts a `.deb` and runs both launchers outside the source tree without installing the package.
+Full UI validation uses Python 3.13 and Qt/PySide6 6.8.2 on Debian 13. The functional suite covers incremental composition, navigation, commands, menus, dialogs, coordinated closing, preferences, tasks, paging, typed/virtualized tables, filters, history, charts and docks. Disposable container checks also passed a real `.deb` upgrade from 0.15.0 to 1.0.0, reinstall, launch and purge.
 
 Previews cover the showcase and workbench in light/dark themes, filtered charts and floating panels. Physical drag gestures and window-manager decorations still require verification in a graphical session.
 
 ## Current limits
 
-This remains experimental. `Table` uses an in-memory list with equal-width columns. Use `DataTable` for Qt models and row/column virtualization. `TableModel` stores all records in memory; `PagedTableModel` loads batches and retains accepted pages until `reload()`. Applications supply database/API integration.
+`Table` uses an in-memory list with equal-width columns. Use `DataTable` for Qt models and row/column virtualization. `TableModel` stores all records in memory; `PagedTableModel` loads batches and retains accepted pages until `reload()`. Applications supply database/API integration.
 
 Dynamic composition is supported in layouts and `Tabs`; declare the main application structure and menus before building the window. `Router` supports lazy factories and caching. General reparenting, multi-column trees, keyframe/path animations, and restoring maximized/fullscreen modes are not implemented. Docking uses five regions rather than arbitrary nested/tabbed dock layouts. Preferences require stable names. Bindings are one-way and must avoid cycles. `dispose()` permanently ends an `App` instance.
 
-Native dialog integration depends on the platform. Accessibility, large-scale performance and Windows/macOS distribution have not been fully audited.
+Native dialog integration depends on the platform. Accessibility has authored checks but no conformance certification. The PyPI wheel smoke test passed on Debian 12, Ubuntu 24.04, Arch, Fedora 45, openSUSE Tumbleweed and Void glibc; these checks create/close a headless Qt Quick window and do not provide full desktop validation. FreeBSD and OpenBSD probes are configured but remain unvalidated until their remote workflow succeeds. Windows and macOS are not currently in the validation plan.
 
 ## Author and license
 
-Copyright (C) 2026 **Manuel Rosa** <manuelsilvarosa@gmail.com>. Aurora UI is licensed under **GPL-3.0-only**; see [LICENSE](LICENSE) and [COPYRIGHT](COPYRIGHT). Third-party dependencies retain their own licenses. The current candidate is not approved as a stable production release; see the [production readiness gates](docs/production-readiness.md).
+Copyright (C) 2026 **Manuel Rosa** <manuelsilvarosa@gmail.com>. Aurora UI is licensed under **GPL-3.0-only**; see [LICENSE](LICENSE) and [COPYRIGHT](COPYRIGHT). Third-party dependencies retain their own licenses. See the [production readiness and validated scope](docs/production-readiness.md).

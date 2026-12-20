@@ -37,6 +37,7 @@ def main():
             os.environ,
             QT_QPA_PLATFORM="offscreen",
             QT_QUICK_BACKEND="software",
+            PYTHONDONTWRITEBYTECODE="1",
             XDG_CONFIG_HOME=str(work / "config"),
             DEBIAN_FRONTEND="noninteractive",
         )

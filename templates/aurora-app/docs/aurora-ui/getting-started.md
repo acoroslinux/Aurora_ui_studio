@@ -17,27 +17,27 @@ Use one of these paths. Keep the Python interpreter consistent between installin
 Install the package with apt so declared Qt dependencies are resolved:
 
 ```bash
-sudo apt install ./dist/aurora-ui-studio_1.0.0~rc4_all.deb
+sudo apt install ./dist/aurora-ui-studio_1.0.0_all.deb
 /usr/bin/python3 -c "import aurora_ui as ui; print(ui.__version__)"
 aurora-ui-studio
 ```
 
-Run the install command from the Aurora repository or adjust the path to your downloaded `.deb`. Your repositories must provide PySide6/Qt 6.8 or later. See [distribution](distribution.md) for the dependency list, package contents and build requirements.
+Run the install command from the Aurora repository or adjust the path to your downloaded `.deb`. Your repositories must provide PySide6/Qt 6.8 or later. See [distribution](distribution.md) for supported Linux package names, package contents and build requirements.
 
 The API does not require the inventory application. It is excluded from the package.
 
 ### Install from PyPI
 
-Create and activate an environment, then install the pre-release package:
+Create and activate an environment, then install the stable package:
 
 ```bash
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install --pre aurora-ui-studio
+python -m pip install aurora-ui-studio
 python -c "import aurora_ui as ui; print(ui.__version__)"
 ```
 
-The distribution name is `aurora-ui-studio`; the import name is `aurora_ui`. The `--pre` option is required while the published version is a release candidate. On Linux, run the application in a graphical session with Qt Quick support. Do not use `pip install aurora-ui`: that name belongs to a different project.
+The distribution name is `aurora-ui-studio`; the import name is `aurora_ui`. Linux applications need a graphical session and Qt Quick support. Debian 13 has full UI validation; Debian 12, Ubuntu 24.04, Arch, Fedora, openSUSE Tumbleweed and Void glibc passed PyPI wheel smoke tests. Native runtime package names are in [distribution](distribution.md). Do not use `pip install aurora-ui`: that name belongs to a different project.
 
 ### Install from a source checkout
 

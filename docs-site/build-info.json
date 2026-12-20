@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0rc4",
+  "version": "1.0.0",
   "pages": 108,
   "exports": [
     "Action",
