@@ -89,7 +89,7 @@ dpkg-deb<span class="w"> </span>--contents<span class="w"> </span>dist/aurora-ui
 </table></div>
 <p>For openSUSE, Arch, Fedora and Void, these checks confirm a Python wheel installation and headless Qt Quick window creation. They do not replace testing on a physical desktop session. The Debian package is a separate format and currently targets Debian's Python and Qt packaging. Void musl was not tested; the published PySide6 wheels used here target glibc (<code>manylinux_2_34_x86_64</code>), so do not assume the pip installation works on musl.</p>
 <h2 id="bsd-compatibility-probes">BSD compatibility probes<a class="headerlink" href="#bsd-compatibility-probes" title="Permanent link">¶</a></h2>
-<p>FreeBSD and OpenBSD provide native PySide6 packages, so their planned probes install Aurora into a virtual environment while exposing the system PySide6 package. They do not install the Linux PyPI PySide6 wheel. The repository workflow runs these smoke tests in BSD virtual machines:</p>
+<p>FreeBSD and OpenBSD provide native PySide6 packages, so the probes install Aurora into a virtual environment while exposing the system PySide6 package. They do not install the Linux PyPI PySide6 wheel. Both systems passed a headless Qt Quick smoke test in BSD virtual machines:</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -108,7 +108,7 @@ dpkg-deb<span class="w"> </span>--contents<span class="w"> </span>dist/aurora-ui
 </tr>
 </tbody>
 </table></div>
-<p>These are exploratory compatibility probes. Treat a BSD target as validated only after the <a href="https://github.com/acoroslinux/Aurora_ui_studio/blob/main/.github/workflows/bsd-compatibility.yml">BSD workflow</a> completes successfully. NetBSD currently has a PySide6 pkgsrc work-in-progress rather than a binary package in this test plan, so it is not included yet.</p></article><nav class="page-pager" aria-label="Adjacent pages"><a href="gallery.html"><span>Previous</span><strong>Visual gallery </strong></a><a href="documentation.html"><span>Next</span><strong>Offline HTML &amp; downloads →</strong></a></nav><footer class="article-footer"><span>© 2026 Manuel Rosa · Aurora UI Studio 1.0.0</span><a href="license.html">GPL-3.0-only</a><a href="_sources/distribution.md" download>Markdown source</a></footer></main>
+<p>These are package-installation and window-construction smoke tests, not full desktop qualification. NetBSD currently has a PySide6 pkgsrc work-in-progress rather than a binary package in this test plan, so it is not included yet.</p></article><nav class="page-pager" aria-label="Adjacent pages"><a href="gallery.html"><span>Previous</span><strong>Visual gallery </strong></a><a href="documentation.html"><span>Next</span><strong>Offline HTML &amp; downloads →</strong></a></nav><footer class="article-footer"><span>© 2026 Manuel Rosa · Aurora UI Studio 1.0.0</span><a href="license.html">GPL-3.0-only</a><a href="_sources/distribution.md" download>Markdown source</a></footer></main>
 <aside class="page-toc" aria-label="On this page"><p>ON THIS PAGE</p><div class="toc">
 <ul>
 <li><a href="#build">Build</a></li>

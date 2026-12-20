@@ -8,7 +8,7 @@ Python 3.10 or later and PySide6/Qt 6.8 or later are required. Python metadata c
 
 Full UI validation covers Debian 13 x86-64 with Python 3.13 and Qt/PySide6 6.8.2 using offscreen/software rendering, X11/XCB under Xvfb, and the Wayland plugin with headless Weston. Both themes, keyboard behavior, authored accessibility names, chart keyboard use and scales 1, 1.25, 1.5 and 2 are checked. Cross-distribution smoke results and native package names are recorded in [Linux distribution and installation](distribution.md). This does not certify screen-reader conformance, physical multi-monitor behavior or every desktop compositor. Windows and macOS are outside the project scope.
 
-FreeBSD and OpenBSD probes are configured in the BSD compatibility workflow using each system's native PySide6 package. They remain unvalidated until that remote workflow completes successfully. The Linux PyPI binary wheel is not the package tested on BSD.
+FreeBSD 15.1 and OpenBSD 8.0 passed headless Qt Quick smoke tests through each system's native PySide6 package. This verifies installation and window construction, not full desktop behavior. The Linux PyPI binary wheel is not the package tested on BSD.
 
 ## API expectations
 

@@ -74,11 +74,11 @@ For openSUSE, Arch, Fedora and Void, these checks confirm a Python wheel install
 
 ## BSD compatibility probes
 
-FreeBSD and OpenBSD provide native PySide6 packages, so their planned probes install Aurora into a virtual environment while exposing the system PySide6 package. They do not install the Linux PyPI PySide6 wheel. The repository workflow runs these smoke tests in BSD virtual machines:
+FreeBSD and OpenBSD provide native PySide6 packages, so the probes install Aurora into a virtual environment while exposing the system PySide6 package. They do not install the Linux PyPI PySide6 wheel. Both systems passed a headless Qt Quick smoke test in BSD virtual machines:
 
 | System | Native Python and PySide6 packages |
 | --- | --- |
 | FreeBSD 15.1 | `python312`, `py312-pip`, `py312-setuptools`, `py312-pyside6` |
 | OpenBSD 8 | `python%3.14`, `py3-pip`, `py3-setuptools`, `pyside6` |
 
-These are exploratory compatibility probes. Treat a BSD target as validated only after the [BSD workflow](https://github.com/acoroslinux/Aurora_ui_studio/blob/main/.github/workflows/bsd-compatibility.yml) completes successfully. NetBSD currently has a PySide6 pkgsrc work-in-progress rather than a binary package in this test plan, so it is not included yet.
+These are package-installation and window-construction smoke tests, not full desktop qualification. NetBSD currently has a PySide6 pkgsrc work-in-progress rather than a binary package in this test plan, so it is not included yet.

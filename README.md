@@ -136,7 +136,7 @@ Previews cover the showcase and workbench in light/dark themes, filtered charts 
 
 Dynamic composition is supported in layouts and `Tabs`; declare the main application structure and menus before building the window. `Router` supports lazy factories and caching. General reparenting, multi-column trees, keyframe/path animations, and restoring maximized/fullscreen modes are not implemented. Docking uses five regions rather than arbitrary nested/tabbed dock layouts. Preferences require stable names. Bindings are one-way and must avoid cycles. `dispose()` permanently ends an `App` instance.
 
-Native dialog integration depends on the platform. Accessibility has authored checks but no conformance certification. The PyPI wheel smoke test passed on Debian 12, Ubuntu 24.04, Arch, Fedora 45, openSUSE Tumbleweed and Void glibc; these checks create/close a headless Qt Quick window and do not provide full desktop validation. FreeBSD and OpenBSD probes are configured but remain unvalidated until their remote workflow succeeds. Windows and macOS are not currently in the validation plan.
+Native dialog integration depends on the platform. Accessibility has authored checks but no conformance certification. The PyPI wheel smoke test passed on Debian 12, Ubuntu 24.04, Arch, Fedora 45, openSUSE Tumbleweed and Void glibc; these checks create/close a headless Qt Quick window and do not provide full desktop validation. FreeBSD 15.1 and OpenBSD 8.0 passed equivalent smoke tests using native PySide6 packages. Windows and macOS are not currently in the validation plan.
 
 ## Author and license
 

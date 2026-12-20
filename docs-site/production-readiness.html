@@ -44,7 +44,7 @@
 </tbody>
 </table></div>
 <p>Cross-distribution checks are headless smoke tests, not complete desktop qualification. Native runtime package names for each tested distribution are listed in <a href="distribution.html">Linux distribution and installation</a>. Void musl, physical Wayland/X11 desktops, Windows and macOS are outside the validated scope. The PyPI PySide6 binary wheels tested here target glibc.</p>
-<p>FreeBSD and OpenBSD probes are configured in a separate workflow using each operating system's native PySide6 package. They are experimental until that workflow has completed successfully. These BSD jobs do not gate PyPI publication because they do not use the published Linux PySide6 wheel.</p>
+<p>FreeBSD 15.1 and OpenBSD 8.0 passed headless Qt Quick smoke tests in a separate workflow using each operating system's native PySide6 package. These BSD jobs do not gate PyPI publication because they do not use the published Linux PySide6 wheel.</p>
 <p>The Debian 13 UI probe covers both themes at scales 1, 1.25, 1.5 and 2. It checks text input, Tab/Space activation, a native accessible input name and chart keyboard activation. It does not certify screen-reader conformance, physical multi-monitor behavior or every compositor.</p>
 <h2 id="completed-release-checks">Completed release checks<a class="headerlink" href="#completed-release-checks" title="Permanent link">¶</a></h2>
 <p>The release preparation ran the following checks against this source tree:</p>
