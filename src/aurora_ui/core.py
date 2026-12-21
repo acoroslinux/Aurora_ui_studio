@@ -7,6 +7,7 @@ from __future__ import annotations
 from contextvars import ContextVar
 from copy import deepcopy
 import json
+import re
 import sys
 from typing import Callable
 
@@ -525,6 +526,7 @@ class App(Component):
         self._disposed = False
         self._closing = False
         self.engine = None
+        self._qml_components = {}
         self.qt_app = None
         from .runtime import Runtime
 
@@ -535,6 +537,60 @@ class App(Component):
         self._queued.connect(self._invoke, Qt.ConnectionType.QueuedConnection)
         if settings is not None:
             self.use_settings(settings, key=settings_key)
+
+    def register_qml_component(self, name, source, *, base_type="Item", imports=(), properties=None):
+        """Register a trusted QML component before building this App."""
+        if self._disposed:
+            raise RuntimeError("The application has already been disposed")
+        if self.engine is not None:
+            raise RuntimeError("Register QML components before App.build()")
+        if not isinstance(name, str) or not re.fullmatch(r"[A-Z][A-Za-z0-9_]*", name):
+            raise ValueError("QML component names must be QML type identifiers starting with an uppercase letter")
+        if name in self._qml_components:
+            raise ValueError(f"QML component is already registered: {name}")
+        if not isinstance(base_type, str) or not re.fullmatch(
+            r"[A-Z][A-Za-z0-9_]*(?:\.[A-Z][A-Za-z0-9_]*)*", base_type
+        ):
+            raise ValueError("base_type must be a QML type identifier")
+        if not isinstance(source, str) or not source.strip():
+            raise ValueError("QML component source must be a non-empty string")
+        if re.search(r"^\s*(?:import|pragma)\b", source, re.MULTILINE):
+            raise ValueError("QML component source is a component body; pass module names with imports=")
+        if not isinstance(imports, (tuple, list)) or not all(
+            isinstance(module, str)
+            and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_.]*(?: \d+(?:\.\d+)?)?(?: as [A-Za-z_][A-Za-z0-9_]*)?", module)
+            for module in imports
+        ):
+            raise ValueError("imports must contain QML module names, optional versions and aliases")
+        if properties is None:
+            properties = {}
+        if not isinstance(properties, dict):
+            raise TypeError("properties must be a mapping of QML property names to JSON defaults")
+        if any(
+            not isinstance(key, str)
+            or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", key)
+            or key.startswith("on_")
+            for key in properties
+        ):
+            raise ValueError("QML property names must be identifiers and cannot use the on_* callback prefix")
+        inherited_properties = Component.common | set(Component.defaults) | {
+            "activeFocus", "anchors", "children", "data", "focus", "id", "implicitHeight", "implicitWidth",
+            "objectName", "parent", "resources", "state", "x", "y", "z",
+        }
+        if properties.keys() & inherited_properties:
+            raise ValueError("Custom QML properties cannot reuse Aurora or inherited QML item properties")
+        try:
+            json.dumps(properties, allow_nan=False)
+        except (TypeError, ValueError) as error:
+            raise TypeError("QML property defaults must contain finite JSON values") from error
+        standard_imports = {"QtQuick", "AuroraUI 1.0", "QtQuick.Controls", "QtQuick.Layouts"}
+        self._qml_components[name] = {
+            "source": source.strip(),
+            "base_type": base_type,
+            "imports": tuple(module for module in imports if module not in standard_imports),
+            "properties": dict(properties),
+        }
+        return self
 
     @Property("QVariantMap", notify=designChanged)
     def design(self):
@@ -556,11 +612,16 @@ class App(Component):
         from .theme import contrast_ratio
 
         issues = []
-        interactive = {"input", "textarea", "select", "slider", "spinbox", "button", "checkbox", "switch"}
+        interactive = {
+            "input", "textarea", "select", "slider", "spinbox", "button", "iconbutton", "checkbox", "switch",
+            "listbox", "data_table", "tree", "chart", "tabs", "command_palette", "dialog", "file_dialog",
+            "folder_dialog", "color_dialog", "qml_component",
+        }
         for node in self.walk():
-            if node.kind in interactive and not any(
-                node.get(key) for key in ("accessible_name", "text", "placeholder", "name")
-            ):
+            keys = ("accessible_name",) if node.kind == "qml_component" else (
+                "accessible_name", "text", "placeholder", "title", "name", "label"
+            )
+            if node.kind in interactive and not any(node.get(key) for key in keys):
                 issues.append({"kind": "missing_name", "component": node.get("name") or node.kind})
         colors = self.themeColors
         for key in ("text", "muted", "link"):
@@ -721,6 +782,8 @@ class App(Component):
                 ancestor = ancestor.owner
             if not in_window:
                 node._native = root if node is self else root.findChild(QObject, f"node_{node._uid}")
+                if node.kind == "qml_component":
+                    node._qml_root = root.findChild(QObject, f"host_{node._uid}")
                 node._built = True
         for window in self.windows:
             window.build()

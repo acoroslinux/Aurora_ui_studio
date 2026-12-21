@@ -15,6 +15,7 @@ class PageRequest:
     offset: int
     limit: int
     query: dict
+    cursor: object = None
 
 
 @dataclass(frozen=True)
@@ -22,6 +23,7 @@ class PageResult:
     rows: list | tuple
     total: int | None = None
     has_more: bool | None = None
+    next_cursor: object = None
 
 
 def _total(value):
@@ -34,6 +36,19 @@ def _query(value):
     if not isinstance(value, dict) or any(not isinstance(key, str) for key in value):
         raise TypeError("query must be a JSON dictionary with string keys")
     return json.loads(json.dumps(value, allow_nan=False))
+
+
+def _cursor(value):
+    if value is None:
+        return None
+    try:
+        return json.loads(json.dumps(value, allow_nan=False, sort_keys=True))
+    except (TypeError, ValueError) as error:
+        raise TypeError("cursor must be a finite JSON value or None") from error
+
+
+def _cursor_key(value):
+    return json.dumps(value, allow_nan=False, sort_keys=True, separators=(",", ":"))
 
 
 class PagedTableModel(TableModel):
@@ -53,6 +68,7 @@ class PagedTableModel(TableModel):
         query=None,
         total=None,
         auto_fetch=True,
+        max_pages=None,
         types=None,
         validators=None,
     ):
@@ -67,12 +83,16 @@ class PagedTableModel(TableModel):
             raise ValueError("page_size must be an integer between 1 and 10000")
         if type(auto_fetch) is not bool:
             raise TypeError("auto_fetch must be bool")
+        if max_pages is not None and (type(max_pages) is not int or not 1 <= max_pages <= 10_000):
+            raise ValueError("max_pages must be None or an integer between 1 and 10000")
         query = _query({} if query is None else query)
         total = _total(total)
         super().__init__(columns, types=types, validators=validators, parent=app)
         self._app_ref, self._loader = weakref.ref(app), loader
-        self._page_size, self._query, self._auto_fetch = page_size, query, auto_fetch
+        self._page_size, self._query, self._auto_fetch, self._max_pages = page_size, query, auto_fetch, max_pages
+        self._loaded_count = 0
         self._total, self._has_more = total, total != 0
+        self._cursor, self._cursor_mode, self._seen_cursors = None, False, set()
         self._loading, self._paused, self._error = False, False, ""
         self._request_id, self._future = 0, None
 
@@ -89,11 +109,14 @@ class PagedTableModel(TableModel):
             "paged": True,
             "loading": self._loading,
             "paused": self._paused,
-            "loaded": len(self._rows),
+            "loaded": self._loaded_count,
+            "retained": len(self._rows),
             "total": self._total,
             "has_more": self._has_more,
+            "cursor_paged": self._cursor_mode,
             "error": self._error,
             "auto_fetch": self._auto_fetch,
+            "max_pages": self._max_pages,
         }
 
     @property
@@ -123,7 +146,7 @@ class PagedTableModel(TableModel):
         app = self._app()
         if self._loading or not self._has_more:
             return None
-        request = PageRequest(len(self._rows), self._page_size, self.query)
+        request = PageRequest(self._loaded_count, self._page_size, self.query, self._cursor)
         self._request_id += 1
         token = self._request_id
         self._loading, self._paused, self._error = True, False, ""
@@ -156,21 +179,39 @@ class PagedTableModel(TableModel):
         try:
             if isinstance(result, PageResult):
                 rows, total, more = result.rows, _total(result.total), result.has_more
+                next_cursor = _cursor(result.next_cursor)
             else:
                 rows, total, more = result, None, None
+                next_cursor = None
             if not isinstance(rows, (list, tuple)) or len(rows) > request.limit:
                 raise ValueError("The provider must return a list/tuple containing at most limit rows")
             if more is not None and type(more) is not bool:
                 raise ValueError("has_more must be bool or None")
             values = self._validate_rows(rows)
-            loaded = len(self._rows) + len(values)
+            loaded = self._loaded_count + len(values)
             total = self._total if total is None else total
             if loaded >= 2**31 or total is not None and total < loaded:
                 raise ValueError("The total is below the loaded row count or exceeds Qt limits")
+            cursor_mode = self._cursor_mode or next_cursor is not None
             if more is None:
-                more = loaded < total if total is not None else len(values) == request.limit
+                if cursor_mode:
+                    more = next_cursor is not None
+                else:
+                    more = loaded < total if total is not None else len(values) == request.limit
             if more and not values:
                 raise ValueError("An empty page cannot indicate more results")
+            if cursor_mode and more and next_cursor is None:
+                raise ValueError("A cursor page with more results must provide next_cursor")
+            if next_cursor is not None and not more:
+                raise ValueError("next_cursor requires has_more=True")
+            seen_cursors = self._seen_cursors.copy()
+            if request.cursor is not None:
+                seen_cursors.add(_cursor_key(request.cursor))
+            if next_cursor is not None:
+                next_key = _cursor_key(next_cursor)
+                if next_key in seen_cursors:
+                    raise ValueError("The provider returned a repeated cursor")
+                seen_cursors.add(next_key)
             if total is not None and more != (loaded < total):
                 raise ValueError("total and has_more are inconsistent")
             if not more and total is None:
@@ -179,10 +220,20 @@ class PagedTableModel(TableModel):
             self._failed(str(error))
             return
         self._total, self._has_more = total, more
+        self._cursor_mode, self._cursor, self._seen_cursors = cursor_mode, next_cursor, seen_cursors
+        if self._max_pages is not None:
+            capacity = self._max_pages * self._page_size
+            evict = max(0, len(self._rows) + len(values) - capacity)
+            if evict:
+                self.beginRemoveRows(QModelIndex(), 0, evict - 1)
+                del self._rows[:evict]
+                self.endRemoveRows()
         if values:
-            self.beginInsertRows(QModelIndex(), request.offset, loaded - 1)
+            first = len(self._rows)
+            self.beginInsertRows(QModelIndex(), first, first + len(values) - 1)
             self._rows.extend(values)
             self.endInsertRows()
+        self._loaded_count = loaded
         self._loading, self._future = False, None
         self.pageLoaded.emit(request.offset, len(values))
         if shiboken6.isValid(self):
@@ -213,7 +264,9 @@ class PagedTableModel(TableModel):
         self._loading = True  # Block Qt fetchMore re-entry during modelReset.
         self.beginResetModel()
         self._rows = []
+        self._loaded_count = 0
         self._query, self._total, self._has_more = query, total, total != 0
+        self._cursor, self._cursor_mode, self._seen_cursors = None, False, set()
         self._error, self._paused = "", False
         self.endResetModel()
         self._loading = False

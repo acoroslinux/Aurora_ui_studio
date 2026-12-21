@@ -23,7 +23,7 @@ Outputs:
 
 ```text
 dist/docs/index.html
-dist/aurora-ui-docs-1.0.0.zip
+dist/aurora-ui-docs-1.1.0.zip
 ```
 
 Open `dist/docs/index.html` in a browser. Alternatively serve it locally:

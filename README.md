@@ -1,6 +1,6 @@
-# Aurora UI Studio for Qt Quick · 1.0.0
+# Aurora UI Studio for Qt Quick · 1.1.0
 
-Aurora UI Studio for Qt Quick is a Python toolkit for modern desktop interfaces. You build with Python components and callbacks; the library generates QML internally. It is independent of Tkinter, and its built-in interface, examples and documentation are in English. Version 1.0.0 is validated on Debian 13 x86-64 with Python 3.13 and Qt/PySide6 6.8.2.
+Aurora UI Studio for Qt Quick is a Python toolkit for modern desktop interfaces. Build with Python components and callbacks, or register trusted QML components for specialized visuals. It is independent of Tkinter, and its built-in interface, examples and documentation are in English. Version 1.1.0 adds registered custom QML components, cursor-based paging and richer tree columns, alongside accessibility improvements.
 
 ## Run on Debian
 
@@ -111,7 +111,7 @@ python -m pip install -r requirements-docs.txt
 /usr/bin/python3 tools/check_docs.py
 ```
 
-Open `dist/docs/index.html`, visit the [online documentation](https://acoroslinux.github.io/Aurora_ui_studio/), or extract `dist/aurora-ui-docs-1.0.0.zip`. Debian packages include the same portal at `/usr/share/doc/aurora-ui-studio/html/index.html`. No server or internet access is needed to read the local copy. See the [documentation build guide](docs/documentation.md) for complete instructions.
+Open `dist/docs/index.html`, visit the [online documentation](https://acoroslinux.github.io/Aurora_ui_studio/), or extract `dist/aurora-ui-docs-1.1.0.zip`. Debian packages include the same portal at `/usr/share/doc/aurora-ui-studio/html/index.html`. No server or internet access is needed to read the local copy. See the [documentation build guide](docs/documentation.md) for complete instructions.
 
 Nine complete programs in `examples/recipes/` cover greeting/state, validation, editable tables, background work, reusable views/routes, appearance, charts/export and paged loading. Each supports `--smoke-test` and `--screenshot`. The inventory application remains source-only and is excluded from Debian/wheel packages.
 

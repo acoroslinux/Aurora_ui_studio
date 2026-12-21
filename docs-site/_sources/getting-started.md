@@ -17,7 +17,7 @@ Use one of these paths. Keep the Python interpreter consistent between installin
 Install the package with apt so declared Qt dependencies are resolved:
 
 ```bash
-sudo apt install ./dist/aurora-ui-studio_1.0.0_all.deb
+sudo apt install ./dist/aurora-ui-studio_1.1.0_all.deb
 /usr/bin/python3 -c "import aurora_ui as ui; print(ui.__version__)"
 aurora-ui-studio
 ```

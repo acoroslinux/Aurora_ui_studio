@@ -5,6 +5,9 @@
 
 def render(app, *, fragment=None, surface=None):
     root = surface or app
+    qml_components = getattr(app, "_qml_components", {})
+    qml_imports = sorted({module for spec in qml_components.values() for module in spec["imports"]})
+    qml_import_preamble = "\n".join(f"import {module}" for module in qml_imports)
     nodes = list((fragment or root).walk())
     indices = {id(node): node._uid if getattr(node, "_uid", None) is not None else i for i, node in enumerate(nodes)}
 
@@ -71,7 +74,8 @@ padding: 24; spacing: 18
 closePolicy: Popup.CloseOnEscape
 Overlay.modal: Rectangle {{ color: "#99000000" }}
 background: Rectangle {{ color: t.surface; radius: 18; border.color: t.border }}
-header: Label {{ text: {p("title")}; textFormat: Text.PlainText; color: t.text
+header: Label {{ objectName: "dialog_title_{i}"; text: {p("title")}; textFormat: Text.PlainText; color: t.text
+Accessible.role: Accessible.Heading; Accessible.name: {p("accessible_name")} || {p("title")} || "Dialog"
 font.pixelSize: 22; font.bold: true; padding: 24; bottomPadding: 0 }}
 contentItem: ColumnLayout {{ objectName: 'body_{i}'; spacing: {p("gap")}
 Label {{ text: {p("message")}; visible: text.length > 0; textFormat: Text.PlainText
@@ -200,6 +204,22 @@ Keys.onPressed: function(event) {{
         children = "\n".join(emit(c) for c in node.children)
         kind = node.kind
         extra = ""
+        if kind == "qml_component":
+            if node.qml_type not in qml_components:
+                raise ValueError(f"QML component is not registered: {node.qml_type}")
+            spec = qml_components[node.qml_type]
+            custom_common = common.replace(f'objectName: "node_{i}"', f'objectName: "host_{i}"', 1)
+            bindings = "\n".join(f"{name}: n{i}.state.{name}" for name in spec["properties"])
+            return f"""Item {{ {custom_common}
+implicitWidth: qmlLoader{i}.item ? qmlLoader{i}.item.implicitWidth : 0
+implicitHeight: qmlLoader{i}.item ? qmlLoader{i}.item.implicitHeight : 0
+Loader {{ id: qmlLoader{i}; anchors.fill: parent
+sourceComponent: Component {{ {spec['base_type']} {{ objectName: "node_{i}"
+{spec['source']}
+{bindings}
+}} }}
+}}
+}}"""
         if kind in {"dock_area", "dock_panel"}:
             from .dock_renderer import render_dock
 
@@ -578,7 +598,8 @@ text: "No results"; color: t.muted }}
         return f"{qt} {{\n{common}\n{extra}\n}}"
 
     if fragment is not None:
-        return "import QtQuick\nimport AuroraUI 1.0\nimport QtQuick.Controls\nimport QtQuick.Layouts\n" + emit(fragment)
+        header = "import QtQuick\nimport AuroraUI 1.0\nimport QtQuick.Controls\nimport QtQuick.Layouts\n"
+        return header + (qml_import_preamble + "\n" if qml_import_preamble else "") + emit(fragment)
 
     overlays = {
         "dialog",
@@ -681,6 +702,8 @@ ColumnLayout { anchors.fill: parent; spacing: 0
         + TOAST
         + "\n}"
     )
+    if qml_import_preamble:
+        source = source.replace("import QtQuick.Layouts\n", f"import QtQuick.Layouts\n{qml_import_preamble}\n", 1)
     if surface is not None:
         uid = root._uid
         source = source.replace("n0.queueGeometry()", f"n{uid}.queueGeometry()")

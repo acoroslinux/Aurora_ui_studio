@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0",
-  "pages": 108,
+  "version": "1.1.0",
+  "pages": 110,
   "exports": [
     "Action",
     "Alert",
@@ -45,6 +45,7 @@
     "PagedTableModel",
     "Parallel",
     "Progress",
+    "QMLComponent",
     "RadioGroup",
     "Router",
     "Row",

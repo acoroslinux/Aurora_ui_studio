@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.0 — feature release
+
+- Added `App.register_qml_component()` and `QMLComponent` for trusted, application-local QML extensions with declared JSON properties.
+- Documented the custom QML trust boundary and native-signal access path.
+- Added cursor-based paging to `PageRequest`, `PageResult` and `PagedTableModel`, with repeated-token detection and restart-on-reload behavior.
+- Added named columns to `TreeModel` and `Tree`; existing `text` nodes remain valid and continue to render as one-column trees.
+- Added typed scalar values and per-column validators to tree metadata columns.
+- Expanded accessibility names and roles across tables, trees, dialogs and custom QML, with keyboard focus and navigation checks.
+
+Released 2026-12-21. Install with `python -m pip install --upgrade aurora-ui-studio`.
+
 ## 1.0.0 — stable release
 
 - First stable release of the public Python API and Qt Quick desktop toolkit.

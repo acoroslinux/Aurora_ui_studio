@@ -8,7 +8,7 @@ Return materialized rows with optional total count and explicit has_more informa
 ## Constructor
 
 ```text
-PageResult(rows: list | tuple, total: int | None = None, has_more: bool | None = None) -> None
+PageResult(rows: list | tuple, total: int | None = None, has_more: bool | None = None, next_cursor: object = None) -> None
 ```
 
 | Parameter | Notes |
@@ -16,6 +16,7 @@ PageResult(rows: list | tuple, total: int | None = None, has_more: bool | None =
 | `rows` | Initial materialized rows; validation completes before mutation. |
 | `total` | Known full-query count, or None when unknown. |
 | `has_more` | Explicit continuation flag, or None to infer from total/batch size. |
+| `next_cursor` | See the linked feature guide and constructor signature. |
 
 ## Usage example
 

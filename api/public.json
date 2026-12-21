@@ -168,6 +168,7 @@
       "notify": "(self, message, *, kind='info', duration=3500)",
       "on": "(self, event, callback)",
       "queueGeometry": "(self)",
+      "register_qml_component": "(self, name, source, *, base_type='Item', imports=(), properties=None)",
       "remove": "(self)",
       "replace": "(self, replacement)",
       "requestClose": "(self)",
@@ -1703,7 +1704,7 @@
     "kind": "class",
     "methods": {},
     "properties": [],
-    "signature": "(offset: int, limit: int, query: dict) -> None"
+    "signature": "(offset: int, limit: int, query: dict, cursor: object = None) -> None"
   },
   "PageResult": {
     "defaults": {},
@@ -1711,7 +1712,7 @@
     "kind": "class",
     "methods": {},
     "properties": [],
-    "signature": "(rows: list | tuple, total: int | None = None, has_more: bool | None = None) -> None"
+    "signature": "(rows: list | tuple, total: int | None = None, has_more: bool | None = None, next_cursor: object = None) -> None"
   },
   "PagedTableModel": {
     "defaults": {},
@@ -1742,7 +1743,7 @@
       "rows",
       "status"
     ],
-    "signature": "(columns, loader, *, app, page_size=100, query=None, total=None, auto_fetch=True, types=None, validators=None)"
+    "signature": "(columns, loader, *, app, page_size=100, query=None, total=None, auto_fetch=True, max_pages=None, types=None, validators=None)"
   },
   "Parallel": {
     "defaults": {},
@@ -1795,6 +1796,44 @@
       "state"
     ],
     "signature": "(parent=<implicit parent>, **properties)"
+  },
+  "QMLComponent": {
+    "defaults": {
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "opacity": 1.0,
+      "rotation": 0.0,
+      "scale": 1.0
+    },
+    "events": [],
+    "kind": "class",
+    "methods": {
+      "add": "(self, child, *, index=None)",
+      "animate": "(self, *, duration=250, easing='out_cubic', on_finished=None, **targets)",
+      "bind": "(self, name, source, source_property, *, transform=None)",
+      "clear": "(self)",
+      "dispatch": "(self, event, value)",
+      "emit_event": "(self, event, value=None)",
+      "focus": "(self)",
+      "get": "(self, name, default=None)",
+      "iconPaths": "(self, name)",
+      "layoutSize": "(self, value, vertical)",
+      "on": "(self, event, callback)",
+      "queueGeometry": "(self)",
+      "remove": "(self)",
+      "replace": "(self, replacement)",
+      "set": "(self, **properties)",
+      "stop_animations": "(self, *, finish=False)",
+      "unbind": "(self, name)",
+      "walk": "(self)"
+    },
+    "properties": [
+      "application",
+      "motionActive",
+      "native",
+      "state"
+    ],
+    "signature": "(type_name, parent=<implicit parent>, **properties)"
   },
   "RadioGroup": {
     "defaults": {
@@ -2605,13 +2644,15 @@
     },
     "properties": [
       "application",
+      "column_count",
+      "column_names",
       "motionActive",
       "native",
       "qt_model",
       "qt_selection",
       "state"
     ],
-    "signature": "(*, nodes=None, model=None, **properties)"
+    "signature": "(*, nodes=None, model=None, columns=None, types=None, validators=None, **properties)"
   },
   "TreeModel": {
     "defaults": {},
@@ -2622,6 +2663,7 @@
       "columnCount": "(self, parent=QModelIndex())",
       "data": "(self, index, role=<ItemDataRole.DisplayRole: 0>)",
       "flags": "(self, index)",
+      "headerData": "(self, section, orientation, role=<ItemDataRole.DisplayRole: 0>)",
       "index": "(self, row, column=0, parent=QModelIndex())",
       "index_for_id": "(self, key)",
       "node": "(self, key)",
@@ -2633,8 +2675,11 @@
       "setData": "(self, index, value, role=<ItemDataRole.EditRole: 2>)",
       "set_nodes": "(self, nodes)"
     },
-    "properties": [],
-    "signature": "(nodes=(), *, parent=None)"
+    "properties": [
+      "columns",
+      "types"
+    ],
+    "signature": "(nodes=(), *, columns=None, types=None, validators=None, parent=None)"
   },
   "Tween": {
     "defaults": {},

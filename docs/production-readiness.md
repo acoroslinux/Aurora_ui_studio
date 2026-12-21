@@ -1,6 +1,6 @@
 # Production readiness and release gates
 
-Aurora UI Studio **1.0.0** is the stable release. This page records the checks completed for the release and the boundaries that remain. A report produced locally does not prove that a remote GitHub Actions run or PyPI upload succeeded; those are verified separately after publishing.
+Aurora UI Studio **1.1.0** is a compatible feature release in the 1.x series. This page records the checks completed for the release and the boundaries that remain. A report produced locally does not prove that a remote GitHub Actions run or PyPI upload succeeded; those are verified separately after publishing.
 
 ## Ownership and licensing
 

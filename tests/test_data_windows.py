@@ -164,6 +164,92 @@ def test_tree_model_ids_and_atomic_mutations(qt):
         model.index_for_id("b")
 
 
+
+def test_tree_model_named_columns_and_per_cell_edits(qt):
+    model = ui.TreeModel(
+        [
+            {
+                "id": "root",
+                "text": "Projects",
+                "children": [{"id": "app", "values": ["Aurora", "Ready", "1.0"]}],
+            }
+        ],
+        columns=["Name", "Status", "Version"],
+    )
+    assert model.columns == ("Name", "Status", "Version")
+    assert model.columnCount() == 3
+    assert [model.headerData(i, Qt.Orientation.Horizontal) for i in range(3)] == ["Name", "Status", "Version"]
+    index = model.index_for_id("app")
+    assert [model.data(model.index(index.row(), column, model.parent(index))) for column in range(3)] == [
+        "Aurora", "Ready", "1.0"
+    ]
+    assert model.node("app") == {
+        "id": "app", "text": "Aurora", "data": None, "values": ["Aurora", "Ready", "1.0"]
+    }
+    assert model.setData(model.index(index.row(), 1, model.parent(index)), "Released")
+    assert model.node("app")["values"] == ["Aurora", "Released", "1.0"]
+    assert model.rename("app", "Aurora UI")
+    assert model.node("app")["text"] == "Aurora UI"
+    assert not model.rename("app", "")
+    with pytest.raises(ValueError, match="one value for each tree column"):
+        model.append({"id": "invalid", "values": ["Too few"]})
+    assert model.rowCount(model.index_for_id("root")) == 1
+    with pytest.raises(ValueError, match="unique"):
+        ui.TreeModel(columns=["Name", "Name"])
+
+
+def test_tree_metadata_columns_convert_types_validate_and_fail_atomically(qt):
+    model = ui.TreeModel(
+        [{"id": "project", "values": ["Aurora", 4, 0.75, True]}],
+        columns=["Name", "Issues", "Health", "Active"],
+        types=[str, int, float, bool],
+        validators={1: lambda count: "Use a nonnegative count" if count < 0 else None},
+    )
+    index = model.index_for_id("project")
+    assert model.node("project")["values"] == ["Aurora", 4, 0.75, True]
+    assert model.data(model.index(0, 1)) == 4
+    assert model.setData(model.index(0, 1), "7")
+    assert model.node("project")["values"][1] == 7
+    failures = []
+    model.validationFailed.connect(failures.append)
+    assert not model.setData(model.index(0, 1), "-1")
+    assert failures[-1] == "Use a nonnegative count"
+    assert not model.setData(model.index(0, 2), "not-a-number")
+    assert model.node("project")["values"] == ["Aurora", 7, 0.75, True]
+    with pytest.raises(ValueError, match="Use a nonnegative count"):
+        model.append({"id": "invalid", "values": ["Invalid", -2, 0.5, False]})
+    with pytest.raises(ValueError):
+        model.set_nodes([{"id": "replacement", "values": ["Invalid", -2, 0.5, False]}])
+    assert model.node("project")["values"] == ["Aurora", 7, 0.75, True]
+    model.append({"id": "new", "values": ["New", "2", "0.5", "false"]})
+    assert model.node("new")["values"] == ["New", 2, 0.5, False]
+
+
+def test_tree_renders_multiple_columns_and_header(qt, messages):
+    app = ui.App()
+    with app:
+        with ui.Column(fill_width=True, fill_height=True):
+            tree = ui.Tree(
+                columns=["Name", "Status"],
+                nodes=[{"id": "root", "values": ["Projects", "Active"], "children": [
+                    {"id": "app", "values": ["Aurora UI", "Ready"]},
+                ]}],
+                fill_width=True,
+                fill_height=True,
+            )
+    try:
+        app.build()
+        pump()
+        view = tree.native.findChild(QObject, "aurora_tree_view")
+        header = tree.native.findChild(QObject, "aurora_tree_header")
+        assert view.property("columns") == 2
+        assert header is not None
+        assert tree.column_count == 2
+    finally:
+        app.close()
+        app.dispose()
+
+
 def test_tree_expand_selection_and_edit(qt, messages):
     seen = []
     app = ui.App()

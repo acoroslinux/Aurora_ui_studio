@@ -8,7 +8,7 @@ Load read-only source batches in workers using an application-supplied provider.
 ## Constructor
 
 ```text
-PagedTableModel(columns, loader, *, app, page_size=100, query=None, total=None, auto_fetch=True, types=None, validators=None)
+PagedTableModel(columns, loader, *, app, page_size=100, query=None, total=None, auto_fetch=True, max_pages=None, types=None, validators=None)
 ```
 
 | Parameter | Notes |
@@ -20,6 +20,7 @@ PagedTableModel(columns, loader, *, app, page_size=100, query=None, total=None, 
 | `query` | Finite JSON query parameters copied before passing them to a provider. |
 | `total` | Known full-query count, or None when unknown. |
 | `auto_fetch` | Whether views may trigger automatic page loading. |
+| `max_pages` | See the linked feature guide and constructor signature. |
 | `types` | One conversion type per column: str, int, float, bool or None. |
 | `validators` | Mapping from logical column index to a callback returning an error message or None. |
 

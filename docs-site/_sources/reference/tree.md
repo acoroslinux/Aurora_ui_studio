@@ -8,13 +8,16 @@ Display and select a hierarchy backed by TreeModel, with stable node IDs.
 ## Constructor
 
 ```text
-Tree(*, nodes=None, model=None, **properties)
+Tree(*, nodes=None, model=None, columns=None, types=None, validators=None, **properties)
 ```
 
 | Parameter | Notes |
 | --- | --- |
 | `nodes` | Tree dictionaries containing stable id, text and optional children/data fields. |
 | `model` | A compatible Qt source model; retain it for the view's lifetime. |
+| `columns` | Column labels; a complete row has one scalar per label. |
+| `types` | One conversion type per column: str, int, float, bool or None. |
+| `validators` | Mapping from logical column index to a callback returning an error message or None. |
 | `properties` | Supported state keys and on_event callbacks; see the default-state/events tables. |
 
 ## Usage example
@@ -105,6 +108,8 @@ Read these as Python attributes rather than through `.get()`. Component state ke
 
 | Attribute | Notes |
 | --- | --- |
+| `column_count` | Qt-observable property. |
+| `column_names` | Qt-observable property. |
 | `qt_model` | Qt-observable property. |
 | `qt_selection` | Qt-observable property. |
 

@@ -154,10 +154,16 @@ class Runtime:
             # Keep Python order when replacing/inserting between existing items.
             for sibling in owner.children[owner.children.index(node) + 1 :]:
                 if sibling._built and sibling.native is not None:
-                    native.stackBefore(sibling.native)
+                    native.stackBefore(sibling._qml_root or sibling.native)
                     break
         for child in nodes:
-            child._native = native if child is node else native.findChild(QObject, f"node_{child._uid}")
+            child._native = (
+                native.findChild(QObject, f"node_{child._uid}")
+                if child.kind == "qml_component" or child is not node
+                else native
+            )
+            if child.kind == "qml_component":
+                child._qml_root = native if child is node else native.findChild(QObject, f"host_{child._uid}")
             child._built = True
         node._qml_root = native
         node._context = context

@@ -8,7 +8,7 @@ Describe a provider request using offset, limit and a defensive JSON query copy.
 ## Constructor
 
 ```text
-PageRequest(offset: int, limit: int, query: dict) -> None
+PageRequest(offset: int, limit: int, query: dict, cursor: object = None) -> None
 ```
 
 | Parameter | Notes |
@@ -16,6 +16,7 @@ PageRequest(offset: int, limit: int, query: dict) -> None
 | `offset` | Zero-based accepted-row offset for a page request. |
 | `limit` | Maximum number of retained history entries; must be a positive integer. |
 | `query` | Finite JSON query parameters copied before passing them to a provider. |
+| `cursor` | See the linked feature guide and constructor signature. |
 
 ## Usage example
 

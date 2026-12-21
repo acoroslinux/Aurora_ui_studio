@@ -16,6 +16,7 @@ NAVIGATION = [
         "Build interfaces",
         [
             ("api", "Practical API guide"),
+            ("custom-qml", "Custom QML components"),
             ("design-accessibility", "Design & accessibility"),
             ("composition", "Views & navigation"),
             ("tabs", "Document tabs"),
@@ -61,7 +62,7 @@ NAVIGATION = [
 
 # Every exported name belongs to exactly one reference category.
 GROUPS = {
-    "Application and composition": "App Component View Router Window CloseRequest".split(),
+    "Application and composition": "App Component QMLComponent View Router Window CloseRequest".split(),
     "Layout containers": "Column Row Grid Card Scroll Split Spacer Separator Collapsible".split(),
     "Content and feedback": "Text Image Icon Badge Alert Busy Progress".split(),
     "Forms and controls": "Form Input TextArea Button IconButton CheckBox Switch Select RadioGroup Slider SpinBox".split(),
@@ -72,6 +73,7 @@ GROUPS = {
 SUMMARIES = {
     "App": "Own the main window, Qt Quick engine, theme, task executor and application lifecycle.",
     "Component": "Base class for live component state, callbacks, bindings and tree ownership.",
+    "QMLComponent": "Instantiate a trusted QML type registered on an App with validated, live Python properties.",
     "View": "Create a reusable column-like component by implementing compose(), defaults and events.",
     "Router": "Navigate between lazy Python page factories with route parameters, history and optional caching.",
     "Window": "Manage a secondary application window with preserved content, geometry and close guards.",
@@ -145,6 +147,7 @@ GUIDES = {
     **dict.fromkeys(GROUPS["Layout containers"], "concepts"),
     **dict.fromkeys(GROUPS["Content and feedback"] + GROUPS["Forms and controls"], "api"),
     **dict.fromkeys(["App", "Component"], "concepts"),
+    "QMLComponent": "custom-qml",
     **dict.fromkeys(["View", "Router"], "composition"),
     **dict.fromkeys(["Window", "Tree", "TreeModel", "TableModel", "DataTable", "Table"], "data-windows"),
     **dict.fromkeys(["PagedTableModel", "PageRequest", "PageResult"], "paging"),
@@ -405,6 +408,16 @@ METHOD_HELP = {
 USAGE = {
     "App": 'app = ui.App(title="Workspace", width=960, height=640)\nwith app:\n    with ui.Column(fill_width=True, fill_height=True):\n        ui.Text("Welcome", size=28)\napp.run()',
     "Component": 'label = ui.Text(parent=layout, text="Ready")\nlabel.set(text="Updated")\nprint(label.get("text"))',
+    "QMLComponent": """app.register_qml_component(
+    "StatusMeter",
+    \"\"\"property real value
+implicitWidth: 120
+implicitHeight: 32\"\"\",
+    properties={"value": 0.0},
+)
+with ui.Column(parent=layout):
+    meter = ui.QMLComponent("StatusMeter", value=50.0)
+meter.set(value=75.0)""",
     "View": 'class Summary(ui.View):\n    defaults = {"heading": "Summary"}\n\n    def compose(self):\n        ui.Text(weight="bold").bind("text", self, "heading")\n\nSummary(parent=layout, heading="Activity")',
     "Router": 'router = ui.Router(parent=layout, initial="/")\n\n@router.route("/")\ndef home(params):\n    ui.Text("Home")\n    ui.Button("Details", on_click=lambda: router.go("/details/42"))\n\n@router.route("/details/:id")\ndef details(params):\n    ui.Text(f"Record {params[\'id\']}")',
     "Window": 'window = ui.Window(parent=app, name="inspector", title="Inspector")\nwith window:\n    with ui.Column(fill_width=True, fill_height=True):\n        ui.Text("Details")\nwindow.open()',

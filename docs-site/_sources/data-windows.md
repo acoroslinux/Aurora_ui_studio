@@ -1,6 +1,6 @@
 # Models, trees and multiple windows
 
-Experimental version 0.4 introduced `TableModel`, `DataTable`, `TreeModel`, `Tree` and `Window`. Examples use `import aurora_ui as ui`.
+Examples use `import aurora_ui as ui`.
 
 ## Table and DataTable
 
@@ -90,7 +90,36 @@ Nodes require a unique nonempty string `id` and nonempty `text`, with optional `
 
 `on_select` receives `id`, `text`, `data`, or `None`. `on_edit` receives the renamed node. Double-click/keyboard editing requires `editable=True`; empty names are rejected.
 
-`TreeModel` is a single-column `QAbstractItemModel`, which can be constructed separately and shared. A tree created with `nodes=...` owns its model; `model=...` leaves ownership with the caller. `set_nodes()` validates before replacement, resets selection and may lose expansion. Incremental `append()`/`remove()` preserve other nodes. Duplicate IDs and invalid data are rejected before mutation.
+`TreeModel` is a hierarchical `QAbstractItemModel` with one or more named columns. Pass `columns=["Name", "Status"]` to `Tree` or `TreeModel`; each node can supply `values=["Build", "Ready"]`, with `text` retained as a shorthand for the first column. Nodes without `values` get `None` in additional columns. The first column must be a nonempty string because it carries the hierarchy. Additional columns accept `str`, `int`, `float`, `bool` or `None` values; set `types` to convert and validate them and `validators` to enforce column-specific rules. `node()` and callbacks include a typed `values` list when the model has multiple columns.
+
+```python
+model = ui.TreeModel(
+    columns=["Name", "Open issues", "Health"],
+    types=[str, int, float],
+    validators={1: lambda count: "Use a nonnegative count" if count < 0 else None},
+    nodes=[{"id": "project", "values": ["Aurora", 3, 0.92]}],
+)
+```
+
+A tree created with `nodes=...` owns its model; `model=...` leaves ownership with the caller. Configure `columns`, `types` and `validators` on `TreeModel` when sharing it. `set_nodes()` validates before replacement, resets selection and may lose expansion. Incremental `append()`/`remove()` preserve other nodes. Duplicate IDs, invalid cells and malformed values are rejected before mutation. When `editable=True`, editing any cell updates the model; `rename()` continues to update the first column.
+
+
+For metadata columns, declare their headers on the model and provide a `values` list for each node:
+
+```python
+model = ui.TreeModel(
+    columns=["Name", "Status", "Owner"],
+    nodes=[
+        {"id": "team", "text": "Desktop", "children": [
+            {"id": "app", "values": ["Aurora UI", "Ready", "Manuel"]},
+            {"id": "docs", "values": ["Documentation", "Review", "Manuel"]},
+        ]},
+    ],
+)
+tree = ui.Tree(model=model, editable=True, fill_height=True)
+```
+
+Only the first column is indented and carries expand/collapse controls. Additional cells display and edit as ordinary tree columns. The header labels come from `TreeModel.columns` and remain shared with the model.
 
 ## Secondary windows
 

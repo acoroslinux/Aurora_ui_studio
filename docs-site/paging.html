@@ -1,19 +1,19 @@
 <!doctype html>
 <html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Paged tables and background loading ¶ Available since experimental version 0.8. Examples use import aurora_ui as ui . A data provider ¶ app = ui . App ( title = &quot;Catalog&quot; ) def loa"><meta name="color-scheme" content="dark light">
+<meta name="description" content="Paged tables and background loading ¶ Examples use import aurora_ui as ui . A data provider ¶ app = ui . App ( title = &quot;Catalog&quot; ) def load_page ( request ): # Runs on a worker thr"><meta name="color-scheme" content="dark light">
 <title>Background paging · Aurora UI Studio</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/highlight.css">
 <script src="assets/theme.js"></script></head>
 <body class="article-page"><a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar"><button class="menu-toggle icon-button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">☰</button>
 <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">A</span><span>Aurora<span class="brand-ui"> UI Studio</span></span><span class="docs-label">Docs</span></a>
-<span class="version">v1.0.0<span class="version-dot" aria-hidden="true"></span></span>
+<span class="version">v1.1.0<span class="version-dot" aria-hidden="true"></span></span>
 <button class="search-trigger" aria-haspopup="dialog"><span aria-hidden="true">⌕</span><span>Search documentation…</span><kbd>Ctrl K</kbd></button>
 <button class="theme-toggle icon-button" aria-label="Switch color theme" title="Switch color theme">◐</button><a class="header-start" href="getting-started.html">Get started</a></header>
-<div class="layout"><aside id="sidebar" class="sidebar" aria-label="Documentation navigation"><div class="sidebar-intro"><span class="eyebrow">THE PYTHON DESKTOP TOOLKIT</span><p>Ideas into interfaces.</p></div><nav><div class="nav-group"><p>Start here</p><a href="index.html">Overview</a><a href="getting-started.html">Installation &amp; first window</a><a href="concepts.html">Core concepts</a><a href="examples.html">Examples &amp; recipes</a></div><div class="nav-group"><p>Build interfaces</p><a href="api.html">Practical API guide</a><a href="design-accessibility.html">Design &amp; accessibility</a><a href="composition.html">Views &amp; navigation</a><a href="tabs.html">Document tabs</a><a href="motion.html">Animation &amp; motion</a><a href="settings-toolbars.html">Settings, icons &amp; toolbars</a></div><div class="nav-group"><p>Work with data</p><a href="data-windows.html">Models, tables &amp; trees</a><a href="paging.html" class="active" aria-current="page">Background paging</a><a href="columns.html">Column layout &amp; CSV</a><a href="professional.html">Cells, charts, docks &amp; undo</a></div><div class="nav-group"><p>Application workflows</p><a href="application-guide.html">Application structure</a><a href="tasks-errors.html">Tasks &amp; error handling</a><a href="commands.html">Commands &amp; shortcuts</a><a href="context-menus.html">Context menus</a><a href="closing.html">Unsaved work &amp; closing</a></div><div class="nav-group"><p>Reference &amp; delivery</p><a href="reference.html">Component reference</a><a href="production-readiness.html">Production readiness</a><a href="license.html">Author &amp; license</a><a href="gallery.html">Visual gallery</a><a href="distribution.html">Linux and BSD distribution</a><a href="documentation.html">Offline HTML &amp; downloads</a><a href="testing.html">Testing &amp; validation</a><a href="troubleshooting.html">Troubleshooting</a><a href="compatibility.html">Compatibility &amp; limits</a><a href="architecture.html">Internal architecture</a></div></nav><div class="sidebar-footer"><span class="status-dot"></span> Offline ready · Stable API</div></aside>
+<div class="layout"><aside id="sidebar" class="sidebar" aria-label="Documentation navigation"><div class="sidebar-intro"><span class="eyebrow">THE PYTHON DESKTOP TOOLKIT</span><p>Ideas into interfaces.</p></div><nav><div class="nav-group"><p>Start here</p><a href="index.html">Overview</a><a href="getting-started.html">Installation &amp; first window</a><a href="concepts.html">Core concepts</a><a href="examples.html">Examples &amp; recipes</a></div><div class="nav-group"><p>Build interfaces</p><a href="api.html">Practical API guide</a><a href="custom-qml.html">Custom QML components</a><a href="design-accessibility.html">Design &amp; accessibility</a><a href="composition.html">Views &amp; navigation</a><a href="tabs.html">Document tabs</a><a href="motion.html">Animation &amp; motion</a><a href="settings-toolbars.html">Settings, icons &amp; toolbars</a></div><div class="nav-group"><p>Work with data</p><a href="data-windows.html">Models, tables &amp; trees</a><a href="paging.html" class="active" aria-current="page">Background paging</a><a href="columns.html">Column layout &amp; CSV</a><a href="professional.html">Cells, charts, docks &amp; undo</a></div><div class="nav-group"><p>Application workflows</p><a href="application-guide.html">Application structure</a><a href="tasks-errors.html">Tasks &amp; error handling</a><a href="commands.html">Commands &amp; shortcuts</a><a href="context-menus.html">Context menus</a><a href="closing.html">Unsaved work &amp; closing</a></div><div class="nav-group"><p>Reference &amp; delivery</p><a href="reference.html">Component reference</a><a href="production-readiness.html">Production readiness</a><a href="license.html">Author &amp; license</a><a href="gallery.html">Visual gallery</a><a href="distribution.html">Linux and BSD distribution</a><a href="documentation.html">Offline HTML &amp; downloads</a><a href="testing.html">Testing &amp; validation</a><a href="troubleshooting.html">Troubleshooting</a><a href="compatibility.html">Compatibility &amp; limits</a><a href="architecture.html">Internal architecture</a></div></nav><div class="sidebar-footer"><span class="status-dot"></span> Offline ready · Stable API</div></aside>
 <div class="page-content"><main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html">Documentation</a><span aria-hidden="true">/</span><span>Work with data</span></div>
 <article><h1 id="paged-tables-and-background-loading">Paged tables and background loading<a class="headerlink" href="#paged-tables-and-background-loading" title="Permanent link">¶</a></h1>
-<p>Available since experimental version 0.8. Examples use <code>import aurora_ui as ui</code>.</p>
+<p>Examples use <code>import aurora_ui as ui</code>.</p>
 <h2 id="a-data-provider">A data provider<a class="headerlink" href="#a-data-provider" title="Permanent link">¶</a></h2>
 <div class="codehilite"><pre><span></span><code><span class="n">app</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">&quot;Catalog&quot;</span><span class="p">)</span>
 
@@ -32,7 +32,7 @@
 <span class="n">app</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
 </code></pre></div>
 
-<p><code>PagedTableModel</code> is a read-only Qt model receiving batches. <code>DataTable</code> requests the first page when visible and more near the end of loaded rows. Delegates remain virtualized. Accepted pages append with incremental notifications, preserving earlier row indices.</p>
+<p><code>PagedTableModel</code> is a read-only Qt model receiving batches. <code>DataTable</code> requests the first page when visible and more near the end of loaded rows. Delegates remain virtualized. Accepted pages append with incremental notifications, preserving earlier row indices while those rows remain retained.</p>
 <p>Providers can query a database, file or API. Return materialized Python data; do not access Qt controls/models in the worker. <code>App.run_task()</code> runs the work, and results are validated/applied on the UI thread.</p>
 <h2 id="requests-and-results">Requests and results<a class="headerlink" href="#requests-and-results" title="Permanent link">¶</a></h2>
 <div class="table-scroll"><table>
@@ -55,10 +55,14 @@
 <td><code>query</code></td>
 <td>Independent copy of JSON query parameters</td>
 </tr>
+<tr>
+<td><code>cursor</code></td>
+<td>Provider cursor for this page, or <code>None</code> for the first page</td>
+</tr>
 </tbody>
 </table></div>
 <p>Source ordering must remain stable between pages. The provider defines query semantics; the model does not interpret them.</p>
-<p>Return a list/tuple of rows or <code>PageResult(rows, total=None, has_more=None)</code>:</p>
+<p>Return a list/tuple of rows or <code>PageResult(rows, total=None, has_more=None, next_cursor=None)</code>:</p>
 <ul>
 <li>Each row has one cell per column; types and validators follow <code>TableModel</code>.</li>
 <li><code>total</code> is the whole query's count, or <code>None</code> if unknown.</li>
@@ -66,10 +70,13 @@
 <li>With known total, loading ends when that total is reached.</li>
 <li>Without either field, a short page ends loading; a full page permits another request. An exact multiple may require a final empty page.</li>
 <li>Empty pages cannot advertise more results. Total and <code>has_more</code> must be consistent.</li>
+<li><code>next_cursor</code> is a finite JSON value supplied by the provider for the next request. Supplying it enables cursor paging; the next <code>PageRequest.cursor</code> contains that value.</li>
+<li>In cursor mode, <code>has_more</code> defaults to whether <code>next_cursor</code> is present. A page with more results must provide a new cursor, and repeated cursors are rejected to prevent loops. The terminal page omits <code>next_cursor</code>.</li>
+<li>Cursor values are opaque to Aurora and copied as JSON data. Keep the provider's ordering stable and bind each cursor to the active query; <code>reload()</code> clears the cursor chain.</li>
 </ul>
 <p>Invalid pages are rejected atomically. Previous rows remain, an error is published and explicit retry is required.</p>
 <h2 id="configuration-and-status">Configuration and status<a class="headerlink" href="#configuration-and-status" title="Permanent link">¶</a></h2>
-<p><code>PagedTableModel(columns, loader, *, app, page_size=100, query=None, total=None, auto_fetch=True, types=None, validators=None)</code> belongs to its App. Page size ranges from 1 to 10,000; total is <code>None</code> or a nonnegative integer below <code>2**31</code>.</p>
+<p><code>PagedTableModel(columns, loader, *, app, page_size=100, query=None, total=None, auto_fetch=True, max_pages=None, types=None, validators=None)</code> belongs to its App. Page size ranges from 1 to 10,000; total is <code>None</code> or a nonnegative integer below <code>2**31</code>. <code>max_pages</code> is <code>None</code> (retain all accepted rows) or an integer from 1 to 10,000.</p>
 <p><code>model.status</code> returns a fresh dictionary:</p>
 <div class="table-scroll"><table>
 <thead>
@@ -93,7 +100,11 @@
 </tr>
 <tr>
 <td><code>loaded</code></td>
-<td>In-memory row count</td>
+<td>Total rows accepted for the current query, including rows later evicted</td>
+</tr>
+<tr>
+<td><code>retained</code></td>
+<td>Rows currently available in the model</td>
 </tr>
 <tr>
 <td><code>total</code></td>
@@ -104,12 +115,20 @@
 <td>Further pages may exist</td>
 </tr>
 <tr>
+<td><code>cursor_paged</code></td>
+<td>The provider has selected cursor pagination</td>
+</tr>
+<tr>
 <td><code>error</code></td>
 <td>Last error message or empty text</td>
 </tr>
 <tr>
 <td><code>auto_fetch</code></td>
 <td>Whether views may request automatically</td>
+</tr>
+<tr>
+<td><code>max_pages</code></td>
+<td>Retained page limit, or <code>None</code> when unbounded</td>
 </tr>
 </tbody>
 </table></div>
@@ -137,13 +156,34 @@
 <h2 id="sharing-and-lifecycle">Sharing and lifecycle<a class="headerlink" href="#sharing-and-lifecycle" title="Permanent link">¶</a></h2>
 <p>Multiple tables share loading/data while keeping independent local proxies and selections. Removing a view does not delete the model. App disposal suppresses late results and releases Qt objects; running workers are not forcibly interrupted.</p>
 <p>This model does not write back to the source. <code>setData()</code> rejects edits; append/remove/set rows and CSV import are unsupported. Use <code>TableModel</code> for editable local data, or update the external source in application code and reload.</p>
-<p><code>rows</code>, <code>row()</code> and CSV export include loaded records only, without implicitly downloading the full query. Accepted pages stay in memory until reload; there is no eviction cache or cursor-based pagination.</p>
+<p><code>rows</code>, <code>row()</code> and CSV export include only retained records, without implicitly downloading the full query. By default, accepted pages stay in memory until reload. Set <code>max_pages</code> to bound memory use; when the limit is reached, the oldest rows are removed as new pages arrive. In that mode, model row indices and selections refer only to the retained window and can shift as old pages are evicted. <code>PageRequest.offset</code>, <code>status["loaded"]</code>, and <code>pageLoaded</code> continue to count all rows accepted for the current query, so offset and cursor providers continue from the source position instead of re-fetching evicted rows.</p>
+<div class="codehilite"><pre><span></span><code><span class="n">model</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">PagedTableModel</span><span class="p">(</span>
+    <span class="p">[</span><span class="s2">&quot;ID&quot;</span><span class="p">,</span> <span class="s2">&quot;Name&quot;</span><span class="p">],</span> <span class="n">load_page</span><span class="p">,</span> <span class="n">app</span><span class="o">=</span><span class="n">app</span><span class="p">,</span> <span class="n">page_size</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">max_pages</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
+
+<p>This example retains at most 1,000 rows while the provider can continue through a larger result set. <code>reload()</code> clears both the retained window and the accepted-row count.</p>
+<h2 id="cursor-based-providers">Cursor-based providers<a class="headerlink" href="#cursor-based-providers" title="Permanent link">¶</a></h2>
+<p>Use a cursor when the data source exposes a continuation token or when large, changing datasets make offset scans inefficient. Aurora passes the token back without interpreting it:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">def</span> <span class="nf">load_products</span><span class="p">(</span><span class="n">request</span><span class="p">):</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="n">api</span><span class="o">.</span><span class="n">list_products</span><span class="p">(</span>
+        <span class="n">limit</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">limit</span><span class="p">,</span>
+        <span class="n">after</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">cursor</span><span class="p">,</span>
+        <span class="n">search</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">query</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;search&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">ui</span><span class="o">.</span><span class="n">PageResult</span><span class="p">(</span>
+        <span class="n">rows</span><span class="o">=</span><span class="p">[[</span><span class="n">item</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="n">item</span><span class="o">.</span><span class="n">name</span><span class="p">]</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">response</span><span class="o">.</span><span class="n">items</span><span class="p">],</span>
+        <span class="n">next_cursor</span><span class="o">=</span><span class="n">response</span><span class="o">.</span><span class="n">next_cursor</span><span class="p">,</span>
+    <span class="p">)</span>
+</code></pre></div>
+
+<p>For the final response, return <code>next_cursor=None</code>. You may also set <code>has_more</code> explicitly; when it is <code>True</code>, a non-<code>None</code>, non-repeating <code>next_cursor</code> is required. <code>offset</code> remains available as the count of accepted rows for progress signals and logging. Use <code>reload(query=...)</code> to restart a cursor chain after changing search or ordering.</p>
 <h2 id="try-it">Try it<a class="headerlink" href="#try-it" title="Permanent link">¶</a></h2>
 <div class="codehilite"><pre><span></span><code>/usr/bin/python3<span class="w"> </span>examples/paging.py
 /usr/bin/python3<span class="w"> </span>examples/showcase.py
 </code></pre></div>
 
-<p>Open <strong>Open paged data</strong> from Data, Resources or <code>Ctrl+K</code>. The example simulates 20,000 records, source search, ID ordering, pause and a recoverable failure.</p></article><nav class="page-pager" aria-label="Adjacent pages"><a href="data-windows.html"><span>Previous</span><strong>Models, tables &amp; trees </strong></a><a href="columns.html"><span>Next</span><strong>Column layout &amp; CSV →</strong></a></nav><footer class="article-footer"><span>© 2026 Manuel Rosa · Aurora UI Studio 1.0.0</span><a href="license.html">GPL-3.0-only</a><a href="_sources/paging.md" download>Markdown source</a></footer></main>
+<p>Open <strong>Open paged data</strong> from Data, Resources or <code>Ctrl+K</code>. The example simulates 20,000 records, source search, ID ordering, pause and a recoverable failure.</p></article><nav class="page-pager" aria-label="Adjacent pages"><a href="data-windows.html"><span>Previous</span><strong>Models, tables &amp; trees </strong></a><a href="columns.html"><span>Next</span><strong>Column layout &amp; CSV →</strong></a></nav><footer class="article-footer"><span>© 2026 Manuel Rosa · Aurora UI Studio 1.1.0</span><a href="license.html">GPL-3.0-only</a><a href="_sources/paging.md" download>Markdown source</a></footer></main>
 <aside class="page-toc" aria-label="On this page"><p>ON THIS PAGE</p><div class="toc">
 <ul>
 <li><a href="#a-data-provider">A data provider</a></li>
@@ -152,6 +192,7 @@
 <li><a href="#load-pause-and-retry">Load, pause and retry</a></li>
 <li><a href="#source-side-search-and-ordering">Source-side search and ordering</a></li>
 <li><a href="#sharing-and-lifecycle">Sharing and lifecycle</a></li>
+<li><a href="#cursor-based-providers">Cursor-based providers</a></li>
 <li><a href="#try-it">Try it</a></li>
 </ul>
 </div>

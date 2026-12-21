@@ -154,6 +154,14 @@ notify(self, message, *, kind='info', duration=3500)
 
 Show an in-app notification; duration=0 keeps it until dismissed.
 
+### register_qml_component
+
+```text
+register_qml_component(self, name, source, *, base_type='Item', imports=(), properties=None)
+```
+
+Register a trusted QML component before building this App.
+
 ### restore_state
 
 ```text

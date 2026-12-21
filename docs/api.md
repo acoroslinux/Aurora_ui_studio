@@ -156,9 +156,13 @@ picker.open()
 
 Modes are `open`, `open_many` and `save`. Results also update `selected_files`, `folder` or `color`. Pickers return local paths rather than `file://` URLs. Save mode chooses a destination; the callback writes the file. Since 0.14, Qt dialogs (`native=False`) are the default, keeping built-in labels in English. `native=True` opts into platform integration, which may use the operating-system language.
 
+## Custom QML components
+
+For visuals outside the built-in set, register trusted QML source on `App` before building and instantiate it with `QMLComponent`. Property defaults declare the accepted live Python properties. See the [custom QML component guide](custom-qml.md) for validation rules, security boundaries and a complete example.
+
 ## Qt models, trees and windows
 
-Version 0.4 introduced `TableModel`, `DataTable`, `TreeModel`, `Tree` and `Window`. See [data and windows](data-windows.md) for typed validation, multiple selection, expansion and shared models. The simpler `Table` API remains available.
+The Qt model API includes `TableModel`, `DataTable`, `TreeModel`, `Tree` and `Window`. See [data and windows](data-windows.md) for typed validation, multiple selection, named tree columns, expansion and shared models. The simpler `Table` API remains available.
 
 ## Simple tables and CSV
 

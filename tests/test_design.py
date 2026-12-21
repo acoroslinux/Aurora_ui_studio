@@ -36,6 +36,80 @@ def test_invalid_design_change_is_atomic():
         app.dispose()
 
 
+def test_accessibility_audit_covers_tables_trees_dialogs_and_custom_qml():
+    app = ui.App()
+    app.register_qml_component("Meter", "implicitWidth: 80; implicitHeight: 24")
+    model = ui.TableModel(["Name"], [["Alpha"]], types=[str], parent=app)
+    with app:
+        with ui.Column():
+            ui.DataTable(model=model)
+            ui.Tree(nodes=[{"id": "root", "text": "Root"}])
+            ui.QMLComponent("Meter")
+            ui.Dialog(title="Confirm")
+    missing = [issue["component"] for issue in app.audit_accessibility() if issue["kind"] == "missing_name"]
+    assert missing == ["data_table", "tree", "qml_component"]
+    app.dispose()
+
+
+def test_table_tree_and_dialog_accessible_names_and_keyboard_focus(qt):
+    from PySide6.QtCore import QCoreApplication, QEvent, Qt
+    from PySide6.QtGui import QAccessible, QKeyEvent
+
+    def key_click(item, key):
+        for event_type in (QEvent.Type.KeyPress, QEvent.Type.KeyRelease):
+            QCoreApplication.sendEvent(item, QKeyEvent(event_type, key, Qt.KeyboardModifier.NoModifier))
+
+    model = ui.TableModel(["Name"], [["Alpha"], ["Beta"]], types=[str])
+    app = ui.App()
+    with app:
+        with ui.Column(fill_width=True, fill_height=True):
+            field = ui.Input(accessible_name="Filter")
+            table = ui.DataTable(model=model, accessible_name="Product table", fill_height=True)
+            tree = ui.Tree(
+                columns=["Name", "Status"],
+                nodes=[{"id": "root", "values": ["Projects", "Active"], "children": [
+                    {"id": "first", "values": ["Aurora", "Ready"]},
+                    {"id": "second", "values": ["Manual", "Draft"]},
+                ]}],
+                accessible_name="Project tree",
+                fill_height=True,
+            )
+        dialog = ui.Dialog(title="Review changes")
+        with dialog:
+            ui.Input(placeholder="Comment")
+    try:
+        app.build()
+        pump()
+        table_view = table.native.findChild(QObject, "aurora_data_table")
+        tree_view = tree.native.findChild(QObject, "aurora_tree_view")
+        assert QAccessible.queryAccessibleInterface(table_view).text(QAccessible.Text.Name) == "Product table"
+        assert QAccessible.queryAccessibleInterface(tree_view).text(QAccessible.Text.Name) == "Project tree"
+        assert table_view.property("activeFocusOnTab") is True
+        assert tree_view.property("activeFocusOnTab") is True
+        table.select_rows([0])
+        table_view.forceActiveFocus()
+        pump()
+        assert table_view.hasActiveFocus()
+        key_click(app.native, Qt.Key.Key_Down)
+        pump()
+        assert table.get("index") == 1
+        tree.select("root")
+        tree_view.forceActiveFocus()
+        key_click(app.native, Qt.Key.Key_Right)
+        pump()
+        key_click(app.native, Qt.Key.Key_Down)
+        pump()
+        assert tree.get("selected_id")
+        dialog.open()
+        pump(100)
+        dialog_header = dialog.native.property("header")
+        dialog_interface = QAccessible.queryAccessibleInterface(dialog_header)
+        assert dialog_interface is not None
+        assert dialog_interface.text(QAccessible.Text.Name) == "Review changes"
+    finally:
+        app.dispose()
+
+
 def test_focus_scaling_chart_and_persisted_design(qt, tmp_path):
     app = ui.App()
     model = ui.TableModel(["Name"], [["Alpha"]], types=[str], parent=app)

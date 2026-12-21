@@ -15,7 +15,7 @@ From the project directory, with Python 3.11+, `dpkg-deb`, Aurora's dependencies
 Current output:
 
 ```text
-dist/aurora-ui-studio_1.0.0_all.deb
+dist/aurora-ui-studio_1.1.0_all.deb
 ```
 
 Choose another destination with:
@@ -31,7 +31,7 @@ The build generates the complete offline HTML documentation, including local sea
 ## Install and run
 
 ```bash
-sudo apt install ./dist/aurora-ui-studio_1.0.0_all.deb
+sudo apt install ./dist/aurora-ui-studio_1.1.0_all.deb
 aurora-ui-studio
 ```
 
@@ -50,8 +50,8 @@ Run `aurora-ui-studio --docs` or open `/usr/share/doc/aurora-ui-studio/html/inde
 ## Verify without installing
 
 ```bash
-dpkg-deb --info dist/aurora-ui-studio_1.0.0_all.deb
-dpkg-deb --contents dist/aurora-ui-studio_1.0.0_all.deb
+dpkg-deb --info dist/aurora-ui-studio_1.1.0_all.deb
+dpkg-deb --contents dist/aurora-ui-studio_1.1.0_all.deb
 ```
 
 `tests/test_distribution.py` builds/extracts a real package into a temporary directory and runs both launchers with `--smoke-test`, offscreen Qt and system modules. Smoke mode builds/closes without writing preferences. This verifies extracted launchers rather than an apt installation or a machine without Qt. The package depends on system Qt; it is not a self-contained executable bundling Qt.

@@ -58,6 +58,8 @@ class Window(Component):
         native.setTransientParent(app.native)
         for node in self.walk():
             node._native = native if node is self else native.findChild(QObject, f"node_{node._uid}")
+            if node.kind == "qml_component":
+                node._qml_root = native.findChild(QObject, f"host_{node._uid}")
             node._built = True
         self._context = context
         self._qml_root = native

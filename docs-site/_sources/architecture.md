@@ -15,7 +15,7 @@ The API is independent of Tkinter and intentionally depends on Qt. It does not p
 5. Controls invoke Python slots such as dispatch to deliver events.
 6. `.set()` emits stateChanged and QML reevaluates state bindings.
 
-Application values are not interpolated into executable QML. Text, titles, shortcuts, lists and other data arrive through context properties; only structure/internal expressions are compiled.
+Application values are not interpolated into executable QML. Text, titles, shortcuts, lists and other data arrive through context properties; only structure/internal expressions are compiled. `App.register_qml_component()` is the explicit trusted-source extension point: its developer-authored component body is compiled with the generated document, while registered property values still arrive through application state.
 
 Each component publishes a QVariantMap and change signal. Changes invalidate bindings to that component's map. Simple Table publishes its view separately, avoiding delegate recreation for selection-only changes.
 
@@ -71,7 +71,7 @@ Router factories create pages lazily. Cached pages are hidden rather than rebuil
 
 ## Models and windows · 0.4
 
-DataTable keeps records outside component state. QSortFilterProxyModel links the source to TableView, while QItemSelectionModel manages selection. Cell/row notifications update incrementally. TableModel converts/validates before mutation. TreeModel retains Python nodes with a stable-ID lookup and Qt indices referencing those nodes.
+DataTable keeps records outside component state. QSortFilterProxyModel links the source to TableView, while QItemSelectionModel manages selection. Cell/row notifications update incrementally. TableModel converts/validates before mutation. TreeModel retains Python nodes with stable IDs, named string columns and Qt indices referencing those nodes. The first column carries hierarchy and additional columns render alongside it.
 
 Secondary Window scenes share the engine and App palette/data references. Each scene owns its visual selection/focus/geometry. QObject ownership is explicit and separate from QWindow transient parenting. Dynamic fragments receive their host window/theme.
 

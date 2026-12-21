@@ -54,11 +54,13 @@ search = ui.Input(placeholder="Search…", accessible_name="Search products",
 ui.IconButton("save", label="Save document", on_click=save_document)
 ```
 
-Controls derive a fallback accessible name from available text/placeholder/title/name. Prefer explicit meaningful labels for icon-only and context-dependent controls. An input's current validation error is exposed as its accessible description. Avoid relying on color alone for status: add text or an icon with an appropriate label.
+Controls derive fallback names from available text, placeholder, title, name or label. Prefer explicit meaningful labels for icon-only and context-dependent controls. Data tables and trees have named accessible roles; table cells expose their column and value, while tree cells use the column heading in their name. An input's current validation error is exposed as its accessible description. Avoid relying on color alone for status: add text or an icon with an appropriate label.
+
+For `QMLComponent`, set `accessible_name` on the Python component and add the appropriate `Accessible.role`, name, description and keyboard handling to the QML item in the registered component source. Aurora cannot infer the semantics of arbitrary QML.
 
 ## Keyboard operation
 
-Supported interactive controls participate in Tab traversal by default. Use `tab_focus=False` to exclude one deliberately. `component.focus()` requests keyboard focus after mounting and returns whether it was obtained; hidden, disabled or unmounted content may not accept it. Calling it on a nonvisual component raises `TypeError`.
+Supported interactive controls participate in Tab traversal by default. Tables and trees accept focus and use arrow keys to navigate; focus and current-row indicators remain visible. Dialogs keep keyboard focus within the modal surface and close with Escape. Use `tab_focus=False` to exclude a component deliberately. `component.focus()` requests keyboard focus after mounting and returns whether it was obtained; hidden, disabled or unmounted content may not accept it. Calling it on a nonvisual component raises `TypeError`.
 
 Chart focus supports Left/Right point navigation and Enter/Space activation. DataTable headers support keyboard sorting; table cells expose column/value descriptions. Tabs and command search have dedicated keyboard controls described in their guides. Native focus order follows the visual structure; there is no general public API for an arbitrary tab-order graph.
 
@@ -69,7 +71,7 @@ for issue in app.audit_accessibility():
     print(issue)
 ```
 
-The audit reports missing authored names for a set of interactive components and text/muted/link palette contrast below 4.5 against bg/surface/field. It does **not** inspect every rendered state, icon, chart color, custom image, control geometry or screen-reader announcement, and it does not certify WCAG conformance.
+The audit reports missing authored names for controls, tables, trees, dialogs and custom QML components, plus text/muted/link palette contrast below 4.5 against bg/surface/field. Custom QML components need an explicit `accessible_name`. The audit does **not** inspect every rendered state, icon, chart color, custom image, control geometry or screen-reader announcement, and it does not certify WCAG conformance.
 
 ## A practical review
 

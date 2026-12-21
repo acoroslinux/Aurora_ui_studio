@@ -78,6 +78,102 @@ def test_unknown_total_short_page_and_empty_terminal_page(scene, qt):
     assert other.status["total"] == 0 and not other.status["has_more"]
 
 
+def test_cursor_paging_advances_opaque_cursor_and_restarts_on_reload(scene, qt):
+    app, layout = scene
+    requests = []
+
+    def loader(request):
+        requests.append(request)
+        if request.cursor is None:
+            return ui.PageResult([["first"]], next_cursor={"after": "a"})
+        if request.cursor == {"after": "a"}:
+            return ui.PageResult([["second"]], next_cursor="opaque-b")
+        return ui.PageResult([["third"]])
+
+    model = ui.PagedTableModel(["Value"], loader, app=app, page_size=1, auto_fetch=False)
+    model.load_more()
+    until(qt, lambda: model.rowCount() == 1)
+    assert model.status["cursor_paged"] is True
+    model.load_more()
+    until(qt, lambda: model.rowCount() == 2)
+    model.load_more()
+    until(qt, lambda: not model.status["loading"] and not model.status["has_more"])
+
+    assert model.rows == [["first"], ["second"], ["third"]]
+    assert [request.cursor for request in requests] == [None, {"after": "a"}, "opaque-b"]
+    assert [request.offset for request in requests] == [0, 1, 2]
+
+    model.reload(query={"filter": "new"})
+    until(qt, lambda: model.rowCount() == 1)
+    assert requests[-1].cursor is None
+    assert requests[-1].query == {"filter": "new"}
+
+
+def test_cursor_paging_rejects_repeated_cursor_and_non_json_cursors(scene, qt):
+    app, layout = scene
+    model = ui.PagedTableModel(
+        ["Value"],
+        lambda request: ui.PageResult([[request.offset]], next_cursor="same"),
+        app=app,
+        page_size=1,
+        auto_fetch=False,
+    )
+    model.load_more()
+    until(qt, lambda: model.rowCount() == 1)
+    model.load_more()
+    until(qt, lambda: bool(model.status["error"]))
+    assert model.rows == [[0]]
+    assert "repeated cursor" in model.status["error"]
+
+    invalid = ui.PagedTableModel(
+        ["Value"],
+        lambda request: ui.PageResult([[1]], next_cursor=object()),
+        app=app,
+        auto_fetch=False,
+    )
+    invalid.load_more()
+    until(qt, lambda: bool(invalid.status["error"]))
+    assert "cursor must be a finite JSON value" in invalid.status["error"]
+
+
+def test_max_pages_evicts_old_rows_without_reusing_offsets(scene, qt):
+    app, layout = scene
+    requests = []
+
+    def loader(request):
+        requests.append(request.offset)
+        return ui.PageResult(
+            [[value] for value in range(request.offset, min(8, request.offset + request.limit))], total=8
+        )
+
+    model = ui.PagedTableModel(
+        ["Value"], loader, app=app, page_size=2, max_pages=2, auto_fetch=False
+    )
+    for expected in (2, 4, 6):
+        model.load_more()
+        until(qt, lambda expected=expected: model.status["loaded"] == expected and not model.status["loading"])
+    assert requests == [0, 2, 4]
+    assert model.rows == [[2], [3], [4], [5]]
+    assert model.status["loaded"] == 6
+    assert model.status["retained"] == 4
+    assert model.rowCount() == 4
+
+    model.reload(query={"fresh": True})
+    until(qt, lambda: model.status["loaded"] == 2 and not model.status["loading"])
+    assert requests[-1] == 0
+    assert model.rows == [[0], [1]]
+    assert model.status["retained"] == 2
+
+
+def test_max_pages_validation_and_unbounded_default(scene):
+    app, layout = scene
+    for value in (0, -1, True, 1.5, 10_001):
+        with pytest.raises(ValueError, match="max_pages"):
+            ui.PagedTableModel(["Value"], lambda request: [], app=app, max_pages=value)
+    unbounded = ui.PagedTableModel(["Value"], lambda request: [], app=app, auto_fetch=False)
+    assert unbounded.status["max_pages"] is None
+
+
 def test_failure_keeps_previous_rows_and_retries_the_same_offset(scene, qt):
     app, layout = scene
     attempts = []

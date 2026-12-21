@@ -2,7 +2,7 @@
 
 ## Purpose and language
 
-Build a standalone desktop application using the installed **Aurora UI 1.0.0** Python API. This directory is an application project, separate from the Aurora library's development repository. No earlier conversation is required: read `PROJECT_CONTEXT.md` and the bundled reference as needed.
+Build a standalone desktop application using the installed **Aurora UI 1.1.0** Python API. This directory is an application project, separate from the Aurora library's development repository. No earlier conversation is required: read `PROJECT_CONTEXT.md` and the bundled reference as needed.
 
 Keep application interface text, error messages, documentation and code comments in **English**, unless the owner explicitly changes that requirement. The application domain and requested features come from the owner's current instructions; the starter screen does not define business requirements.
 
@@ -17,7 +17,7 @@ Keep application interface text, error messages, documentation and code comments
 
 ## Reference material
 
-Bundled documentation is in `docs/aurora-ui/`, copied from Aurora 1.0.0. Start with `api.md`; use the feature-specific guides when needed. These files travel with the application project.
+Bundled documentation is in `docs/aurora-ui/`, copied from Aurora 1.1.0. Start with `api.md`; use the feature-specific guides when needed. These files travel with the application project.
 
 The Debian package also supplies:
 

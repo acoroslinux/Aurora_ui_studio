@@ -35,6 +35,7 @@ The HTML build expands the categories below into an individual page for every ex
 | --- | --- |
 | [App](reference/app.md) | Own the main window, Qt Quick engine, theme, task executor and application lifecycle. |
 | [Component](reference/component.md) | Base class for live component state, callbacks, bindings and tree ownership. |
+| [QMLComponent](reference/qmlcomponent.md) | Instantiate a trusted QML type registered on an App with validated, live Python properties. |
 | [View](reference/view.md) | Create a reusable column-like component by implementing compose(), defaults and events. |
 | [Router](reference/router.md) | Navigate between lazy Python page factories with route parameters, history and optional caching. |
 | [Window](reference/window.md) | Manage a secondary application window with preserved content, geometry and close guards. |

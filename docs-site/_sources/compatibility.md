@@ -1,6 +1,6 @@
 # Compatibility and current limits
 
-Aurora UI Studio **1.0.0** is the first stable release. The full desktop validation target is Debian 13 x86-64 with Python 3.13 and Qt/PySide6 6.8.2. PyPI wheel smoke tests also passed in disposable containers for Debian 12, Ubuntu 24.04, Arch Linux, Fedora, openSUSE Tumbleweed and Void Linux glibc. Those checks install the wheel and create/close a headless Qt Quick window; they do not have the same coverage as Debian 13.
+Aurora UI Studio **1.1.0** is a compatible feature release in the 1.x series. The full desktop validation target is Debian 13 x86-64 with Python 3.13 and Qt/PySide6 6.8.2. PyPI wheel smoke tests also passed in disposable containers for Debian 12, Ubuntu 24.04, Arch Linux, Fedora, openSUSE Tumbleweed and Void Linux glibc. Those checks install the wheel and create/close a headless Qt Quick window; they do not have the same coverage as Debian 13.
 
 ## Runtime and platforms
 
@@ -12,7 +12,7 @@ FreeBSD 15.1 and OpenBSD 8.0 passed headless Qt Quick smoke tests through each s
 
 ## API expectations
 
-Use names exported by `aurora_ui`. Internal renderer/runtime modules and `_` members are implementation details. `.native` intentionally exposes a platform/Qt-specific escape hatch; code using it needs its own compatibility testing.
+Use names exported by `aurora_ui`. Internal renderer/runtime modules and `_` members are implementation details. `.native` and `App.register_qml_component()` intentionally expose Qt/QML-specific escape hatches; code using them needs its own compatibility testing. Custom QML source is trusted application code and should be checked against each target Qt version.
 
 The repository includes `api/public.json` and `tools/api_contract.py` to detect signature/default/event changes. Names in `aurora_ui.__all__` and their documented signatures are the supported public API. Within the 1.x series, compatible additions and fixes are expected; breaking changes require a major version and migration notes. Internal modules, `_` names, undocumented members and direct Qt objects reached through `.native` are implementation- or platform-specific.
 
@@ -23,9 +23,9 @@ The repository includes `api/public.json` and `tools/api_contract.py` to detect 
 | Layout and styling | Aurora properties/tokens; no general CSS stylesheet or HTML widget API |
 | Dynamic components | Supported layouts, routes and tabs; no arbitrary mounted reparenting |
 | Data models | Local rows stay in memory; fixed model schema |
-| Paging | Offset/limit batches retained until reload; no eviction/cursor cache or automatic source writes |
+| Paging | Offset or cursor batches retained until reload; no page eviction or automatic source writes |
 | Local filtering/export | Loaded records only on a paged source |
-| Trees | Single visible text column |
+| Trees | Hierarchical string first column with typed scalar metadata columns and validators; no per-column delegates |
 | Docks | Five regions; no arbitrary nested/tabbed/cross-host docking |
 | Charts | Line/bar/pie, categorical axes and PNG; no zoom/pan/log/vector export |
 | Animation | Tweens/compositions; no keyframe/path system |

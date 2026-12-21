@@ -3,6 +3,7 @@
 """Aurora UI Studio — Python API for Qt Quick, with generated QML."""
 
 from .core import App, Component
+from .custom_qml import QMLComponent
 from .composition import View
 from .navigation import Router
 from .models import TableModel
@@ -71,6 +72,7 @@ __all__ = [
     "UndoStack",
     "App",
     "Component",
+    "QMLComponent",
     "ContextMenu",
     "ContextArea",
     "MenuButton",
@@ -136,4 +138,4 @@ __all__ = [
     "TextArea",
 ]
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"

@@ -8,12 +8,15 @@ Store and mutate a single-column hierarchy of ID/text/children nodes using Qt no
 ## Constructor
 
 ```text
-TreeModel(nodes=(), *, parent=None)
+TreeModel(nodes=(), *, columns=None, types=None, validators=None, parent=None)
 ```
 
 | Parameter | Notes |
 | --- | --- |
 | `nodes` | Tree dictionaries containing stable id, text and optional children/data fields. |
+| `columns` | Column labels; a complete row has one scalar per label. |
+| `types` | One conversion type per column: str, int, float, bool or None. |
+| `validators` | Mapping from logical column index to a callback returning an error message or None. |
 | `parent` | Owning component/QObject. Component construction can use the enclosing with context; parent=None explicitly detaches. |
 
 ## Usage example
@@ -78,6 +81,15 @@ set_nodes(self, nodes)
 See the linked feature guide for this operation's contract.
 
 
+## Readable properties
+
+Read these as Python attributes rather than through `.get()`. Component state keys in the earlier table still use `.get("key")`.
+
+| Attribute | Notes |
+| --- | --- |
+| `columns` | See the feature guide for this attribute's semantics. |
+| `types` | See the feature guide for this attribute's semantics. |
+
 ## Qt integration and renderer hooks
 
 These Aurora-defined members support Qt model protocols, QML delivery or lower-level integration. Prefer the high-level operations above for ordinary application code. Their presence does not mean a native interaction should be simulated by calling them.
@@ -87,6 +99,7 @@ These Aurora-defined members support Qt model protocols, QML delivery or lower-l
 | `columnCount(self, parent=QModelIndex())` | See the linked feature guide for this operation's contract. |
 | `data(self, index, role=<ItemDataRole.DisplayRole: 0>)` | See the linked feature guide for this operation's contract. |
 | `flags(self, index)` | See the linked feature guide for this operation's contract. |
+| `headerData(self, section, orientation, role=<ItemDataRole.DisplayRole: 0>)` | See the linked feature guide for this operation's contract. |
 | `index(self, row, column=0, parent=QModelIndex())` | See the linked feature guide for this operation's contract. |
 | `parent(self, index)` | See the linked feature guide for this operation's contract. |
 | `roleNames(self)` | See the linked feature guide for this operation's contract. |
