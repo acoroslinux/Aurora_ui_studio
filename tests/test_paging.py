@@ -146,9 +146,7 @@ def test_max_pages_evicts_old_rows_without_reusing_offsets(scene, qt):
             [[value] for value in range(request.offset, min(8, request.offset + request.limit))], total=8
         )
 
-    model = ui.PagedTableModel(
-        ["Value"], loader, app=app, page_size=2, max_pages=2, auto_fetch=False
-    )
+    model = ui.PagedTableModel(["Value"], loader, app=app, page_size=2, max_pages=2, auto_fetch=False)
     for expected in (2, 4, 6):
         model.load_more()
         until(qt, lambda expected=expected: model.status["loaded"] == expected and not model.status["loading"])

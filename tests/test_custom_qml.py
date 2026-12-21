@@ -16,9 +16,7 @@ Text { anchors.fill: parent; text: label + String(value) }
 
 def test_registered_qml_component_builds_and_tracks_python_state(qt):
     app = ui.App()
-    app.register_qml_component(
-        "TestMeter", METER_SOURCE, properties={"value": 0.0, "label": ""}
-    )
+    app.register_qml_component("TestMeter", METER_SOURCE, properties={"value": 0.0, "label": ""})
     with app:
         with ui.Column(fill_width=True, fill_height=True):
             meter = ui.QMLComponent("TestMeter", value=22.5, label="Ready ")

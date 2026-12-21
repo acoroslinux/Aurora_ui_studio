@@ -567,16 +567,31 @@ class App(Component):
         if not isinstance(properties, dict):
             raise TypeError("properties must be a mapping of QML property names to JSON defaults")
         if any(
-            not isinstance(key, str)
-            or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", key)
-            or key.startswith("on_")
+            not isinstance(key, str) or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", key) or key.startswith("on_")
             for key in properties
         ):
             raise ValueError("QML property names must be identifiers and cannot use the on_* callback prefix")
-        inherited_properties = Component.common | set(Component.defaults) | {
-            "activeFocus", "anchors", "children", "data", "focus", "id", "implicitHeight", "implicitWidth",
-            "objectName", "parent", "resources", "state", "x", "y", "z",
-        }
+        inherited_properties = (
+            Component.common
+            | set(Component.defaults)
+            | {
+                "activeFocus",
+                "anchors",
+                "children",
+                "data",
+                "focus",
+                "id",
+                "implicitHeight",
+                "implicitWidth",
+                "objectName",
+                "parent",
+                "resources",
+                "state",
+                "x",
+                "y",
+                "z",
+            }
+        )
         if properties.keys() & inherited_properties:
             raise ValueError("Custom QML properties cannot reuse Aurora or inherited QML item properties")
         try:
@@ -613,13 +628,32 @@ class App(Component):
 
         issues = []
         interactive = {
-            "input", "textarea", "select", "slider", "spinbox", "button", "iconbutton", "checkbox", "switch",
-            "listbox", "data_table", "tree", "chart", "tabs", "command_palette", "dialog", "file_dialog",
-            "folder_dialog", "color_dialog", "qml_component",
+            "input",
+            "textarea",
+            "select",
+            "slider",
+            "spinbox",
+            "button",
+            "iconbutton",
+            "checkbox",
+            "switch",
+            "listbox",
+            "data_table",
+            "tree",
+            "chart",
+            "tabs",
+            "command_palette",
+            "dialog",
+            "file_dialog",
+            "folder_dialog",
+            "color_dialog",
+            "qml_component",
         }
         for node in self.walk():
-            keys = ("accessible_name",) if node.kind == "qml_component" else (
-                "accessible_name", "text", "placeholder", "title", "name", "label"
+            keys = (
+                ("accessible_name",)
+                if node.kind == "qml_component"
+                else ("accessible_name", "text", "placeholder", "title", "name", "label")
             )
             if node.kind in interactive and not any(node.get(key) for key in keys):
                 issues.append({"kind": "missing_name", "component": node.get("name") or node.kind})

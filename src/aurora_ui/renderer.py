@@ -214,8 +214,8 @@ Keys.onPressed: function(event) {{
 implicitWidth: qmlLoader{i}.item ? qmlLoader{i}.item.implicitWidth : 0
 implicitHeight: qmlLoader{i}.item ? qmlLoader{i}.item.implicitHeight : 0
 Loader {{ id: qmlLoader{i}; anchors.fill: parent
-sourceComponent: Component {{ {spec['base_type']} {{ objectName: "node_{i}"
-{spec['source']}
+sourceComponent: Component {{ {spec["base_type"]} {{ objectName: "node_{i}"
+{spec["source"]}
 {bindings}
 }} }}
 }}

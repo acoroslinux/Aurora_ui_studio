@@ -164,7 +164,6 @@ def test_tree_model_ids_and_atomic_mutations(qt):
         model.index_for_id("b")
 
 
-
 def test_tree_model_named_columns_and_per_cell_edits(qt):
     model = ui.TreeModel(
         [
@@ -181,11 +180,11 @@ def test_tree_model_named_columns_and_per_cell_edits(qt):
     assert [model.headerData(i, Qt.Orientation.Horizontal) for i in range(3)] == ["Name", "Status", "Version"]
     index = model.index_for_id("app")
     assert [model.data(model.index(index.row(), column, model.parent(index))) for column in range(3)] == [
-        "Aurora", "Ready", "1.0"
+        "Aurora",
+        "Ready",
+        "1.0",
     ]
-    assert model.node("app") == {
-        "id": "app", "text": "Aurora", "data": None, "values": ["Aurora", "Ready", "1.0"]
-    }
+    assert model.node("app") == {"id": "app", "text": "Aurora", "data": None, "values": ["Aurora", "Ready", "1.0"]}
     assert model.setData(model.index(index.row(), 1, model.parent(index)), "Released")
     assert model.node("app")["values"] == ["Aurora", "Released", "1.0"]
     assert model.rename("app", "Aurora UI")
@@ -205,7 +204,6 @@ def test_tree_metadata_columns_convert_types_validate_and_fail_atomically(qt):
         types=[str, int, float, bool],
         validators={1: lambda count: "Use a nonnegative count" if count < 0 else None},
     )
-    index = model.index_for_id("project")
     assert model.node("project")["values"] == ["Aurora", 4, 0.75, True]
     assert model.data(model.index(0, 1)) == 4
     assert model.setData(model.index(0, 1), "7")
@@ -231,9 +229,15 @@ def test_tree_renders_multiple_columns_and_header(qt, messages):
         with ui.Column(fill_width=True, fill_height=True):
             tree = ui.Tree(
                 columns=["Name", "Status"],
-                nodes=[{"id": "root", "values": ["Projects", "Active"], "children": [
-                    {"id": "app", "values": ["Aurora UI", "Ready"]},
-                ]}],
+                nodes=[
+                    {
+                        "id": "root",
+                        "values": ["Projects", "Active"],
+                        "children": [
+                            {"id": "app", "values": ["Aurora UI", "Ready"]},
+                        ],
+                    }
+                ],
                 fill_width=True,
                 fill_height=True,
             )

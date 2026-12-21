@@ -63,14 +63,20 @@ def test_table_tree_and_dialog_accessible_names_and_keyboard_focus(qt):
     app = ui.App()
     with app:
         with ui.Column(fill_width=True, fill_height=True):
-            field = ui.Input(accessible_name="Filter")
+            ui.Input(accessible_name="Filter")
             table = ui.DataTable(model=model, accessible_name="Product table", fill_height=True)
             tree = ui.Tree(
                 columns=["Name", "Status"],
-                nodes=[{"id": "root", "values": ["Projects", "Active"], "children": [
-                    {"id": "first", "values": ["Aurora", "Ready"]},
-                    {"id": "second", "values": ["Manual", "Draft"]},
-                ]}],
+                nodes=[
+                    {
+                        "id": "root",
+                        "values": ["Projects", "Active"],
+                        "children": [
+                            {"id": "first", "values": ["Aurora", "Ready"]},
+                            {"id": "second", "values": ["Manual", "Draft"]},
+                        ],
+                    }
+                ],
                 accessible_name="Project tree",
                 fill_height=True,
             )
